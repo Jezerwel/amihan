@@ -136,11 +136,11 @@ components:
 
 **Creative North Star: "The Guest Register"**
 
-The seven place names are the page. They are set large in Gloock, as an index read north to south by island group, on a warm cream ground. Brushed gold is line work: the destination marks and the place names at half size. Photographs are framed, never full bleed; one stands beside the register and changes with the row at the reading line.
+The seven place names are the page. They are set large in Gloock, as an index read north to south by island group, on a warm cream ground. Brushed gold is line work: the destination marks, the place names at half size, the line under the name in hand, and the amihan, the north-east monsoon, drawn as faint gold streamlines drifting from the top right to the bottom left behind the title and the whole register. Photographs are framed, never full bleed; one stands beside the register and changes with the row at the reading line, carried in by a gust of the same wind.
 
 The density is that of a printed guest register: generous type, thin rules, few colors, no boxes. Facts a guest compares (place, type, size, guests, price a night) sit directly under each name, in Albert Sans at text size. The system is flat and light only; depth comes from tone (cream, paper, green) and from the one dialog that floats over the page.
 
-Motion only follows something the guest is doing: one scroll-linked emphasis (the reading line, which the photo frame follows) and one morph (the photograph growing into the details dialog). No ambient or decorative motion. Both settle to a still, complete state under reduced motion.
+Motion follows one grammar: one slow ambient field (the wind), one scroll-linked emphasis (the reading line), one morph (the photograph growing into the details dialog). The wind ties them together: the scroll's speed gusts it, and its gusts carry each photograph into the frame. The wind follows the guest, never only itself: it travels with the scroll and fades behind every word. All of it settles to a still, complete state under reduced motion.
 
 **Key Characteristics:**
 - Large serif place names as the primary visual element, not photographs or cards.
@@ -148,7 +148,7 @@ Motion only follows something the guest is doing: one scroll-linked emphasis (th
 - Thin rules (1px line, 2px ink above each island group) instead of containers.
 - One deep green field per page, carrying the booking hand-off.
 - Photographs framed at 4px radius with a 1px inset edge, labelled stand-ins.
-- Text links with underlines as the page's actions; one filled button, inside the details dialog.
+- Text links with underlines as the page's actions; filled buttons only for the final hand-off: "Request to book" (each row and the details dialog, while the Direct channel is on) or "Book on Airbnb" (the details dialog, when it is off).
 
 ## Colors
 
@@ -162,12 +162,12 @@ A warm, low-chroma palette from the client's brand board: cream paper, green-bla
 Green and gold each run 50 to 900 in OKLCH on the brand's own hue (`components/variants/v2.css`); green-900 and gold-600 are the brand board's values. Pick a step; never mix a new shade in place. Code names colours by role (`--action`, `--action-subtle`, `--gold-text`, `--surface`, `--line-control`, `--error`, `--focus-halo`), and the roles point at scale steps.
 
 ### Secondary
-- **Brushed Gold** (gold, gold-600): line work on cream: the destination marks (28px Tabler line icons, stroke 1.25). 4.3:1 on cream, so icons and large text only.
+- **Brushed Gold** (gold, gold-600): line work on cream: the destination marks (28px Tabler line icons, stroke 1.25), the 1.5px line under the name in hand, and the wind streamlines behind the title and the register (at 34% alpha). 4.3:1 on cream, so icons, lines and large text only.
 - **Gold Text** (gold-text, gold-700): gold at text size: the short place name after each name, the expiry clock, today in the calendar. 5.7:1 on cream.
-- **Light Gold** (gold-light): the text selection highlight.
+- **Light Gold** (gold-light): the thin streaks at the front of a photo gust, and the text selection highlight.
 
 ### Neutral
-- **Cream** (cream): the page ground, the top bar, the details dialog and drawer, the text on green, and the browser theme color.
+- **Cream** (cream): the page ground, the top bar (94% with a 10px backdrop blur over the wind and the register; write `-webkit-backdrop-filter` before `backdrop-filter`, or the CSS build drops both, which `lib/css-build.test.ts` checks), the details dialog and drawer, the text on green, and the browser theme color.
 - **Paper** (paper): the empty photo frame behind images, and the close button's hover.
 - **Surface** (surface): fields, the ID drop zone and the Dashboard's cards, one step lighter than the cream.
 - **Register Ink** (ink): body text, place names at rest, prices.
@@ -228,12 +228,12 @@ The page is flat. Depth comes from tone (cream ground, paper behind photographs,
 
 ## Shapes
 
-Corners are nearly square. Photographs (frame, row photos, thumbnails) take a 4px radius and a 1px inset outline in black at 10% so a light photo keeps its edge on cream. The details dialog is 2px; the phone drawer has 12px top corners and a 40×4px grip. The one filled button takes 8px. Round shapes are kept for controls over photographs: 44px circular gallery buttons and a pill counter. Rules carry the structure: 1px line between rows, 2px ink above each island group.
+Corners are nearly square. Photographs (frame, row photos, thumbnails) take a 4px radius and a 1px inset outline in black at 10% so a light photo keeps its edge on cream. The details dialog is 2px; the phone drawer has 12px top corners and a 40×4px grip. Filled buttons take 8px. Round shapes are kept for controls over photographs: 44px circular gallery buttons and a pill counter. Rules carry the structure: 1px line between rows, 2px ink above each island group.
 
 ## Components
 
 ### Buttons
-Restrained and singular: one filled button, used only where the hand-off to Airbnb is final.
+Restrained: a filled button only where the hand-off is final, "Request to book" on the Direct channel or "Book on Airbnb" without it.
 - **Shape:** gently rounded (8px), 44px tall.
 - **Primary ("Request to book", "Book on Airbnb"):** action green ground, cream text, Albert Sans 500, 24px side padding, the Airbnb icon on a cream disc before the label and a drawn arrow after it. Stretches full width in the phone drawer.
 - **States:** hover green-800, pressed green-900 and 0.97 scale, focus a 2px green-700 ring with a green-200 halo; the arrow moves 3px right on hover on fine pointers.
@@ -246,10 +246,10 @@ The register's actions are underlined text, 40px tall, weight 600.
 - **Nav and footer links:** weight 500, underline transparent or line-colored at rest, solid on hover (200ms).
 
 ### Register row (signature)
-One place per row: gold mark, the name in Gloock with its short place name in gold, the facts line in muted Albert Sans (location in ink, 500), the price in Gloock with "a night", then "See details" and "Airbnb". The row at the reading line (42% down the viewport) is the one active row: its name is full ink, its mark goes to full opacity and scales to 1.15, and the frame shows its photograph. Every other name rests at ink 58% into cream, every other mark at 45% opacity. Hover and focus also make a row active.
+One place per row: gold mark, the name in Gloock with its short place name in gold, the facts line in muted Albert Sans (location in ink, 500), the price in Gloock with "a night", then the actions: "Request to book" (a filled action-green button, 40px, while the Direct channel is on), "See details", "Airbnb" and, where the place has a listing, "Booking.com". The row at the reading line (42% down the viewport) is the one active row: its name is full ink, a 1.5px gold line draws under the name from left to right (800ms, on every line of a wrapped name), its mark goes to full opacity and scales to 1.15, and the frame shows its photograph. From 1024px every other name rests at ink 58% into cream; every other mark rests at 45% opacity. Hover and focus also make a row active. On tablets and phones, where there is no frame, every name stays at full ink and the gold line alone carries the reading line.
 
 ### Photo frame
-A sticky 4:5 frame on paper with every place's photograph stacked. The active photograph wipes up over the last (clip-path, 700ms, `cubic-bezier(0.16, 1, 0.3, 1)`) while settling from 1.06 to 1 scale (1200ms). A caption under it gives the name, location and price, and the summary.
+A sticky 4:5 frame on paper with every place's photograph stacked. The active photograph arrives in a gust (`GustFrame`, WebGL): a soft front of wind crosses the frame from the top right to the bottom left in 1400ms (easing `1 − (1 − t)^2.4`, quick to arrive, slow to settle); the old photograph is carried down-wind and the new one blown in, both drawn out into fine streaks along the wind with a short smear, and thin light-gold streaks run where the front is hardest. The first and last frames are exactly the old and the new photograph, so the canvas hands back to the stack without a seam. If the reading line moves on during a gust, the next gust starts from where it ends. If "See details" opens the place a gust is still carrying in, the gust ends at once so the dialog grows out of that photograph. Without WebGL the active photograph wipes up over the last instead (clip-path, 700ms, `cubic-bezier(0.16, 1, 0.3, 1)`) while settling from 1.06 to 1 scale (1200ms); with reduced motion it changes at once. Below 1024px each row's own photograph is blown in as it scrolls into view (a diagonal mask from the top right, 6px blur and 1.08 scale settling, CSS scroll-driven; shown still where `animation-timeline` is unsupported). A caption under the frame gives the name, location and price, and the summary.
 
 ### Details dialog and drawer
 From 640px, a centred Radix dialog (960px max, two columns: gallery left, facts right) that grows out of the frame's photograph through a 520ms view transition; otherwise it rises from 0.96 (250ms in, 150ms out). Below 640px, a Vaul bottom drawer at up to 92% of the screen with a 16:9 gallery on top; the drawer scrolls, so Vaul's tall overscroll filler (its `::after`) is removed to leave no empty scroll space under the content. The text column holds the title, location, price, summary, facts with 20px Tabler line icons in muted, the amenities in two columns under a label, check-in and check-out rows, and the primary button.
@@ -261,7 +261,10 @@ Each place also has its own page, `/places/<slug>`, for links that are shared an
 An Embla carousel filling the dialog's photo column: drag or swipe, arrow keys, and a bar along the foot with a pill counter ("2 / 3") on the left and two 44px round buttons on the right. Disabled ends stay focusable at 40% opacity; buttons scale to 0.94 on press.
 
 ### Booking field
-The one green field: the display statement on the left, a short paragraph at 18px in cream (85% into green) and the check-in and check-out times on the right.
+The one green field: the display statement on the left, a short paragraph at 18px in cream (85% into green) and the check-in and check-out times on the right. No wind crosses it.
+
+### Amihan wind field
+A canvas of tapered gold streamlines curving from the north-east to the south-west, on cream, as one field fixed to the screen behind the title and the whole register (`WindField follow`). That field is clipped to the page's main content, so it shows from under the top bar down to the booking field. The air travels with the page as it scrolls, and the scroll's speed gusts it: a fast scroll quickens the streamlines up to about four times, a stop lets them calm. Streamlines bend away from the pointer, fade to 12% behind the headings, names, prices, actions and photographs, run only while on screen, and draw one settled frame with no motion under reduced motion (then one screen tall from the top of the page, scrolling with it).
 
 ### Navigation
 A sticky top bar: the Amihan lockup left; island anchors (Luzon, Visayas, Mindanao) and Booking right, weight 500, 28px apart. On phones only "Places" and "Booking" show. A 1px line closes the bar.
@@ -274,7 +277,7 @@ A sticky top bar: the Amihan lockup left; island anchors (Luzon, Visayas, Mindan
 - **Do** set prices in Gloock with tabular figures, written as ₱2,400, followed by "a night".
 - **Do** let each row lead with its own large photograph below 1024px instead of a shared frame.
 - **Do** frame every photograph at 4px with the 1px inset black 10% outline, and keep it marked as a stand-in.
-- **Do** use underlined text links for page actions, and the filled action green only for the booking hand-off.
+- **Do** use underlined text links for page actions, and the filled action green only for the booking hand-off ("Request to book", or "Book on Airbnb" without the Direct channel).
 - **Do** pick colours from the green and gold scales by role; check text at 4.5:1 and control edges at 3:1.
 - **Do** give every motion a still, complete state under reduced motion.
 

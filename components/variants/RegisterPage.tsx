@@ -1,12 +1,14 @@
-// The register page shell: `/` uses it plain; /o1, /o2 and /o3 turn on one overdrive each for comparison.
+// The register page shell, for `/`: `wind` puts the amihan behind the title, the register and the booking field;
+// `gust` changes the frame's photographs in a gust of it.
 import { display, rootFaces, text } from '@/components/fonts';
 import { Register, type FrameMode } from '@/components/variants/Register';
+import { WindField } from '@/components/variants/WindField';
 import { directChannelOn, lowestPrice, peso, site, withBase } from '@/lib/site';
 import '@/components/variants/v2.css';
 
-export function RegisterPage({ mode = 'hover' }: { mode?: FrameMode }) {
+export function RegisterPage({ mode = 'hover', wind = false, gust = false }: { mode?: FrameMode; wind?: boolean; gust?: boolean }) {
   return (
-    <div className={`v2 v2--${mode} ${display.variable} ${text.variable}`}>
+    <div className={`v2 v2--${mode}${wind ? ' v2--wind' : ''}${gust ? ' v2--gust' : ''} ${display.variable} ${text.variable}`}>
       {/* the faces on :root as well, for the details dialog and drawer, which portal out of this element */}
       <style>{rootFaces}</style>
       <header className="v2-top">
@@ -25,16 +27,21 @@ export function RegisterPage({ mode = 'hover' }: { mode?: FrameMode }) {
       </header>
 
       {/* the sections sit in a div: the kit's system.css sizes every `main > section` to a screen */}
-      <main id="top"><div className="v2-wrap">
-        <div className="v2-intro">
-          <h1>Seven places to stay in the Philippines</h1>
-          <p>
-            Welcome to Amihan. A beach resort and six condo residences, from Pampanga in the north to Davao in the south,
-            from <span data-assumed="">{peso(lowestPrice)}</span> a night. {directChannelOn ? 'Send us a request, or book on Airbnb.' : 'You book each one on Airbnb.'}
-          </p>
+      <main id="top">
+        {/* one field behind the title and the whole register, carried by the scroll and gusted by its speed */}
+        {wind && <WindField tone="cream" className="v2-wind v2-wind--page" follow strength={0.8}
+          avoid=".v2-intro h1, .v2-intro p, .v2-group__name, .v2-row__name, .v2-row__price, .v2-row__actions, .v2-row__thumb, .v2-index__stick" />}
+        <div className="v2-wrap">
+          <div className="v2-intro">
+            <h1>Seven places to stay in the Philippines</h1>
+            <p>
+              Welcome to Amihan. A beach resort and six condo residences, from Pampanga in the north to Davao in the south,
+              from <span data-assumed="">{peso(lowestPrice)}</span> a night. {directChannelOn ? 'Send us a request, or book on Airbnb.' : 'You book each one on Airbnb.'}
+            </p>
+          </div>
+          <Register mode={mode} gust={gust} />
         </div>
-        <Register mode={mode} />
-      </div></main>
+      </main>
 
       <section className="v2-booking" id="booking" aria-labelledby="v2-booking-h">
         <div className="v2-wrap v2-booking__grid">

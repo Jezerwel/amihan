@@ -33,13 +33,14 @@ const structuredData = {
   ],
 };
 
-// the register, reading itself as it scrolls
+// the register, reading itself as it scrolls; the amihan drifts behind it all, gusts with the scroll and carries each
+// photograph into the frame
 export default function Home() {
   return (
     <>
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
-      <RegisterPage mode="reads" />
+      <RegisterPage mode="reads" wind gust />
     </>
   );
 }

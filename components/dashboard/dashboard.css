@@ -2,7 +2,7 @@
    colours and faces. On a phone the three screens sit in a tab bar at the thumb, clear of the home indicator. */
 .dash { min-height: 100dvh; }
 .dash__top { position: sticky; top: 0; z-index: 20; background: color-mix(in oklab, var(--cream) 94%, transparent);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
 .dash__bar { display: flex; align-items: center; gap: 24px; height: 64px; padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px));
   max-width: 1280px; margin-inline: auto; box-sizing: content-box; }
 .dash__logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--v2-display), Georgia, serif; font-size: 20px; }
@@ -152,7 +152,7 @@
   .dash__nav { position: fixed; z-index: 25; left: 0; right: 0; bottom: 0; margin: 0; gap: 0; justify-content: space-around;
     padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
     background: color-mix(in oklab, var(--cream) 96%, transparent); border-top: 1px solid var(--line);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
   .dash__nav a { flex: 1; flex-direction: column; gap: 2px; min-height: 52px; padding: 4px 0; font-size: 12px; justify-content: center; border-radius: 10px; }
   .dash__nav a[aria-current="page"] { background: transparent; }
   .dash__main { padding-top: 20px; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }

@@ -136,7 +136,7 @@
 .book__bar { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 12px max(var(--gutter), env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(var(--gutter), env(safe-area-inset-left, 0px));
   background: color-mix(in oklab, var(--cream) 94%, transparent); border-top: 1px solid var(--line);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .book__bar-text { display: grid; line-height: 1.25; min-width: 0; }
 .book__bar-text strong { font-family: var(--v2-display), Georgia, serif; font-weight: 400; font-size: 22px; font-variant-numeric: tabular-nums; }
 .book__bar-text span { color: var(--muted); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

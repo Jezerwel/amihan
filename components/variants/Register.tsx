@@ -1,8 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { CondoDetails } from '@/components/CondoDetails';
 import { directChannelOn, peso, type Property } from '@/lib/site';
+import { GustFrame } from './GustFrame';
 import { MapFrame } from './MapFrame';
 import { BookOnAirbnb, BookOnBookingCom, PlacePhoto, RequestToBook, byNorthToSouth, factsLine, islandOf, islands, markIcon } from './shared';
 
@@ -42,20 +44,32 @@ const morphName = 'place-photo';
 /** the place, short, for the display line: "Pampanga", "NAIA", "Antique" */
 const placeOf = (p: Property) => p.location.split(',')[0];
 
-/** the index of the seven places, north to south by island group; the frame shows the row in hand */
-export function Register({ mode = 'hover' }: { mode?: FrameMode }) {
+/** the index of the seven places, north to south by island group; the frame shows the row in hand. With `gust`
+ *  the frame changes photographs in a gust of the amihan (GustFrame) instead of a wipe. */
+export function Register({ mode = 'hover', gust = false }: { mode?: FrameMode; gust?: boolean }) {
   const [active, setActive] = useState(byNorthToSouth[0].slug);
   const current = byNorthToSouth.find((p) => p.slug === active) ?? byNorthToSouth[0];
+  // the photograph the frame's stack shows: the row in hand, except while a gust is still carrying it in
+  const [settled, setSettled] = useState(active);
+  const shown = gust ? settled : active;
   const [past, setPast] = useState(false);
   const rowRef = useReadingLine(mode !== 'hover', setActive, setPast);
   const frame = useRef<HTMLDivElement>(null);
+  const stopGust = useRef<(() => void) | null>(null);
 
   /** where the details dialog's photo morphs from: the row's own photo where the list shows it (below 1024),
    *  otherwise the frame's */
   const photoOf = (p: Property) => {
     const own = document.querySelector<HTMLElement>(`.v2-row[data-slug="${p.slug}"] .v2-row__thumb img`);
     if (own && own.offsetParent) return own;
-    return frame.current?.querySelector<HTMLElement>(`[data-slug="${p.slug}"] img`) ?? null;
+    // a gust still carrying this place in (the pointer came onto its row a moment ago): end it now, so the dialog
+    // grows out of its photograph and not out of the last place's
+    if (gust && p.slug === active && settled !== p.slug) {
+      stopGust.current?.();
+      flushSync(() => setSettled(p.slug));
+    }
+    // only the photograph on show; any other place opens without the morph
+    return frame.current?.querySelector<HTMLElement>(`[data-slug="${p.slug}"][data-on] img`) ?? null;
   };
 
   return (
@@ -76,7 +90,7 @@ export function Register({ mode = 'hover' }: { mode?: FrameMode }) {
                     </div>
                     <Icon className="v2-row__mark" size={28} stroke={1.25} aria-hidden />
                     <div className="v2-row__name">
-                      <h3>{p.name} <span className="v2-row__place">{placeOf(p)}</span></h3>
+                      <h3><span className="v2-row__title">{p.name}</span> <span className="v2-row__place">{placeOf(p)}</span></h3>
                       <p className="v2-row__meta">{p.location !== placeOf(p) && <span>{p.location}</span>} <span data-assumed="">{factsLine(p)}</span></p>
                     </div>
                     <p className="v2-row__price"><span data-assumed="">{peso(p.pricePerNight)}</span><span>a night</span></p>
@@ -99,8 +113,9 @@ export function Register({ mode = 'hover' }: { mode?: FrameMode }) {
       <div className="v2-index__frame" aria-hidden="true"><div className="v2-index__stick" ref={frame}>
         {mode === 'map' ? <MapFrame active={current} /> : (
           <div className="v2-frame">
+            {gust && <GustFrame active={active} shown={settled} onSettled={setSettled} frame={frame} stop={stopGust} />}
             {byNorthToSouth.map((p) => (
-              <div key={p.slug} className="v2-frame__photo" data-slug={p.slug} data-on={p.slug === active ? '' : undefined}>
+              <div key={p.slug} className="v2-frame__photo" data-slug={p.slug} data-on={p.slug === shown ? '' : undefined}>
                 <PlacePhoto photo={p.photo} subject={p.name} sizes="(max-width: 1023px) 140px, 400px" eager={p.slug === byNorthToSouth[0].slug} />
               </div>
             ))}

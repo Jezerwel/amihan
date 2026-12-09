@@ -246,3 +246,44 @@ html:has(.v2) { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .v2-frame__name { font-size: 19px; }
   .v2-frame__where { font-size: 14px; }
 }
+
+/* ------------------------------------------------------------------ overdrive 3: the amihan wind field */
+.v2-wind { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.v2--wind .v2-top { background: transparent; }
+.v2--wind .v2-top::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in oklab, var(--cream) 94%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+
+/* ------------------------------------------------------------------ the gust: the frame's photographs change in a gust (GustFrame) */
+.v2-gust { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.v2-gust[data-run] { opacity: 1; }
+/* once the gust can run, the stack swaps at once under it and keeps its scale still */
+.v2-frame:has(.v2-gust[data-ready]) .v2-frame__photo { transition: none; }
+.v2-frame:has(.v2-gust[data-ready]) .v2-frame__photo img { scale: 1; transition: none; }
+/* below 1024, where each row shows its own photograph: it is blown in from the north-east as it scrolls into view */
+@supports (animation-timeline: view()) {
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    .v2--gust .v2-row__thumb { position: relative; background: var(--paper); }
+    .v2--gust .v2-row__thumb img {
+      -webkit-mask-image: linear-gradient(to bottom left, #000 34%, transparent 50%);
+      mask-image: linear-gradient(to bottom left, #000 34%, transparent 50%);
+      -webkit-mask-size: 300% 300%; mask-size: 300% 300%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+      animation: v2-gust-in linear both; animation-timeline: view(); animation-range: entry 10% cover 45%;
+    }
+    @keyframes v2-gust-in {
+      from { -webkit-mask-position: 0% 100%; mask-position: 0% 100%; translate: 5% -4%; scale: 1.08; filter: blur(6px); }
+      to { -webkit-mask-position: 100% 0%; mask-position: 100% 0%; translate: 0 0; scale: 1; filter: blur(0); }
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ the wind follows the scroll (WindField follow) */
+/* the field is fixed to the screen; main clips it, so it shows from under the top bar to the booking field */
+.v2--wind main { position: relative; isolation: isolate; clip-path: inset(-72px 0 0 0); }
+.v2-wind--page { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+@media (max-width: 639px) { .v2--wind main { clip-path: inset(-60px 0 0 0); } }
+/* with reduced motion the field is one still frame behind the title only */
+@media (prefers-reduced-motion: reduce) { .v2-wind--page { position: absolute; inset: -72px 0 auto; width: auto; height: 100svh; } }
+/* the row at the reading line: a gold line draws under its name */
+.v2--wind .v2-row__title { padding-bottom: 0.04em; background: linear-gradient(var(--gold), var(--gold)) no-repeat 0 100% / 0% 1.5px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 800ms var(--ease-out); }
+.v2--wind .v2-row[data-active] .v2-row__title { background-size: 100% 1.5px; }
