@@ -37,10 +37,10 @@ npm run e2e     # the whole Direct channel in Chrome (Playwright), against the l
 - `lib/site.ts`: the content. The seven destinations, each with its name, location, price, layout, size, guests, amenities, photo, Airbnb link and, where it has one, Booking.com link (`bookingComUrl`); the check-in times and the contact address.
 - `lib/booking/`: the booking rules as pure functions (nights, holds, expiry, ID deletion, iCal, the emails' text), with their tests.
 - `lib/server/`: the server side: Supabase clients, the staff check, mail, calendar sync and housekeeping.
-- `app/`: the home page, a place's request page (`book/[slug]`), the privacy notice, staff sign-in, the Dashboard (`dashboard/`: requests, calendar, settings), the calendar feeds (`api/ical`) and the timed jobs (`api/jobs`).
+- `app/`: the home page, a place's page (`places/[slug]`), its request page (`book/[slug]`), the privacy notice, staff sign-in, the Dashboard (`dashboard/`: requests, calendar, settings), the calendar feeds (`api/ical`) and the timed jobs (`api/jobs`).
 - `components/`: the register (`variants/`), the place details (`CondoDetails.tsx`), the request form (`booking/`) and the Dashboard (`dashboard/`).
 - `supabase/`: the database (`migrations/`), local settings (`config.jsonc`) and local seed.
-- `public/assets/`: the design kit's stylesheets and scripts, the photographs, the logos and icons, and `site.css`.
+- `public/assets/`: the design kit's stylesheets and scripts, the photographs (and each place's share image, built by `scripts/build-share-images.py`), the logos and icons, and `site.css`.
 - `public/credits.html`: photo credits (Wikimedia Commons), served at `/credits`.
 
 ## Production setup

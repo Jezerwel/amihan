@@ -213,7 +213,7 @@ A centred wrap of `min(1200px, 100vw − 2 × gutter)`; the gutter is 24px on ph
 
 From 1024px the intro and the register use an 8:4 grid with 48px between. Each register row is a three-column grid: 28px mark, name and facts, right-aligned price, with the actions under the name; rows are padded 18px/14px and separated by 1px rules. The 4:5 photo frame sits sticky at 104px from the top in the 4-column track, with the place's name, location, price and summary under it. Island groups stand 32px apart; the register ends 120px above the booking field.
 
-Below 1024px the register has no photo frame, on purpose: each row leads with its own photograph, so the pictures are large on narrow screens. On tablets the row is a 5:6 split (4:3 photo beside name, price and actions); below 640px it stacks (full-width 3:2 photo, then name, price, actions). The marks are hidden below 1024px. The booking field is a 7:5 grid with 112px vertical padding (72px on phones). The footer is logo (104px), tagline and right-aligned links, collapsing to one column on phones.
+Below 1024px the register has no photo frame, on purpose: each row leads with its own photograph, so the pictures are large on narrow screens. On tablets the row is a 5:6 split (4:3 photo beside name, price and actions); below 640px it stacks (full-width 3:2 photo, then name, price, actions). The marks are hidden below 1024px. The booking field is a 7:5 grid with 112px vertical padding (72px on phones). The footer is logo (104px), the tagline with one muted line under it on what the name means, and right-aligned links, collapsing to one column on phones.
 
 ## Elevation & Depth
 
@@ -253,6 +253,9 @@ A sticky 4:5 frame on paper with every place's photograph stacked. The active ph
 
 ### Details dialog and drawer
 From 640px, a centred Radix dialog (960px max, two columns: gallery left, facts right) that grows out of the frame's photograph through a 520ms view transition; otherwise it rises from 0.96 (250ms in, 150ms out). Below 640px, a Vaul bottom drawer at up to 92% of the screen with a 16:9 gallery on top; the drawer scrolls, so Vaul's tall overscroll filler (its `::after`) is removed to leave no empty scroll space under the content. The text column holds the title, location, price, summary, facts with 20px Tabler line icons in muted, the amenities in two columns under a label, check-in and check-out rows, and the primary button.
+
+### Place page
+Each place also has its own page, `/places/<slug>`, for links that are shared and for search engines. It holds the same content as the dialog: the photographs framed at 4:5 and held in view (sticky at 104px) beside the text column, which opens with the place's name as the page h1 at the headline size; below 640px the photographs come first at 3:2. "See details" is a link to that page; a plain click opens the dialog or drawer instead, and a click with a modifier key opens the page. Each page has its own title, description, canonical link and a 1200×630 share image cropped from its main photograph (`scripts/build-share-images.py`).
 
 ### Gallery
 An Embla carousel filling the dialog's photo column: drag or swipe, arrow keys, and a bar along the foot with a pill counter ("2 / 3") on the left and two 44px round buttons on the right. Disabled ends stay focusable at 40% opacity; buttons scale to 0.94 on press.

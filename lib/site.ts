@@ -51,6 +51,8 @@ export const site = {
   shortName: 'Amihan',
   url: 'https://theamihan.com',
   tagline: 'Where the Breeze Leads You Home',
+  /** what the name means, under the tagline (PAGASA: the northeast monsoon, usually November to March) */
+  nameMeaning: 'Amihan is the cool northeast wind that blows across the Philippines from November to March.',
   mainAction: 'Book a stay',
   email: 'hello@theamihan.com',
   checkIn: 'From 14:00, self check-in',
@@ -162,6 +164,9 @@ export const amenityLabel: Record<Amenity, string> = {
 /** the Direct channel and the Dashboard need Supabase. Until a deployment has it, the site stays as it was: Airbnb is
  *  the main action and the request pages and Dashboard do not exist (NEXT_PUBLIC_ variables are fixed at build time). */
 export const directChannelOn = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL);
+
+/** a place's own page */
+export const placePath = (p: Pick<Property, 'slug'>) => `/places/${p.slug}`;
 
 /** a place by its slug */
 export const destinationBySlug = (slug: string) => destinations.find((p) => p.slug === slug);

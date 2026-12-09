@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { RegisterPage } from '@/components/variants/RegisterPage';
-import { destinations, directChannelOn, site } from '@/lib/site';
+import { destinations, placePath, site } from '@/lib/site';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
@@ -25,7 +25,7 @@ const structuredData = {
           address: { '@type': 'PostalAddress', addressLocality: p.city, addressCountry: 'PH' },
           checkinTime: '14:00',
           checkoutTime: '11:00',
-          ...(directChannelOn ? { url: `${site.url}/book/${p.slug}` } : {}),
+          url: `${site.url}${placePath(p)}`,
           parentOrganization: { '@id': org['@id'] },
         },
       })),

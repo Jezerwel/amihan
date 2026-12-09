@@ -1,4 +1,4 @@
-// The frame of the inner pages (a place's request page, the privacy notice): the register's header, faces and colours.
+// The frame of the inner pages (a place's page, its request page, the privacy notice): the register's header, faces and colours.
 import type { ReactNode } from 'react';
 import { display, rootFaces, text } from '@/components/fonts';
 import { site, withBase } from '@/lib/site';
@@ -24,7 +24,10 @@ export function SiteShell({ children, back = { href: '/#luzon', label: 'All plac
       <main id="top">{children}</main>
       <footer className="v2-footer v2-footer--inner">
         <div className="v2-wrap v2-footer__grid">
-          <p className="v2-footer__tagline">{site.tagline}</p>
+          <div className="v2-footer__brand">
+            <p className="v2-footer__tagline">{site.tagline}</p>
+            <p className="v2-footer__meaning">{site.nameMeaning}</p>
+          </div>
           <ul className="v2-footer__links">
             <li><a href="/privacy">Privacy</a></li>
             <li><a href={`mailto:${site.email}`}>Email us</a></li>

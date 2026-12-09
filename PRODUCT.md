@@ -33,7 +33,7 @@ Open decision (not confirmed by the client). What the repository shows: one grou
 - **Server and database.** Next.js 16 on Vercel with Supabase (Postgres, Auth, private Storage) for the Direct channel and the Dashboard (docs/adr/0001). The home page and the privacy notice are still static.
 - **Content lives in `lib/site.ts`.** One resort (Amihan Sol del Mar Resort, Antique) and six residences: Saint Dominique (Iloilo City), SMDC Residence (Pampanga), SMDC Residence (Quezon City), Coastal Coast Residence (Boracay), Megaworld Residence (NAIA, Metro Manila), Megaworld Residence (Davao City).
 - **Proof of identity is sensitive personal information** (Data Privacy Act of 2012): collected with consent, kept private, deleted on a schedule (docs/adr/0004). The privacy notice (`/privacy`) is a draft that needs legal review.
-- **Place details** open in a dialog on desktop and a drawer on phones.
+- **Place details** open in a dialog on desktop and a drawer on phones, and each place has its own page at `/places/<slug>` to share and to be found by search engines.
 - **Terminology.** The group is "Amihan Luxury Estate Collection" ("Amihan" for short). A "destination" or "place" is any of the seven; a "residence" is a condo unit; "the resort" is Sol del Mar. The main action is "Book a stay"; on a place it is "Request to book". Booking words are defined in GLOSSARY.md.
 - **Not yet supplied:** each place's real Airbnb URL (links open an Airbnb city search until then).
 

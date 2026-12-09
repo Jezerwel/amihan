@@ -1,7 +1,9 @@
 ---
-for: 'Building, changing or reviewing what opens from "See details": the details dialog, the phone drawer and the photo gallery inside them.'
+for: 'Building, changing or reviewing a place''s details: the dialog and phone drawer that open from "See details", the place''s own page at /places/<slug>, and the photo gallery in them.'
 materials:
   - components/CondoDetails.tsx
+  - app/places/[slug]/page.tsx
+  - components/booking/book.css
   - components/Gallery.tsx
   - public/assets/site.css
 ---
@@ -27,10 +29,18 @@ hand-off.
   foot with a pill counter ("2 / 3") on the left and two 44px round buttons on
   the right; disabled ends stay focusable at 40% opacity.
 - Close is a 44px icon button with an accessible name.
+- Every place also has its own page, `/places/<slug>`, with the same body: the
+  photographs framed at 4:5 and sticky beside the text (3:2 and first below
+  640px), the name as the h1. Each page has its own title, description,
+  canonical link and a 1200×630 share image cropped from the main photograph.
+- "See details" is a real link to that page. A plain click opens the dialog or
+  drawer in place and focus returns to the link on close; a click with a
+  modifier key, a copied link and search engines get the page.
 
 ## Never
 
-- Never send a guest to a new page for details; open the dialog or drawer in
-  place.
+- Never make a plain click on "See details" leave the register; open the dialog
+  or drawer in place, and keep the page for links that are shared or opened in
+  a new tab.
 - Never put green on the fact icons; they are muted, because they cannot be
   pressed.

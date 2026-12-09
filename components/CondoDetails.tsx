@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type ComponentType, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ComponentType, type MouseEvent, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Drawer } from 'vaul';
@@ -8,7 +8,7 @@ import {
   IconAirConditioning, IconBeach, IconBed, IconDesk, IconParking, IconPool, IconRulerMeasure, IconToolsKitchen2,
   IconCoffee, IconUsers, IconWashMachine, IconWifi, IconX,
 } from '@tabler/icons-react';
-import { amenityLabel, directChannelOn, peso, photosOf, site, type Amenity, type Property } from '@/lib/site';
+import { amenityLabel, directChannelOn, peso, photosOf, placePath, site, type Amenity, type Property } from '@/lib/site';
 import { Gallery } from './Gallery';
 import { withBase } from '@/lib/site';
 
@@ -31,7 +31,8 @@ function usePhone() {
   return phone;
 }
 
-function Body({ condo, title, close, photoName }: { condo: Property; title: ReactNode; close: ReactNode; photoName?: string }) {
+/** a place's photographs, facts and booking action: inside the dialog and drawer, and on the place's own page */
+export function Body({ condo, title, close, photoName }: { condo: Property; title: ReactNode; close?: ReactNode; photoName?: string }) {
   const facts = [
     { Icon: IconBed, text: condo.layout },
     ...(condo.areaM2 ? [{ Icon: IconRulerMeasure, text: `${condo.areaM2} m²` }] : []),
@@ -98,12 +99,14 @@ export type Morph = { name: string; from: () => HTMLElement | null };
 
 type TransitionDoc = Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } };
 
-/** "See details" on a property: its facts, amenities and its Airbnb button, in a dialog or a drawer.
+/** "See details" on a place: a link to its page that, once the page runs, opens the place in a dialog or a drawer
+ *  instead (a new tab, a copied link and search engines still get the page).
  *  With `morph`, the dialog opens and closes as a view transition from that photograph (desktop only). */
 export function CondoDetails({ condo, children, morph }: { condo: Property; children: ReactNode; morph?: Morph }) {
   const phone = usePhone();
   const [open, setOpen] = useState(false);
   const [morphing, setMorphing] = useState(false);
+  const link = useRef<HTMLAnchorElement>(null);
 
   const change = (next: boolean) => {
     const doc = document as TransitionDoc;
@@ -121,17 +124,26 @@ export function CondoDetails({ condo, children, morph }: { condo: Property; chil
     t.finished.finally(() => { source.style.viewTransitionName = ''; setMorphing(false); });
   };
   const label = `See details of ${condo.name} in ${condo.location}`;
+  // a plain click opens the quick view; a click with a modifier key or another button follows the link
+  const openHere = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (phone) setOpen(true); else change(true);
+  };
   const Trigger = (
-    <button type="button" className="link tile__details" aria-label={label}>{children}</button>
+    <a ref={link} href={placePath(condo)} className="link tile__details" aria-label={label} aria-haspopup="dialog"
+      onClick={openHere}>{children}</a>
   );
+  /** there is no Radix trigger to hand focus back to, so it goes back to the link */
+  const backToLink = (e: Event) => { e.preventDefault(); link.current?.focus(); };
 
   if (phone) {
     return (
-      <Drawer.Root>
-        <Drawer.Trigger asChild>{Trigger}</Drawer.Trigger>
+      <Drawer.Root open={open} onOpenChange={setOpen}>
+        {Trigger}
         <Drawer.Portal>
           <Drawer.Overlay className="details__overlay" />
-          <Drawer.Content className="details details--drawer" aria-describedby={undefined}>
+          <Drawer.Content className="details details--drawer" aria-describedby={undefined} onCloseAutoFocus={backToLink}>
             <div className="details__grip" aria-hidden="true" />
             <Body
               condo={condo}
@@ -146,10 +158,11 @@ export function CondoDetails({ condo, children, morph }: { condo: Property; chil
 
   return (
     <Dialog.Root open={open} onOpenChange={change}>
-      <Dialog.Trigger asChild>{Trigger}</Dialog.Trigger>
+      {Trigger}
       <Dialog.Portal>
         <Dialog.Overlay className="details__overlay details__overlay--dialog" />
-        <Dialog.Content className="details details--dialog" aria-describedby={undefined} data-morph={morphing ? '' : undefined}>
+        <Dialog.Content className="details details--dialog" aria-describedby={undefined} data-morph={morphing ? '' : undefined}
+          onCloseAutoFocus={backToLink}>
           <Body
             condo={condo}
             photoName={morph && open ? morph.name : undefined}
