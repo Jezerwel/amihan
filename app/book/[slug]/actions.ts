@@ -26,12 +26,12 @@ const schema = z.object({
   checkIn: z.string(),
   checkOut: z.string(),
   guests: z.coerce.number().int(),
-  name: z.string().trim().min(2, 'Enter your full name.').max(120, 'Use at most 120 characters.'),
-  email: z.string().trim().max(254).pipe(z.email('Enter an email address like name@example.com.')),
-  phone: z.string().trim().regex(/^\+?[0-9 ()-]{7,20}$/, 'Enter a phone number, for example +63 917 123 4567.'),
+  name: z.string().trim().min(2, 'Please enter your full name.').max(120, 'Use at most 120 characters.'),
+  email: z.string().trim().max(254).pipe(z.email('Please enter an email address like name@example.com.')),
+  phone: z.string().trim().regex(/^\+?[0-9 ()-]{7,20}$/, 'Please enter a phone number, for example +63 917 123 4567.'),
   arrival: z.string().trim().max(40).optional().default(''),
   note: z.string().trim().max(1000, 'Use at most 1,000 characters.').optional().default(''),
-  consent: z.literal('on', { error: 'Agree to how we use your ID to send the request.' }),
+  consent: z.literal('on', { error: 'Please agree to how we use your ID so we can send your request.' }),
 });
 
 /** the file's real type from its first bytes, whatever its name says */
@@ -65,19 +65,19 @@ export async function submitRequest(form: FormData): Promise<RequestResult> {
       const key = String(issue.path[0]) as Field;
       if (!fields[key]) fields[key] = issue.message;
     }
-    return fail('Some details need a look.', fields);
+    return fail('A few details need a look before we can send your request.', fields);
   }
   const v = parsed.data;
   const place = destinationBySlug(v.slug);
   const checkIn = parseIsoDate(v.checkIn);
   const checkOut = parseIsoDate(v.checkOut);
   if (!place) return fail('This place is not on the site.');
-  if (!checkIn || !checkOut) return fail('Choose your dates.', { dates: 'Choose a check-in and a check-out date.' });
+  if (!checkIn || !checkOut) return fail('Please choose your dates.', { dates: 'Please choose a check-in and a check-out date.' });
 
   const h = await headers();
   const ip = (h.get('x-forwarded-for') ?? '').split(',')[0].trim() || h.get('x-real-ip') || 'unknown';
   if (!(await turnstileOk(String(form.get('cf-turnstile-response') ?? ''), ip))) {
-    return fail('We could not check that you are a person. Wait a moment and try again.', { check: 'Try the check again.' });
+    return fail('We could not check that you are a person. Please wait a moment and try again.', { check: 'Please try the check again.' });
   }
 
   const db = adminClient();
@@ -85,7 +85,7 @@ export async function submitRequest(form: FormData): Promise<RequestResult> {
   const since = new Date(Date.now() - 3_600_000).toISOString();
   const { count } = await db.from('request_attempts').select('*', { count: 'exact', head: true }).eq('ip_hash', ipHash).gte('at', since);
   if ((count ?? 0) >= REQUESTS_PER_HOUR) {
-    return fail('Too many requests from this connection. Try again in an hour, or email us.');
+    return fail('We have had too many requests from this connection. Please try again in an hour, or email us and we will help.');
   }
   await db.from('request_attempts').insert({ ip_hash: ipHash });
 
@@ -95,17 +95,17 @@ export async function submitRequest(form: FormData): Promise<RequestResult> {
   if (problem) return fail(stayProblemText[problem], problem === 'guests' ? { guests: stayProblemText[problem] } : { dates: stayProblemText[problem] });
 
   const file = form.get('id');
-  if (!(file instanceof File) || file.size === 0) return fail('Add a photo of your ID.', { id: 'Add a photo or PDF of a government ID.' });
-  if (file.size > MAX_ID_BYTES) return fail('The ID file is too large.', { id: 'Use a file of up to 4 MB.' });
+  if (!(file instanceof File) || file.size === 0) return fail('Please add a photo of your ID.', { id: 'Please add a photo or PDF of a government ID.' });
+  if (file.size > MAX_ID_BYTES) return fail('The ID file is too large.', { id: 'Please use a file of up to 4 MB.' });
   const bytes = new Uint8Array(await file.arrayBuffer());
   const kind = sniff(bytes);
-  if (!kind) return fail('We cannot read that ID file.', { id: 'Send a JPG, PNG, WebP or PDF file.' });
+  if (!kind) return fail('We cannot read that ID file.', { id: 'Please send a JPG, PNG, WebP or PDF file.' });
 
   const idPath = `${place.slug}/${randomUUID()}.${kind.ext}`;
   const upload = await db.storage.from('proof-of-identity').upload(idPath, bytes, { contentType: kind.type, upsert: false });
   if (upload.error) {
     console.error('[request] upload failed', upload.error.message);
-    return fail('We could not save your ID. Try again in a moment.');
+    return fail('We could not save your ID. Please try again in a moment.');
   }
 
   const { data, error } = await db.rpc('create_booking_request', {
@@ -117,7 +117,7 @@ export async function submitRequest(form: FormData): Promise<RequestResult> {
     await db.storage.from('proof-of-identity').remove([idPath]);
     if (error?.message.includes('nights_taken')) return fail(stayProblemText.taken, { dates: stayProblemText.taken });
     console.error('[request] insert failed', error?.message);
-    return fail('We could not send your request. Try again in a moment.');
+    return fail('We could not send your request. Please try again in a moment.');
   }
 
   const row = data as StayRow;

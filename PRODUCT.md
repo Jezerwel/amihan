@@ -43,7 +43,7 @@ Open decision (not confirmed by the client). What the repository shows: one grou
 - **Names come from the client's brand board and are not final.** Each destination also has a brand-board icon (`mark` in `lib/site.ts`).
 - **Logos:** `public/assets/brand/amihan-emblem.svg`, `amihan-lockup.svg`, `amihan-logo.svg`, `amihan-logo-cream.svg`, built by `scripts/build-logo.py` from the brand board.
 - **Tagline:** "Where the Breeze Leads You Home".
-- **Voice (carried from the incumbent site, not separately confirmed for Amihan):** say what it is plainly; facts over adjectives; buttons are a verb and an object; sentence case; no exclamation marks; pesos as ₱2,400; 24-hour times.
+- **Voice (confirmed December 2026): hospitable and welcoming.** Amihan speaks as a host welcoming a guest, "we" to "you": thank and welcome the guest, say what happens next, ask kindly ("Please…"), apologise once when we let them down. Warmth comes from what we do, not from adjectives or exclamation marks; facts the guest compares still come first. Buttons are a verb and an object; sentence case; pesos as ₱2,400; 24-hour times. Staff screens stay plain. Details in `.ghost/foundation.voice.md`.
 
 ## Evidence on Hand
 

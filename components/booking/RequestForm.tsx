@@ -99,7 +99,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
     setErrors((e) => ({ ...e, id: undefined }));
     if (!f) return;
     if (f.type === 'application/pdf') {
-      if (f.size > 4 * 1024 * 1024) { setErrors((e) => ({ ...e, id: 'Use a PDF of up to 4 MB, or a photo.' })); return; }
+      if (f.size > 4 * 1024 * 1024) { setErrors((e) => ({ ...e, id: 'Please use a PDF of up to 4 MB, or a photo.' })); return; }
       setFile(f); setPreview(null); return;
     }
     setReading(true);
@@ -108,7 +108,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
       setFile(small);
       setPreview(URL.createObjectURL(small));
     } catch {
-      setErrors((e) => ({ ...e, id: 'We cannot read this photo. Send a JPG, PNG or PDF.' }));
+      setErrors((e) => ({ ...e, id: 'We cannot read this photo. Please send a JPG, PNG or PDF.' }));
     } finally {
       setReading(false);
     }
@@ -124,15 +124,15 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
     if (pending) return;
     const form = e.currentTarget;
     const local: Partial<Record<Field, string>> = {};
-    if (!stay) local.dates = 'Choose a check-in and a check-out date.';
-    if (!file) local.id = 'Add a photo or PDF of a government ID.';
+    if (!stay) local.dates = 'Please choose a check-in and a check-out date.';
+    if (!file) local.id = 'Please add a photo or PDF of a government ID.';
     if (!form.checkValidity()) {
       for (const el of Array.from(form.elements) as HTMLInputElement[]) {
         if (el.name && !el.validity.valid) local[el.name as Field] ??= el.validationMessage;
       }
     }
     if (Object.keys(local).length) {
-      setErrors(local); setMessage('Some details need a look.'); focusFirstError(local); return;
+      setErrors(local); setMessage('A few details need a look before we can send your request.'); focusFirstError(local); return;
     }
     const data = new FormData(form);
     data.set('slug', place.slug);
@@ -147,7 +147,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
       if (res.ok) { setSent(res); window.scrollTo({ top: 0 }); return; }
       setErrors(res.fields); setMessage(res.message); focusFirstError(res.fields);
     } catch {
-      setMessage('We could not reach the server. Check your connection and try again.');
+      setMessage('We could not reach our server. Please check your connection and try again.');
     } finally {
       setPending(false);
     }
@@ -158,16 +158,17 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
       <div className="v2-wrap book book--sent">
         <div className="book__sent" role="status">
           <p className="book__eyebrow">Reference {sent.ref}</p>
-          <h1>We have your request</h1>
+          <h1>Thank you, we have your request</h1>
           <p className="book__lead">
-            We hold {formatDate(stay.checkIn)} to {formatDate(stay.checkOut)} at {place.name} for you for {HOLD_HOURS} hours,
-            and we reply to <strong>{sent.email}</strong> before then.
+            We are holding {formatDate(stay.checkIn)} to {formatDate(stay.checkOut)} at {place.name} for you for {HOLD_HOURS}{' '}
+            hours, and we will reply to <strong>{sent.email}</strong> before then.
           </p>
           <ul className="book__next">
             <li>We check your request and your ID.</li>
             <li>If we accept, we email you the payment details. You pay nothing before that.</li>
             <li>Once your payment arrives, we send the check-in details.</li>
           </ul>
+          <p className="book__lead">We look forward to welcoming you to {place.name}.</p>
           <a className="v2-request" href="/#luzon">See all places</a>
         </div>
       </div>
@@ -239,7 +240,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
                 <IconPlus size={20} stroke={1.75} aria-hidden />
               </button>
             </div>
-            <p className="book__help">This place takes up to {place.guests}.</p>
+            <p className="book__help">This place sleeps up to {place.guests} guests.</p>
             {errorText('guests')}
           </section>
 
@@ -270,7 +271,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
                 </select>
               </div>
               <div className="book__field book__field--wide">
-                <label htmlFor="f-note">Anything we should know <span>(optional)</span></label>
+                <label htmlFor="f-note">Anything we should know before you arrive <span>(optional)</span></label>
                 <textarea id="f-note" name="note" rows={3} maxLength={1000} enterKeyHint="done" {...err('note')} />
                 {errorText('note')}
               </div>
@@ -281,7 +282,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
             <h2 id="h-id">Your ID</h2>
             <p className="book__help">
               A photo of a government ID (passport, driver&rsquo;s licence, UMID, national ID) of the person booking. We use it only to
-              decide on this request and to check you in.
+              decide on this request and to check you in, and we keep it private.
             </p>
             {file ? (
               <div className="book__file">

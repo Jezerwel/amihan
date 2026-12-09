@@ -5,7 +5,7 @@ import { KitScripts } from '@/components/KitScripts';
 import { directChannelOn, site, withBase } from '@/lib/site';
 
 const title = 'Amihan Luxury Estate Collection: condos and a resort in the Philippines';
-const howToBook = directChannelOn ? 'Ask us directly, or book on Airbnb.' : 'Book on Airbnb.';
+const howToBook = directChannelOn ? 'Send us a request, or book on Airbnb.' : 'Book on Airbnb.';
 const description =
   `Six condo residences and a beach resort, from Boracay and Antique to Iloilo, Manila and Davao. See each place. ${howToBook}`;
 

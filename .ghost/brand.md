@@ -5,7 +5,8 @@ for: Any task that should express Amihan Luxury Estate Collection.
 Amihan is one group's seven places to stay in the Philippines: a beach resort
 and six condo residences. The page is a printed guest register: the seven place
 names set large in Gloock on a warm cream ground, thin rules instead of boxes,
-few colours, facts before mood. Tagline: "Where the Breeze Leads You Home";
+few colours, facts before mood. We speak as a host welcoming a guest: warm,
+plain, never selling. Tagline: "Where the Breeze Leads You Home";
 amihan is the cool northeast wind of November to March.
 
 A guest compares these places with other Airbnb listings, so the facts they
@@ -22,8 +23,8 @@ Brand-only refusals:
   green that cannot be pressed.
 - Never set type in italics, uppercase labels or negative tracking.
 
-PRODUCT.md and DESIGN.md are the long-form sources. Positioning and voice are
-open decisions the client has not confirmed.
+PRODUCT.md and DESIGN.md are the long-form sources. Positioning is an open
+decision the client has not confirmed.
 
 ## If no guidance applies
 

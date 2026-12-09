@@ -16,7 +16,7 @@ export type StaySummary = {
   estimatedTotal: string;
 };
 
-const sign = '\n\nAmihan Luxury Estate Collection';
+const sign = '\n\nWarm regards,\nAmihan Luxury Estate Collection';
 const lines = (s: StaySummary) =>
   [
     `${s.placeName}, ${s.placeWhere}`,
@@ -29,27 +29,27 @@ const lines = (s: StaySummary) =>
 
 export const requestReceived = (s: StaySummary): Mail => ({
   subject: `We have your request for ${s.placeName}`,
-  text: `Hello ${s.guestName},\n\nWe have your booking request. We hold these nights for you for ${HOLD_HOURS} hours while we check it, and we reply by email before then.\n\n${lines(s)}\n\nThis is a request, not yet a confirmed stay. Please do not pay anything until we accept it.${sign}`,
+  text: `Hello ${s.guestName},\n\nThank you for your booking request. We are holding these nights for you for ${HOLD_HOURS} hours while we check it, and we will reply by email before then.\n\n${lines(s)}\n\nThis is a request, not yet a confirmed stay, so please do not pay anything until we accept it. If you have a question in the meantime, just reply to this email.${sign}`,
 });
 
 export const requestAccepted = (s: StaySummary, paymentMessage: string): Mail => ({
   subject: `Accepted: ${s.placeName}, ${formatDate(s.checkIn)}`,
-  text: `Hello ${s.guestName},\n\n${paymentMessage.trim()}\n\n${lines(s)}${sign}`,
+  text: `Hello ${s.guestName},\n\nWe have accepted your request, and we look forward to welcoming you.\n\n${paymentMessage.trim()}\n\n${lines(s)}${sign}`,
 });
 
 export const requestDeclined = (s: StaySummary, reason: string, idDeleted: boolean): Mail => ({
   subject: `Your request for ${s.placeName}`,
-  text: `Hello ${s.guestName},\n\nWe are sorry, we cannot accept your request for these dates.${reason.trim() ? `\n\n${reason.trim()}` : ''}\n\n${lines(s)}\n\n${idDeleted ? 'We have deleted the ID you sent us.' : 'We will delete the ID you sent us within a day.'} You are welcome to ask for other dates.${sign}`,
+  text: `Hello ${s.guestName},\n\nThank you for asking to stay with us. We are sorry, we cannot accept your request for these dates.${reason.trim() ? `\n\n${reason.trim()}` : ''}\n\n${lines(s)}\n\n${idDeleted ? 'We have deleted the ID you sent us.' : 'We will delete the ID you sent us within a day.'} You are welcome to ask for other dates, or to look at our other places.${sign}`,
 });
 
 export const requestExpired = (s: StaySummary): Mail => ({
   subject: `Your request for ${s.placeName} has expired`,
-  text: `Hello ${s.guestName},\n\nWe could not answer your request within ${HOLD_HOURS} hours, so these nights are no longer held for you. We are sorry. If you still want to stay, please send a new request.\n\n${lines(s)}\n\nWe will delete the ID you sent us within a day.${sign}`,
+  text: `Hello ${s.guestName},\n\nWe are sorry: we could not answer your request within ${HOLD_HOURS} hours, so these nights are no longer held for you. If you would still like to stay, please send a new request.\n\n${lines(s)}\n\nWe will delete the ID you sent us within a day.${sign}`,
 });
 
 export const stayCancelled = (s: StaySummary, reason: string): Mail => ({
   subject: `Cancelled: ${s.placeName}, ${formatDate(s.checkIn)}`,
-  text: `Hello ${s.guestName},\n\nYour stay has been cancelled.${reason.trim() ? `\n\n${reason.trim()}` : ''}\n\n${lines(s)}\n\nIf you think this is a mistake, reply to this email.${sign}`,
+  text: `Hello ${s.guestName},\n\nWe have cancelled your stay.${reason.trim() ? `\n\n${reason.trim()}` : ''}\n\n${lines(s)}\n\nIf you think this is a mistake, please reply to this email and we will look into it. We hope to welcome you another time.${sign}`,
 });
 
 export const staffNewRequest = (s: StaySummary, dashboardUrl: string): Mail => ({

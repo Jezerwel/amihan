@@ -29,8 +29,8 @@ export function RegisterPage({ mode = 'hover' }: { mode?: FrameMode }) {
         <div className="v2-intro">
           <h1>Seven places to stay in the Philippines</h1>
           <p>
-            A beach resort and six condo residences, from Pampanga in the north to Davao in the south, from{' '}
-            <span data-assumed="">{peso(lowestPrice)}</span> a night. {directChannelOn ? 'Ask us directly, or book on Airbnb.' : 'Every one is booked on Airbnb.'}
+            Welcome to Amihan. A beach resort and six condo residences, from Pampanga in the north to Davao in the south,
+            from <span data-assumed="">{peso(lowestPrice)}</span> a night. {directChannelOn ? 'Send us a request, or book on Airbnb.' : 'You book each one on Airbnb.'}
           </p>
         </div>
         <Register mode={mode} />
@@ -38,15 +38,15 @@ export function RegisterPage({ mode = 'hover' }: { mode?: FrameMode }) {
 
       <section className="v2-booking" id="booking" aria-labelledby="v2-booking-h">
         <div className="v2-wrap v2-booking__grid">
-          <h2 id="v2-booking-h">{directChannelOn ? 'Ask us directly, or book on Airbnb' : 'Booked and paid on Airbnb'}</h2>
+          <h2 id="v2-booking-h">{directChannelOn ? 'Book with us, or on Airbnb' : 'Book your stay on Airbnb'}</h2>
           <div className="v2-booking__text">
             {directChannelOn ? <p>
-              Choose your nights on a place&rsquo;s page and send us a request. We hold the nights for 24 hours and reply
-              by email. Once we accept, we send the payment details; you pay nothing before that. Every place is
-              also listed on Airbnb, where you book and pay through Airbnb.
+              Choose your nights on a place&rsquo;s page and send us a request. We hold the nights for you for 24 hours
+              and reply by email. Once we accept, we send the payment details; you pay nothing before that. Every place
+              is also on Airbnb, if you would rather book there. We look forward to welcoming you.
             </p> : <p>
-              Every Amihan place is listed on Airbnb. You book, pay and message the host there, and Airbnb pays
-              the host only after check-in.
+              Every Amihan place is listed on Airbnb. You book, pay and message us there, and Airbnb pays us only
+              after you check in. We look forward to welcoming you.
             </p>}
             <dl>
               <div><dt>Check-in</dt><dd>{site.checkIn}</dd></div>
