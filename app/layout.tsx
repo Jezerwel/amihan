@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Analytics } from '@vercel/analytics/next';
 import { KitScripts } from '@/components/KitScripts';
-import { directChannelOn, withBase } from '@/lib/site';
+import { directChannelOn, site, withBase } from '@/lib/site';
 
 const title = 'Amihan Luxury Estate Collection: condos and a resort in the Philippines';
 const howToBook = directChannelOn ? 'Ask us directly, or book on Airbnb.' : 'Book on Airbnb.';
@@ -10,6 +10,7 @@ const description =
   `Six condo residences and a beach resort, from Boracay and Antique to Iloilo, Manila and Davao. See each place. ${howToBook}`;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title,
   description,
   icons: {
@@ -19,9 +20,9 @@ export const metadata: Metadata = {
     ],
     apple: { url: withBase('/apple-touch-icon.png'), sizes: '180x180' },
   },
-  openGraph: { type: 'website', title, description: `Seven places to stay across the Philippines. ${howToBook}` },
+  openGraph: { type: 'website', title, description: `Seven places to stay across the Philippines. ${howToBook}`, images: withBase('/share.jpg') },
   twitter: { card: 'summary_large_image' },
-  // canonical: add alternates.canonical once the domain is known
+  // canonical: each public page sets its own (a canonical here would pass down to every page)
   other: { 'site-kind': 'other', 'page-type': 'place', 'page-kind': 'place' },
 };
 
@@ -48,8 +49,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="stylesheet" href={withBase("/assets/layout/layout.css")} />
         <link rel="stylesheet" href={withBase("/assets/icons/icon.css")} />
         <link rel="stylesheet" href={withBase("/assets/site.css?v=amihan-1")} />
-        {/* the share picture: a relative path until the domain is known (then set metadataBase and openGraph.images) */}
-        <meta property="og:image" content={withBase("/share.jpg")} />
         <script dangerouslySetInnerHTML={{ __html: headScript }} />
         <link rel="modulepreload" href={withBase("/assets/moments/moments.js")} />
         <link rel="modulepreload" href={withBase("/assets/moments/lib.js")} />

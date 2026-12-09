@@ -3,9 +3,9 @@ import { SiteShell } from '@/components/SiteShell';
 import { site } from '@/lib/site';
 import { HOLD_HOURS, ID_KEEP_DAYS_AFTER_STAY } from '@/lib/booking/rules';
 
-export const metadata: Metadata = { title: 'Privacy notice | Amihan' };
+export const metadata: Metadata = { title: 'Privacy notice | Amihan', alternates: { canonical: '/privacy' } };
 
-// DRAFT, needs legal review (docs/adr/0004). The contact address is still the placeholder in lib/site.ts.
+// DRAFT, needs legal review (docs/adr/0004).
 export default function PrivacyPage() {
   return (
     <SiteShell back={{ href: '/', label: 'Home' }}>

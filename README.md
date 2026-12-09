@@ -4,7 +4,7 @@ Website for Amihan Luxury Estate Collection: a beach resort and six condo reside
 
 Built with Next.js 16 on Vercel, with Supabase for the database, staff sign-in and the private storage of guests' IDs. Words are defined in `GLOSSARY.md`; the decisions behind the design are in `docs/adr/`.
 
-Live at https://amihan-properties.vercel.app/. Vercel builds and publishes every push to `main` through its GitHub integration.
+Live at https://theamihan.com/. Vercel builds and publishes every push to `main` through its GitHub integration.
 
 ## Run it
 
@@ -60,5 +60,4 @@ Until `NEXT_PUBLIC_SUPABASE_URL` is set, the site runs as before: Airbnb is the 
 
 - The real listings. The seven names and locations come from the client's brand board and are not final. Every district, price, size, amenity, summary and photograph is a stand-in.
 - Each place's own Airbnb listing URL (the links open an Airbnb search for the city until then), and the Booking.com URL of each place listed there.
-- The site's domain (then set `metadataBase` and the canonical link in `app/layout.tsx`).
 - The payment details in Dashboard > Settings > Payment message, and a legal review of the privacy notice.

@@ -11,7 +11,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = destinationBySlug((await params).slug);
-  return p ? { title: `Request to book ${p.name}, ${p.location} | Amihan`, description: `Choose your nights at ${p.name} and send a booking request to Amihan.` } : {};
+  return p ? { title: `Request to book ${p.name}, ${p.location} | Amihan`, description: `Choose your nights at ${p.name} and send a booking request to Amihan.`, alternates: { canonical: `/book/${p.slug}` } } : {};
 }
 
 export default async function BookPage({ params }: Props) {
