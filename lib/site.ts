@@ -49,7 +49,7 @@ export type Property = {
 export const site = {
   name: 'Amihan Group of Properties',
   shortName: 'Amihan',
-  tagline: 'Places that feel like home',
+  tagline: 'Where the Breeze Leads You Home',
   mainAction: 'Book a stay',
   email: 'hello@amihan.example',
   checkIn: 'From 14:00, self check-in',

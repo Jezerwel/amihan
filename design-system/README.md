@@ -1,6 +1,6 @@
 # Amihan Group of Properties
 
-Amihan Group of Properties runs a beach resort and six condo residences across the Philippines. Every place is booked on Airbnb, so the website shows each place and sends the guest to its Airbnb listing. Tagline: "Places that feel like home". Product facts and the things never to invent are in `../PRODUCT.md`.
+Amihan Group of Properties runs a beach resort and six condo residences across the Philippines. Every place is booked on Airbnb, so the website shows each place and sends the guest to its Airbnb listing. Tagline: "Where the Breeze Leads You Home". Product facts and the things never to invent are in `../PRODUCT.md`.
 
 Amihan replaces the earlier Alibio brand. `tokens.json` and `components.css` in this folder still hold the retired Alibio system (sea palette, TT Ramillas and Proxima Nova) and the site does not load them. The live values are in `public/assets/site.css` on top of the design kit's `public/assets/system.css`. Do not take colours or type from the two Alibio files.
 

@@ -42,7 +42,7 @@ Open decision (not confirmed by the client). What the repository shows: one grou
 - **Amihan replaces Alibio.** Alibio is retired. `design-system/tokens.json` and `design-system/components.css` still hold the Alibio system; they are stale and must not steer new work.
 - **Names come from the client's brand board and are not final.** Each destination also has a brand-board icon (`mark` in `lib/site.ts`).
 - **Logos:** `public/assets/brand/amihan-emblem.svg`, `amihan-lockup.svg`, `amihan-logo.svg`, `amihan-logo-cream.svg`, built by `scripts/build-logo.py` from the brand board.
-- **Tagline:** "Places that feel like home".
+- **Tagline:** "Where the Breeze Leads You Home".
 - **Voice (carried from the incumbent site, not separately confirmed for Amihan):** say what it is plainly; facts over adjectives; buttons are a verb and an object; sentence case; no exclamation marks; pesos as ₱2,400; 24-hour times.
 
 ## Evidence on Hand
