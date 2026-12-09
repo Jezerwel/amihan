@@ -51,8 +51,6 @@ export const site = {
   shortName: 'Amihan',
   url: 'https://theamihan.com',
   tagline: 'Where the Breeze Leads You Home',
-  /** what the name means, under the tagline (PAGASA: the northeast monsoon, usually November to March) */
-  nameMeaning: 'Amihan is the cool northeast wind that blows across the Philippines from November to March.',
   mainAction: 'Book a stay',
   email: 'hello@theamihan.com',
   checkIn: 'From 14:00, self check-in',

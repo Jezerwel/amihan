@@ -6,8 +6,7 @@ Amihan is one group's seven places to stay in the Philippines: a beach resort
 and six condo residences. The page is a printed guest register: the seven place
 names set large in Gloock on a warm cream ground, thin rules instead of boxes,
 few colours, facts before mood. We speak as a host welcoming a guest: warm,
-plain, never selling. Tagline: "Where the Breeze Leads You Home";
-amihan is the cool northeast wind of November to March.
+plain, never selling. Tagline: "Where the Breeze Leads You Home".
 
 A guest compares these places with other Airbnb listings, so the facts they
 compare (place, type, guests, size, price a night) come first. A person

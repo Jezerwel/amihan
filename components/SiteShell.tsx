@@ -24,10 +24,7 @@ export function SiteShell({ children, back = { href: '/#luzon', label: 'All plac
       <main id="top">{children}</main>
       <footer className="v2-footer v2-footer--inner">
         <div className="v2-wrap v2-footer__grid">
-          <div className="v2-footer__brand">
-            <p className="v2-footer__tagline">{site.tagline}</p>
-            <p className="v2-footer__meaning">{site.nameMeaning}</p>
-          </div>
+          <p className="v2-footer__tagline">{site.tagline}</p>
           <ul className="v2-footer__links">
             <li><a href="/privacy">Privacy</a></li>
             <li><a href={`mailto:${site.email}`}>Email us</a></li>

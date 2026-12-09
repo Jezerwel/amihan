@@ -59,10 +59,7 @@ export function RegisterPage({ mode = 'hover' }: { mode?: FrameMode }) {
       <footer className="v2-footer">
         <div className="v2-wrap v2-footer__grid">
           <img className="v2-footer__logo" src={withBase('/assets/brand/amihan-logo.svg')} alt={site.name} width={900} height={500} />
-          <div className="v2-footer__brand">
-            <p className="v2-footer__tagline">{site.tagline}</p>
-            <p className="v2-footer__meaning">{site.nameMeaning}</p>
-          </div>
+          <p className="v2-footer__tagline">{site.tagline}</p>
           <ul className="v2-footer__links">
             {directChannelOn && <li><a href="/privacy">Privacy</a></li>}
             <li><a href="https://www.airbnb.com/help" target="_blank" rel="noopener">Airbnb help</a></li>

@@ -213,7 +213,7 @@ A centred wrap of `min(1200px, 100vw − 2 × gutter)`; the gutter is 24px on ph
 
 From 1024px the intro and the register use an 8:4 grid with 48px between. Each register row is a three-column grid: 28px mark, name and facts, right-aligned price, with the actions under the name; rows are padded 18px/14px and separated by 1px rules. The 4:5 photo frame sits sticky at 104px from the top in the 4-column track, with the place's name, location, price and summary under it. Island groups stand 32px apart; the register ends 120px above the booking field.
 
-Below 1024px the register has no photo frame, on purpose: each row leads with its own photograph, so the pictures are large on narrow screens. On tablets the row is a 5:6 split (4:3 photo beside name, price and actions); below 640px it stacks (full-width 3:2 photo, then name, price, actions). The marks are hidden below 1024px. The booking field is a 7:5 grid with 112px vertical padding (72px on phones). The footer is logo (104px), the tagline with one muted line under it on what the name means, and right-aligned links, collapsing to one column on phones.
+Below 1024px the register has no photo frame, on purpose: each row leads with its own photograph, so the pictures are large on narrow screens. On tablets the row is a 5:6 split (4:3 photo beside name, price and actions); below 640px it stacks (full-width 3:2 photo, then name, price, actions). The marks are hidden below 1024px. The booking field is a 7:5 grid with 112px vertical padding (72px on phones). The footer is logo (104px), tagline and right-aligned links, collapsing to one column on phones.
 
 ## Elevation & Depth
 

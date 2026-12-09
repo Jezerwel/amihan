@@ -136,8 +136,6 @@ html:has(.v2) { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .v2-footer__grid { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px 48px; align-items: center; }
 .v2-footer__logo { height: 104px; width: auto; }
 .v2-footer__tagline { font-family: var(--v2-display), Georgia, serif; font-size: 24px; }
-/* what the name means, under the tagline */
-.v2-footer__meaning { margin-top: 8px; max-width: 44ch; color: var(--muted); font-size: 15px; }
 .v2-footer__links { list-style: none; margin: 0; padding: 0; display: grid; justify-items: end; }
 .v2-footer__links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 5px; }
 @media (hover: hover) and (pointer: fine) { .v2-footer__links a:hover { text-decoration-color: currentColor; } }
