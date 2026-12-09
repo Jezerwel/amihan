@@ -51,7 +51,7 @@ export const site = {
   shortName: 'Amihan',
   tagline: 'Where the Breeze Leads You Home',
   mainAction: 'Book a stay',
-  email: 'hello@amihan.example',
+  email: 'hello@theamihan.com',
   checkIn: 'From 14:00, self check-in',
   checkOut: 'By 11:00',
 } as const;

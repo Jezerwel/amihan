@@ -35,7 +35,7 @@ Open decision (not confirmed by the client). What the repository shows: one grou
 - **Proof of identity is sensitive personal information** (Data Privacy Act of 2012): collected with consent, kept private, deleted on a schedule (docs/adr/0004). The privacy notice (`/privacy`) is a draft that needs legal review.
 - **Place details** open in a dialog on desktop and a drawer on phones.
 - **Terminology.** The group is "Amihan Group of Properties" ("Amihan" for short). A "destination" or "place" is any of the seven; a "residence" is a condo unit; "the resort" is Sol del Mar. The main action is "Book a stay"; on a place it is "Request to book". Booking words are defined in GLOSSARY.md.
-- **Not yet supplied:** each place's real Airbnb URL (links open an Airbnb city search until then), the contact email (`hello@amihan.example` is a placeholder) and the site's domain.
+- **Not yet supplied:** each place's real Airbnb URL (links open an Airbnb city search until then) and the site's domain.
 
 ## Brand Commitments
 

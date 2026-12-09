@@ -60,5 +60,5 @@ Until `NEXT_PUBLIC_SUPABASE_URL` is set, the site runs as before: Airbnb is the 
 
 - The real listings. The seven names and locations come from the client's brand board and are not final. Every district, price, size, amenity, summary and photograph is a stand-in.
 - Each place's own Airbnb listing URL (the links open an Airbnb search for the city until then), and the Booking.com URL of each place listed there.
-- A contact address in place of `hello@amihan.example`, and the site's domain (then set `metadataBase` and the canonical link in `app/layout.tsx`).
+- The site's domain (then set `metadataBase` and the canonical link in `app/layout.tsx`).
 - The payment details in Dashboard > Settings > Payment message, and a legal review of the privacy notice.
