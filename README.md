@@ -32,6 +32,7 @@ npm run e2e     # the whole Direct channel in Chrome (Playwright), against the l
 ## Where things are
 
 - `PRODUCT.md`: who the site is for, what it must do, and what must never be invented. Read it before changing the site.
+- `.ghost/`: the brand guidance from `DESIGN.md` and `PRODUCT.md` as a ghost package, with review checks. Before changing the UI, run `npx ghost gather "<the task>"`, then `npx ghost pull <ids>`; after it, `npx ghost review`. The skill that teaches agents this loop is in `.claude/skills/ghost/`.
 - `GLOSSARY.md` and `docs/adr/`: the booking words (Channel, Booking request, Reservation, Blocked dates, Proof of identity) and why it works this way.
 - `lib/site.ts`: the content. The seven destinations, each with its name, location, price, layout, size, guests, amenities, photo, Airbnb link and, where it has one, Booking.com link (`bookingComUrl`); the check-in times and the contact address.
 - `lib/booking/`: the booking rules as pure functions (nights, holds, expiry, ID deletion, iCal, the emails' text), with their tests.

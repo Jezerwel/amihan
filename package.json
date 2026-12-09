@@ -29,6 +29,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@design-intelligence/ghost": "^0.37.0",
     "@playwright/test": "^1.65.2",
     "@types/node": "24.19.2",
     "@types/nodemailer": "^8.0.2",
