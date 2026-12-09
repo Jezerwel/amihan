@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-12-01T12:00:00Z",
-  "title": "Design System: Amihan Group of Properties",
+  "title": "Design System: Amihan Luxury Estate Collection",
   "extensions": {
     "colorMeta": {
       "cream": { "role": "neutral", "displayName": "Cream", "canonical": "oklch(95.1% 0.013 82.4)", "tonalRamp": ["oklch(15% 0.006 82.4)", "oklch(26% 0.008 82.4)", "oklch(37% 0.010 82.4)", "oklch(48% 0.012 82.4)", "oklch(60% 0.012 82.4)", "oklch(72% 0.010 82.4)", "oklch(84% 0.008 82.4)", "oklch(95% 0.006 82.4)"] },

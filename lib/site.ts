@@ -1,4 +1,4 @@
-// Amihan Group of Properties: the content in one place. The seven destinations and their names come from the
+// Amihan Luxury Estate Collection: the content in one place. The seven destinations and their names come from the
 // client's brand board (the names are not final). Districts, prices, sizes, amenities, summaries and every
 // photograph are stand-ins until the real listings arrive; replace each `airbnbUrl` and `bookingComUrl` (city searches for now) with the listing's own link.
 
@@ -47,7 +47,7 @@ export type Property = {
 };
 
 export const site = {
-  name: 'Amihan Group of Properties',
+  name: 'Amihan Luxury Estate Collection',
   shortName: 'Amihan',
   tagline: 'Where the Breeze Leads You Home',
   mainAction: 'Book a stay',

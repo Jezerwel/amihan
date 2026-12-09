@@ -29,7 +29,7 @@ export function RegisterPage({ mode = 'hover', wind = false }: { mode?: FrameMod
       <main id="top"><div className="v2-wrap">
         <div className="v2-intro">
           {wind && <WindField tone="cream" className="v2-wind v2-wind--intro" avoid="h1, p" />}
-          <h1>Luxury Estate Collection</h1>
+          <h1>Seven places to stay in the Philippines</h1>
           <p>
             A beach resort and six condo residences, from Pampanga in the north to Davao in the south, from{' '}
             <span data-assumed="">{peso(lowestPrice)}</span> a night. {directChannelOn ? 'Ask us directly, or book on Airbnb.' : 'Every one is booked on Airbnb.'}

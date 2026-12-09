@@ -1,5 +1,5 @@
 ---
-name: Amihan Group of Properties
+name: Amihan Luxury Estate Collection
 description: Seven places to stay in the Philippines, set as a large-type register on a cream ground and booked on Airbnb.
 colors:
   cream: "#f3eee5"
@@ -125,7 +125,7 @@ components:
     padding: "4px 12px"
 ---
 
-# Design System: Amihan Group of Properties
+# Design System: Amihan Luxury Estate Collection
 
 ## Overview
 

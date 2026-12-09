@@ -161,7 +161,7 @@ export async function addStaff(email: string): Promise<ActionResult> {
   if (error) return no('Could not add this person.');
   await sendMail(parsed.data, {
     subject: 'You can now use the Amihan Dashboard',
-    text: `You have been added as Amihan staff.\n\nSign in with this email address at:\n${siteUrl()}/sign-in\n\nAmihan Group of Properties`,
+    text: `You have been added as Amihan staff.\n\nSign in with this email address at:\n${siteUrl()}/sign-in\n\nAmihan Luxury Estate Collection`,
   });
   revalidatePath('/dashboard', 'layout');
   return ok(`Added ${parsed.data}. We emailed them how to sign in.`);

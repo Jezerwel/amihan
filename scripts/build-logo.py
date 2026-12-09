@@ -79,7 +79,7 @@ CINZEL = FONTS / 'cinzel-600.ttf'
 
 
 def stacked(gold, green, word, sub, name, bg=None):
-    """the full logo: the emblem, AMIHAN, and GROUP OF PROPERTIES between two rules"""
+    """the full logo: the emblem, AMIHAN, and LUXURY ESTATE COLLECTION between two rules"""
     W = 900
     ex, ey, ew, eh = VB
     scale = 600 / ew
@@ -88,21 +88,21 @@ def stacked(gold, green, word, sub, name, bg=None):
     top = eh * scale + 40
     d, w = text_path(CINZEL, 'AMIHAN', 150, 0, 0, tracking=0.06)
     parts.append(f'<path fill="{word}" transform="translate({(W - w) / 2:.1f} {top + 112:.1f})" d="{d}"/>')
-    d2, w2 = text_path(CINZEL, 'GROUP OF PROPERTIES', 40, 0, 0, tracking=0.14)
+    d2, w2 = text_path(CINZEL, 'LUXURY ESTATE COLLECTION', 34, 0, 0, tracking=0.14)
     y2 = top + 190
     parts.append(f'<path fill="{sub}" transform="translate({(W - w2) / 2:.1f} {y2:.1f})" d="{d2}"/>')
-    gap, rule = 26, 90
-    parts.append(f'<rect fill="{sub}" x="{(W - w2) / 2 - gap - rule:.1f}" y="{y2 - 15:.1f}" width="{rule}" height="2"/>')
-    parts.append(f'<rect fill="{sub}" x="{(W + w2) / 2 + gap:.1f}" y="{y2 - 15:.1f}" width="{rule}" height="2"/>')
+    gap, rule = 22, 70
+    parts.append(f'<rect fill="{sub}" x="{(W - w2) / 2 - gap - rule:.1f}" y="{y2 - 13:.1f}" width="{rule}" height="2"/>')
+    parts.append(f'<rect fill="{sub}" x="{(W + w2) / 2 + gap:.1f}" y="{y2 - 13:.1f}" width="{rule}" height="2"/>')
     H = y2 + 24
     back = f'<rect width="{W}" height="{H:.0f}" fill="{bg}"/>' if bg else ''
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H:.0f}" width="{W}" height="{H:.0f}" '
-           f'role="img" aria-label="Amihan Group of Properties">{GRAD}{back}' + '\n'.join(parts) + '</svg>\n')
+           f'role="img" aria-label="Amihan Luxury Estate Collection">{GRAD}{back}' + '\n'.join(parts) + '</svg>\n')
     (OUT / name).write_text(svg, encoding='utf-8')
 
 
 def lockup(gold, green, word, sub, name):
-    """the nav lockup: the emblem, then AMIHAN over GROUP OF PROPERTIES"""
+    """the nav lockup: the emblem, then AMIHAN over LUXURY ESTATE COLLECTION"""
     ex, ey, ew, eh = VB
     H = 200
     scale = H / eh
@@ -111,12 +111,12 @@ def lockup(gold, green, word, sub, name):
     x = emb_w + 28
     d, w = text_path(CINZEL, 'AMIHAN', 108, 0, 0, tracking=0.06)
     parts.append(f'<path fill="{word}" transform="translate({x:.1f} 128)" d="{d}"/>')
-    d2, w2 = text_path(CINZEL, 'GROUP OF PROPERTIES', 29, 0, 0, tracking=0.12)
+    d2, w2 = text_path(CINZEL, 'LUXURY ESTATE COLLECTION', 29, 0, 0, tracking=0.12)
     s2 = w / w2   # the subline spans the wordmark exactly
     parts.append(f'<path fill="{sub}" transform="translate({x + 2:.1f} 182) scale({s2:.4f} 1)" d="{d2}"/>')
     W = x + w + 4
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H}" width="{W:.0f}" height="{H}" '
-           f'role="img" aria-label="Amihan Group of Properties">{GRAD}' + '\n'.join(parts) + '</svg>\n')
+           f'role="img" aria-label="Amihan Luxury Estate Collection">{GRAD}' + '\n'.join(parts) + '</svg>\n')
     (OUT / name).write_text(svg, encoding='utf-8')
 
 

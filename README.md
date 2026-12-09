@@ -1,6 +1,6 @@
-# Amihan Group of Properties
+# Amihan Luxury Estate Collection
 
-Website for Amihan Group of Properties: a beach resort and six condo residences to stay in across the Philippines. Guests book a place three ways: a booking request on this site (the Direct channel), Airbnb, or Booking.com where the place has a listing. Staff decide on requests and see every place's calendar in the Dashboard (`/dashboard`).
+Website for Amihan Luxury Estate Collection: a beach resort and six condo residences to stay in across the Philippines. Guests book a place three ways: a booking request on this site (the Direct channel), Airbnb, or Booking.com where the place has a listing. Staff decide on requests and see every place's calendar in the Dashboard (`/dashboard`).
 
 Built with Next.js 16 on Vercel, with Supabase for the database, staff sign-in and the private storage of guests' IDs. Words are defined in `GLOSSARY.md`; the decisions behind the design are in `docs/adr/`.
 

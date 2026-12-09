@@ -65,7 +65,7 @@ function fold(line: string): string {
 export function emitIcal(name: string, events: readonly CalendarEvent[], now: Date): string {
   const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const lines = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Amihan Group of Properties//Direct channel//EN', 'CALSCALE:GREGORIAN',
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Amihan Luxury Estate Collection//Direct channel//EN', 'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH', `X-WR-CALNAME:${escape(name)}`,
     ...events.flatMap((e) => [
       'BEGIN:VEVENT', `UID:${e.uid}`, `DTSTAMP:${stamp}`,

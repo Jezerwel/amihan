@@ -1,6 +1,6 @@
-# Amihan Group of Properties
+# Amihan Luxury Estate Collection
 
-The website of Amihan Group of Properties: it shows the group's places to stay, takes **Booking requests** on the **Direct channel** and sends guests to the other **Channels**, and gives **Staff** one view of every place's calendar.
+The website of Amihan Luxury Estate Collection: it shows the group's places to stay, takes **Booking requests** on the **Direct channel** and sends guests to the other **Channels**, and gives **Staff** one view of every place's calendar.
 
 ## Places
 
