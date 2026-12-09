@@ -4,7 +4,12 @@
    negative tracking. */
 :root {
   --p-bg: #f3eee5; --p-surface: #e8e0d2; --p-ink: #1b2620; --p-muted: #596059;
-  --p-accent: #1e3a2b; --p-accent-ink: #f3eee5; --p-action: #1e3a2b; --p-action-ink: #f3eee5;
+  /* the action is green-700 of the brand scale (components/variants/v2.css), one step lighter than the brand ground
+     (green-900), so what can be pressed reads apart from the ink; hover and press step back down the scale */
+  --p-accent: #1e3a2b; --p-accent-ink: #f3eee5; --p-action: #2e5741; --p-action-ink: #f3eee5;
+  --p-action-hover: #234633; --p-action-pressed: #1e3a2b; --p-focus-halo: #c2dccc;
+  /* shadows and the overlay take the ink's hue, never black */
+  --p-shade: 0.03 160;
   --p-inv-bg: #1b2620; --p-inv-surface: #28322b; --p-inv-ink: #f3eee5; --p-inv-muted: #999b93;
   --p-inv-accent: #f3eee5; --p-inv-accent-ink: #1b2620; --p-inv-action: #f3eee5; --p-inv-action-ink: #1b2620;
   /* the register's faces (next/font, set on :root by components/variants/RegisterPage.tsx), so the details dialog and
@@ -90,11 +95,11 @@
   }
 
 /* condo details: a centred dialog from 640 (Radix), a bottom drawer on a phone (Vaul); the kit's tokens */
-.details__overlay { position: fixed; inset: 0; z-index: 60; background: rgb(30 28 28 / .5); }
+.details__overlay { position: fixed; inset: 0; z-index: 60; background: oklch(0.2 var(--p-shade) / 0.5); }
 .details { --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1); }
 .details { position: fixed; z-index: 61; background: var(--p-bg); color: var(--p-ink); outline: none; overflow: auto; overscroll-behavior: contain; }
 .details--dialog { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(960px, calc(100vw - 48px)); max-height: calc(100svh - 48px); border-radius: 2px;
-  border: 1px solid transparent; box-shadow: 0 1px 2px oklch(0 0 0 / 0.06), 0 8px 24px oklch(0 0 0 / 0.12), 0 24px 64px oklch(0 0 0 / 0.18); }
+  border: 1px solid transparent; box-shadow: 0 1px 2px oklch(0.22 var(--p-shade) / 0.08), 0 8px 24px oklch(0.22 var(--p-shade) / 0.12), 0 24px 64px oklch(0.22 var(--p-shade) / 0.16); }
 .details--drawer { left: 0; right: 0; bottom: 0; max-height: 92svh; border-radius: 12px 12px 0 0; padding-bottom: env(safe-area-inset-bottom); }
 /* Vaul paints a 200%-tall ::after under the drawer for drag overscroll; in a drawer that scrolls it becomes empty
    scrollable space under the content, so it goes */
@@ -116,7 +121,7 @@
   color: var(--p-ink); font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .gallery__buttons { display: flex; gap: 8px; }
 .gallery__btn { pointer-events: auto; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer;
-  background: var(--p-bg); color: var(--p-ink); box-shadow: 0 1px 2px oklch(0 0 0 / 0.12), 0 4px 12px oklch(0 0 0 / 0.16);
+  background: var(--p-bg); color: var(--p-ink); box-shadow: 0 1px 2px oklch(0.22 var(--p-shade) / 0.14), 0 4px 12px oklch(0.22 var(--p-shade) / 0.16);
   -webkit-tap-highlight-color: transparent; transition: background-color 150ms ease-out, scale 150ms ease-out, opacity 200ms ease; }
 @media (hover: hover) { .gallery__btn:hover:not([aria-disabled="true"]) { background: #fff; } }
 .gallery__btn:active:not([aria-disabled="true"]) { scale: 0.94; }
@@ -135,11 +140,14 @@
 .details__facts { grid-auto-flow: column; justify-content: start; }
 .details__amenities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .details__facts li, .details__amenities li { display: flex; align-items: center; gap: var(--s-2); }
-.details__facts svg, .details__amenities svg { flex: none; color: var(--p-action); }
+/* the fact icons are information, not actions: they take the muted text colour, so green stays for what can be pressed */
+.details__facts svg, .details__amenities svg { flex: none; color: var(--p-muted); }
 .details__label { margin: var(--s-2) 0 calc(-1 * var(--s-2)); color: var(--p-muted); }
 .details__book { justify-self: start; gap: var(--s-2); margin-top: var(--s-2); }
 .details__book .ic { width: 20px; height: 20px; background: var(--p-bg); border-radius: 50%; padding: 2px; }
-.details__book:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .details__book:hover { background: var(--p-action-hover); } }
+.details__book:active { background: var(--p-action-pressed); transform: scale(0.97); }
+.details__book:focus-visible { outline-offset: 2px; box-shadow: 0 0 0 5px var(--p-focus-halo); }
 .details__channels { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin: calc(-1 * var(--s-2)) 0 0; color: var(--p-muted); font-size: 15px; }
 .details__channels a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--p-ink); font-weight: 600;
   text-decoration: underline; text-underline-offset: 5px; text-decoration-color: color-mix(in oklab, var(--p-ink) 20%, transparent);
