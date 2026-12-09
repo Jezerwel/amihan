@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     ],
     apple: { url: withBase('/apple-touch-icon.png'), sizes: '180x180' },
   },
-  openGraph: { type: 'website', title, description: `Seven places to stay across the Philippines. ${howToBook}`, images: withBase('/share.jpg') },
+  openGraph: { type: 'website', siteName: site.name, locale: 'en_PH', title, description: `Seven places to stay across the Philippines. ${howToBook}`, images: withBase('/share.jpg') },
   twitter: { card: 'summary_large_image' },
   // canonical: each public page sets its own (a canonical here would pass down to every page)
   other: { 'site-kind': 'other', 'page-type': 'place', 'page-kind': 'place' },
