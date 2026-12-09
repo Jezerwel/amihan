@@ -45,7 +45,7 @@ export function RegisterPage({ mode = 'hover' }: { mode?: FrameMode }) {
               by email. Once we accept, we send the payment details; you pay nothing before that. Every place is
               also listed on Airbnb, where you book and pay through Airbnb.
             </p> : <p>
-              Every Amihan property is listed on Airbnb. You book, pay and message the host there, and Airbnb pays
+              Every Amihan place is listed on Airbnb. You book, pay and message the host there, and Airbnb pays
               the host only after check-in.
             </p>}
             <dl>

@@ -135,7 +135,9 @@
 .details__close:active { scale: 0.96; }
 .details__where, .details__summary { margin: 0; }
 .details__where { color: var(--p-muted); margin-top: calc(-1 * var(--s-3)); }
-.details__price { margin: 0; font-size: 20px; line-height: 30px; font-variant-numeric: tabular-nums; }
+/* the price in Gloock with tabular figures (Albert Sans has no peso sign), "a night" after it in small muted text */
+.details__price { margin: 0; color: var(--p-muted); font-size: 14px; line-height: 30px; }
+.details__price span { font: 400 24px/30px var(--font-display); color: var(--p-ink); font-variant-numeric: tabular-nums; }
 .details__facts, .details__amenities { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2) var(--s-5); }
 .details__facts { grid-auto-flow: column; justify-content: start; }
 .details__amenities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
