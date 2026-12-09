@@ -16,7 +16,7 @@
     "typographyMeta": {
       "display": { "displayName": "Display", "purpose": "The booking statement on the green field." },
       "name": { "displayName": "Name", "purpose": "Each place name in the register; the largest recurring type." },
-      "headline": { "displayName": "Headline", "purpose": "The page h1 over the wind field." },
+      "headline": { "displayName": "Headline", "purpose": "The page h1." },
       "title": { "displayName": "Title", "purpose": "Island group headings in green; details title, frame caption name, footer tagline." },
       "price": { "displayName": "Price", "purpose": "Price a night in Gloock (Albert Sans has no peso sign), tabular figures." },
       "body": { "displayName": "Body", "purpose": "Running text and actions; 18px in the booking field." },
@@ -34,8 +34,7 @@
       { "name": "reading-line", "value": "name color 450ms ease-out; mark opacity 400ms, scale 1.15 over 500ms", "purpose": "The row at 42% of the viewport becomes active." },
       { "name": "photo-morph", "value": "view transition place-photo, 520ms ease-out", "purpose": "The frame or row photograph grows into the dialog's first gallery photo." },
       { "name": "dialog-rise", "value": "250ms in from scale 0.96, 150ms out; opacity only under reduced motion", "purpose": "Details dialog open and close without a morph." },
-      { "name": "press", "value": "scale 0.94-0.96, 150ms ease-out", "purpose": "Close and gallery buttons on press." },
-      { "name": "amihan-wind", "value": "canvas streamlines, about 1px per frame, NE to SW; settled still frame under reduced motion", "purpose": "The one ambient field behind the intro and the booking field." }
+      { "name": "press", "value": "scale 0.94-0.96, 150ms ease-out", "purpose": "Close and gallery buttons on press." }
     ],
     "breakpoints": [
       { "name": "phone", "value": "max-width: 639px" },
@@ -111,8 +110,8 @@
     }
   ],
   "narrative": {
-    "northStar": "The Register in the Wind",
-    "overview": "The seven place names are the page. They are set large in Gloock, as an index read north to south by island group, on a warm cream ground. Brushed gold is line work: the destination marks, the place names at half size, and the amihan, the north-east monsoon, drawn as faint gold streamlines drifting from the top right to the bottom left behind the title and across the one deep green field. Photographs are framed, never full bleed; one stands beside the register and changes with the row at the reading line.\n\nThe density is that of a printed guest register: generous type, thin rules, few colors, no boxes. Facts a guest compares (place, type, size, guests, price a night) sit directly under each name, in Albert Sans at text size. The system is flat and light only; depth comes from tone (cream, paper, green) and from the one dialog that floats over the page.\n\nMotion follows one grammar: one slow ambient field (the wind), one scroll-linked emphasis (the reading line), one morph (the photograph growing into the details dialog). All three settle to a still, complete state under reduced motion.",
+    "northStar": "The Guest Register",
+    "overview": "The seven place names are the page. They are set large in Gloock, as an index read north to south by island group, on a warm cream ground. Brushed gold is line work: the destination marks, the place names at half size. Photographs are framed, never full bleed; one stands beside the register and changes with the row at the reading line.\n\nThe density is that of a printed guest register: generous type, thin rules, few colors, no boxes. Facts a guest compares (place, type, size, guests, price a night) sit directly under each name, in Albert Sans at text size. The system is flat and light only; depth comes from tone (cream, paper, green) and from the one dialog that floats over the page.\n\nMotion follows one grammar: one slow ambient field (the wind), one scroll-linked emphasis (the reading line), one morph (the photograph growing into the details dialog). All three settle to a still, complete state under reduced motion.",
     "keyCharacteristics": [
       "Large serif place names as the primary visual element, not photographs or cards.",
       "Cream ground, ink text, deep green for the active name, rules and the booking field, gold for line work only.",
@@ -123,7 +122,7 @@
     ],
     "rules": [
       { "name": "The One Green Field Rule", "body": "Forest green fills one band per page, the booking field. Everywhere else it is ink for the row in hand, the group rules and the actions.", "section": "colors" },
-      { "name": "The Gold Is Line Rule", "body": "Gold is drawn, never filled: marks, streamlines, the short place name. No gold buttons, backgrounds or badges.", "section": "colors" },
+      { "name": "The Gold Is Line Rule", "body": "Gold is drawn, never filled: the marks and the short place name. No gold buttons, backgrounds or badges.", "section": "colors" },
       { "name": "The Seven Names Rule", "body": "The place names are the largest recurring type on the page. Nothing in the register competes with them: no photo hero, no card titles.", "section": "typography" },
       { "name": "The Peso in Gloock Rule", "body": "Prices and the ₱ sign are set in Gloock, because Albert Sans has no peso glyph. Figures are tabular.", "section": "typography" },
       { "name": "The Upright Rule", "body": "Every face is upright and tracked at 0 or wider. Emphasis comes from Gloock, weight 500–600 or green, never italics.", "section": "typography" },

@@ -33,13 +33,13 @@ const structuredData = {
   ],
 };
 
-// the register, reading itself as it scrolls, with the amihan drifting behind the title and the booking band
+// the register, reading itself as it scrolls
 export default function Home() {
   return (
     <>
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
-      <RegisterPage mode="reads" wind />
+      <RegisterPage mode="reads" />
     </>
   );
 }

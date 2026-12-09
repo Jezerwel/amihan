@@ -129,13 +129,13 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Register in the Wind"**
+**Creative North Star: "The Guest Register"**
 
-The seven place names are the page. They are set large in Gloock, as an index read north to south by island group, on a warm cream ground. Brushed gold is line work: the destination marks, the place names at half size, and the amihan, the north-east monsoon, drawn as faint gold streamlines drifting from the top right to the bottom left behind the title and across the one deep green field. Photographs are framed, never full bleed; one stands beside the register and changes with the row at the reading line.
+The seven place names are the page. They are set large in Gloock, as an index read north to south by island group, on a warm cream ground. Brushed gold is line work: the destination marks and the place names at half size. Photographs are framed, never full bleed; one stands beside the register and changes with the row at the reading line.
 
 The density is that of a printed guest register: generous type, thin rules, few colors, no boxes. Facts a guest compares (place, type, size, guests, price a night) sit directly under each name, in Albert Sans at text size. The system is flat and light only; depth comes from tone (cream, paper, green) and from the one dialog that floats over the page.
 
-Motion follows one grammar: one slow ambient field (the wind), one scroll-linked emphasis (the reading line), one morph (the photograph growing into the details dialog). All three settle to a still, complete state under reduced motion.
+Motion only follows something the guest is doing: one scroll-linked emphasis (the reading line, which the photo frame follows) and one morph (the photograph growing into the details dialog). No ambient or decorative motion. Both settle to a still, complete state under reduced motion.
 
 **Key Characteristics:**
 - Large serif place names as the primary visual element, not photographs or cards.
@@ -153,11 +153,11 @@ A warm, low-chroma palette from the client's brand board: cream paper, green-bla
 - **Forest Green** (green): the active place name, the 2px rule and heading of each island group, the "See details" action, the focus ring, the filled "Book on Airbnb" button and the booking field's ground. On cream it is the system's voice; as a ground it appears once.
 
 ### Secondary
-- **Brushed Gold** (gold): line work on cream. The destination marks (28px Tabler line icons, stroke 1.25), the short place name after each name, and the wind streamlines on the cream intro (at 42% alpha). 4.3:1 on cream, so it carries large or bold text and icons, not body copy.
-- **Light Gold** (gold-light): the wind streamlines on the green field (at 55% alpha) and the text selection highlight.
+- **Brushed Gold** (gold): line work on cream. The destination marks (28px Tabler line icons, stroke 1.25), the short place name after each name. 4.3:1 on cream, so it carries large or bold text and icons, not body copy.
+- **Light Gold** (gold-light): the text selection highlight.
 
 ### Neutral
-- **Cream** (cream): the page ground, the top bar (94% with a 10px backdrop blur over the wind), the details dialog and drawer, the text on green, and the browser theme color.
+- **Cream** (cream): the page ground, the top bar, the details dialog and drawer, the text on green, and the browser theme color.
 - **Paper** (paper): the empty photo frame behind images, and the close button's hover.
 - **Register Ink** (ink): body text, place names at rest, prices.
 - **Sage Muted** (muted): lead paragraph, facts lines, "a night", captions, legal line.
@@ -166,7 +166,7 @@ A warm, low-chroma palette from the client's brand board: cream paper, green-bla
 ### Named Rules
 **The One Green Field Rule.** Forest green fills one band per page, the booking field. Everywhere else it is ink for the row in hand, the group rules and the actions.
 
-**The Gold Is Line Rule.** Gold is drawn, never filled: marks, streamlines, the short place name. No gold buttons, backgrounds or badges.
+**The Gold Is Line Rule.** Gold is drawn, never filled: the marks and the short place name. No gold buttons, backgrounds or badges.
 
 ## Typography
 
@@ -202,7 +202,7 @@ Below 1024px the register has no photo frame, on purpose: each row leads with it
 
 ## Elevation & Depth
 
-The page is flat. Depth comes from tone (cream ground, paper behind photographs, the green field) and from the translucent top bar, which blurs the wind behind it. Shadows appear only on what floats above the page: the details dialog and the gallery's buttons.
+The page is flat. Depth comes from tone (cream ground, paper behind photographs, the green field). Shadows appear only on what floats above the page: the details dialog and the gallery's buttons.
 
 ### Shadow Vocabulary
 - **Dialog lift** (`box-shadow: 0 1px 2px oklch(0 0 0 / 0.06), 0 8px 24px oklch(0 0 0 / 0.12), 0 24px 64px oklch(0 0 0 / 0.18)`): the centred details dialog, over a 50% dark overlay.
@@ -243,10 +243,7 @@ From 640px, a centred Radix dialog (960px max, two columns: gallery left, facts 
 An Embla carousel filling the dialog's photo column: drag or swipe, arrow keys, and a bar along the foot with a pill counter ("2 / 3") on the left and two 44px round buttons on the right. Disabled ends stay focusable at 40% opacity; buttons scale to 0.94 on press.
 
 ### Booking field
-The one green field: the display statement on the left, a short paragraph at 18px in cream (85% into green) and the check-in and check-out times on the right. Gold streamlines drift across it.
-
-### Amihan wind field
-A canvas of tapered gold streamlines curving from the north-east to the south-west, behind the intro (in gold on cream) and across the booking field (in light gold on green). Streamlines bend away from the pointer, fade to 12% behind the headings and text, run only while on screen, and draw one settled frame with no motion under reduced motion.
+The one green field: the display statement on the left, a short paragraph at 18px in cream (85% into green) and the check-in and check-out times on the right.
 
 ### Navigation
 A sticky top bar: the Amihan lockup left; island anchors (Luzon, Visayas, Mindanao) and Booking right, weight 500, 28px apart. On phones only "Places" and "Booking" show. A 1px line closes the bar.

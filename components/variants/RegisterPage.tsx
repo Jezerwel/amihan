@@ -1,13 +1,12 @@
 // The register page shell: `/` uses it plain; /o1, /o2 and /o3 turn on one overdrive each for comparison.
 import { display, rootFaces, text } from '@/components/fonts';
 import { Register, type FrameMode } from '@/components/variants/Register';
-import { WindField } from '@/components/variants/WindField';
 import { directChannelOn, lowestPrice, peso, site, withBase } from '@/lib/site';
 import '@/components/variants/v2.css';
 
-export function RegisterPage({ mode = 'hover', wind = false }: { mode?: FrameMode; wind?: boolean }) {
+export function RegisterPage({ mode = 'hover' }: { mode?: FrameMode }) {
   return (
-    <div className={`v2 v2--${mode}${wind ? ' v2--wind' : ''} ${display.variable} ${text.variable}`}>
+    <div className={`v2 v2--${mode} ${display.variable} ${text.variable}`}>
       {/* the faces on :root as well, for the details dialog and drawer, which portal out of this element */}
       <style>{rootFaces}</style>
       <header className="v2-top">
@@ -28,7 +27,6 @@ export function RegisterPage({ mode = 'hover', wind = false }: { mode?: FrameMod
       {/* the sections sit in a div: the kit's system.css sizes every `main > section` to a screen */}
       <main id="top"><div className="v2-wrap">
         <div className="v2-intro">
-          {wind && <WindField tone="cream" className="v2-wind v2-wind--intro" avoid="h1, p" />}
           <h1>Seven places to stay in the Philippines</h1>
           <p>
             A beach resort and six condo residences, from Pampanga in the north to Davao in the south, from{' '}
@@ -39,7 +37,6 @@ export function RegisterPage({ mode = 'hover', wind = false }: { mode?: FrameMod
       </div></main>
 
       <section className="v2-booking" id="booking" aria-labelledby="v2-booking-h">
-        {wind && <WindField tone="green" className="v2-wind" avoid="h2, .v2-booking__text" />}
         <div className="v2-wrap v2-booking__grid">
           <h2 id="v2-booking-h">{directChannelOn ? 'Ask us directly, or book on Airbnb' : 'Booked and paid on Airbnb'}</h2>
           <div className="v2-booking__text">
