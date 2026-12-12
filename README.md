@@ -4,7 +4,7 @@ Website for Amihan Luxury Estate Collection: a beach resort and six condo reside
 
 Built with Next.js 16 on Vercel, with Supabase for the database, staff sign-in and the private storage of guests' IDs. Words are defined in `GLOSSARY.md`; the decisions behind the design are in `docs/adr/`.
 
-Live at https://theamihan.com/. Vercel builds and publishes every push to `main` through its GitHub integration.
+Live at https://www.theamihan.com/. Vercel builds and publishes every push to `main` through its GitHub integration.
 
 ## Run it
 

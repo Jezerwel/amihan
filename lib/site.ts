@@ -49,7 +49,7 @@ export type Property = {
 export const site = {
   name: 'Amihan Luxury Estate Collection',
   shortName: 'Amihan',
-  url: 'https://theamihan.com',
+  url: 'https://www.theamihan.com',
   tagline: 'Where the Breeze Leads You Home',
   mainAction: 'Book a stay',
   email: 'hello@theamihan.com',
