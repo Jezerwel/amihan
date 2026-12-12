@@ -1,29 +1,29 @@
 import { connection } from 'next/server';
 import { FeedRow, PaymentForm, StaffList, SyncButton } from '@/components/dashboard/SettingsForms';
+import { PageHead, SectionHead } from '@/components/dashboard/parts';
 import { destinations } from '@/lib/site';
 import { siteUrl } from '@/lib/server/mail';
 import { requireStaff } from '@/lib/server/staff';
 import { settingsData } from '@/lib/server/dashboard';
+
+const help = 'text-muted-foreground max-w-prose text-sm';
 
 export default async function SettingsPage() {
   await connection();
   const me = await requireStaff();
   const data = await settingsData();
   return (
-    <div className="dash__page">
-      <h1 className="dash__h1">Settings</h1>
+    <div className="flex flex-col gap-8">
+      <PageHead title="Settings" lead="Calendar links, the payment message and who can sign in." />
 
-      <section className="dash__section" aria-labelledby="h-cal">
-        <div className="dash__section-head">
-          <h2 id="h-cal">Calendars</h2>
-          <SyncButton />
-        </div>
-        <p className="dash__help">
+      <section className="flex flex-col gap-3" aria-labelledby="h-cal">
+        <SectionHead id="h-cal" title="Calendars" action={<SyncButton />} />
+        <p className={help}>
           Paste each place&rsquo;s calendar export link from Airbnb and Booking.com; we read them every 15 minutes. Then add
           the place&rsquo;s Amihan link to Airbnb and Booking.com as an imported calendar, so they block the nights guests ask
           for here.
         </p>
-        <div className="dash__cards">
+        <div className="grid items-start gap-3 xl:grid-cols-2">
           {destinations.map((p) => {
             const f = data.feeds.find((x) => x.destination === p.slug);
             return (
@@ -36,15 +36,15 @@ export default async function SettingsPage() {
         </div>
       </section>
 
-      <section className="dash__section" aria-labelledby="h-pay">
-        <h2 id="h-pay">Payment message</h2>
-        <p className="dash__help">Each acceptance starts from this message. You can change it before you send it.</p>
+      <section className="flex flex-col gap-3" aria-labelledby="h-pay">
+        <SectionHead id="h-pay" title="Payment message" />
+        <p className={help}>Each acceptance starts from this message. You can change it before you send it.</p>
         <PaymentForm initial={data.paymentMessage} />
       </section>
 
-      <section className="dash__section" aria-labelledby="h-staff">
-        <h2 id="h-staff">Staff</h2>
-        <p className="dash__help">Everyone here can sign in and do everything in the Dashboard.</p>
+      <section className="flex flex-col gap-3" aria-labelledby="h-staff">
+        <SectionHead id="h-staff" title="Staff" count={data.staff.length} />
+        <p className={help}>Everyone here can sign in and do everything in the Dashboard.</p>
         <StaffList staff={data.staff.map((s) => ({ userId: s.user_id, email: s.email }))} me={me.userId} />
       </section>
     </div>

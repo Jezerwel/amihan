@@ -6,9 +6,17 @@ import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { DayPicker } from 'react-day-picker';
 import 'react-day-picker/style.css';
+import { IconChevronDown } from '@tabler/icons-react';
 import { addBlock, removeBlock } from '@/app/dashboard/actions';
 import { addDays, daysBetween, formatShort, fromLocalDate, toLocalDate, type IsoDate } from '@/lib/booking/dates';
 import type { CalendarEntry } from '@/lib/server/dashboard';
+import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { SectionHead } from './parts';
 
 const KINDS: { kind: CalendarEntry['kind']; label: string }[] = [
   { kind: 'direct', label: 'Direct' },
@@ -17,6 +25,9 @@ const KINDS: { kind: CalendarEntry['kind']; label: string }[] = [
   { kind: 'booking_com', label: 'Booking.com' },
   { kind: 'staff', label: 'Blocked' },
 ];
+const kindLabel = Object.fromEntries(KINDS.map(({ kind, label }) => [kind, label])) as Record<CalendarEntry['kind'], string>;
+
+const Swatch = ({ kind }: { kind: CalendarEntry['kind'] }) => <i className={cn('inline-block size-3 shrink-0 rounded-[3px]', `cal-swatch--${kind}`)} aria-hidden />;
 
 export function CalendarBoard({ places, place, entries, today }: {
   places: { slug: string; label: string }[]; place: string; entries: CalendarEntry[]; today: IsoDate;
@@ -51,70 +62,101 @@ export function CalendarBoard({ places, place, entries, today }: {
   const count = from && lastNight ? daysBetween(from, lastNight) + 1 : 0;
 
   return (
-    <div className="cal">
-      <label className="cal__place">
-        <span className="sheet__label">Place</span>
-        <select value={place} onChange={(e) => router.push(`/dashboard/calendar?place=${e.target.value}`)}>
-          {places.map((p) => <option key={p.slug} value={p.slug}>{p.label}</option>)}
-        </select>
-      </label>
-
-      <ul className="cal__legend" aria-label="Colours">
-        {KINDS.map(({ kind, label }) => <li key={kind}><i className={`cal__swatch cal__swatch--${kind}`} aria-hidden />{label}</li>)}
-      </ul>
-
-      <div className="cal__grid book" data-calendar-ready={ready}>
-        <DayPicker
-          mode="range"
-          numberOfMonths={2}
-          weekStartsOn={1}
-          defaultMonth={toLocalDate(today)}
-          startMonth={toLocalDate(addDays(today, -31))}
-          selected={from ? { from: toLocalDate(from), to: to ? toLocalDate(to) : undefined } : undefined}
-          onSelect={(_, trigger) => {
-            const d = fromLocalDate(trigger);
-            if (byNight.has(d)) return;
-            if (!from || to || d < from) { setFrom(d); setTo(undefined); }
-            else setTo(d);
-          }}
-          disabled={(date: Date) => byNight.has(fromLocalDate(date)) || fromLocalDate(date) < today}
-          modifiers={modifiers}
-          modifiersClassNames={Object.fromEntries(KINDS.map(({ kind }) => [kind, `cal-${kind}`]))}
-        />
-      </div>
-
-      <div className="cal__block" aria-live="polite">
-        {lastNight ? (
-          <form className="cal__block-form" onSubmit={(e) => { e.preventDefault(); run(() => addBlock(place, from!, addDays(lastNight, 1), note)); }}>
-            <p><strong>Block {count} {count === 1 ? 'night' : 'nights'}</strong>: {formatShort(from!)}{lastNight !== from ? ` to ${formatShort(lastNight)}` : ''}</p>
-            <input aria-label="Reason (only staff see it)" placeholder="Reason, for example owner visit" value={note} maxLength={120}
-              onChange={(e) => setNote(e.target.value)} />
-            <div className="sheet__actions">
-              <button className="dash-btn dash-btn--primary" disabled={pending}>{pending ? 'Blocking…' : 'Block these nights'}</button>
-              <button type="button" className="dash-btn" onClick={() => { setFrom(undefined); setTo(undefined); }}>Clear</button>
+    <div className="flex flex-col gap-6">
+      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
+        <Card className="gap-4 py-4 shadow-xs">
+          <CardHeader className="flex flex-wrap items-center gap-3 px-4">
+            <div className="relative w-full max-w-sm">
+              <label htmlFor="cal-place" className="sr-only">Place</label>
+              <select id="cal-place" value={place} onChange={(e) => router.push(`/dashboard/calendar?place=${e.target.value}`)}
+                className={cn(
+                  'border-input h-9 w-full appearance-none rounded-md border bg-transparent pr-9 pl-3 text-sm font-medium shadow-xs outline-none',
+                  'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
+                )}>
+                {places.map((p) => <option key={p.slug} value={p.slug}>{p.label}</option>)}
+              </select>
+              <IconChevronDown className="text-muted-foreground pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2" aria-hidden />
             </div>
-          </form>
-        ) : (
-          <p className="dash__empty">Tap a free night, then the last night, to block them.</p>
-        )}
+            <ul className="text-muted-foreground flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label="Colours">
+              {KINDS.map(({ kind, label }) => <li key={kind} className="inline-flex items-center gap-1.5"><Swatch kind={kind} />{label}</li>)}
+            </ul>
+          </CardHeader>
+          <CardContent className="dash-cal overflow-x-auto overscroll-x-contain px-4" data-calendar-ready={ready}>
+            <DayPicker
+              mode="range"
+              numberOfMonths={2}
+              weekStartsOn={1}
+              defaultMonth={toLocalDate(today)}
+              startMonth={toLocalDate(addDays(today, -31))}
+              selected={from ? { from: toLocalDate(from), to: to ? toLocalDate(to) : undefined } : undefined}
+              onSelect={(_, trigger) => {
+                const d = fromLocalDate(trigger);
+                if (byNight.has(d)) return;
+                if (!from || to || d < from) { setFrom(d); setTo(undefined); }
+                else setTo(d);
+              }}
+              disabled={(date: Date) => byNight.has(fromLocalDate(date)) || fromLocalDate(date) < today}
+              modifiers={modifiers}
+              modifiersClassNames={Object.fromEntries(KINDS.map(({ kind }) => [kind, `cal-${kind}`]))}
+            />
+          </CardContent>
+        </Card>
+
+        <Card className="gap-4 py-4 shadow-xs" aria-live="polite">
+          <CardHeader className="px-4">
+            <CardTitle className="text-sm">Block nights</CardTitle>
+            <CardDescription className="text-xs">
+              {lastNight
+                ? <><span className="text-foreground font-medium">{count} {count === 1 ? 'night' : 'nights'}</span>: {formatShort(from!)}{lastNight !== from ? ` to ${formatShort(lastNight)}` : ''}</>
+                : 'Tap a free night, then the last night, to block them.'}
+            </CardDescription>
+          </CardHeader>
+          {lastNight && (
+            <CardContent className="px-4">
+              <form className="grid gap-3" onSubmit={(e) => { e.preventDefault(); run(() => addBlock(place, from!, addDays(lastNight, 1), note)); }}>
+                <div className="grid gap-2">
+                  <Label htmlFor="cal-note">Reason <span className="text-muted-foreground font-normal">(only staff see it)</span></Label>
+                  <Input id="cal-note" placeholder="For example, owner visit" value={note} maxLength={120} onChange={(e) => setNote(e.target.value)} />
+                </div>
+                <div className="flex gap-2">
+                  <Button type="button" variant="outline" className="flex-1" onClick={() => { setFrom(undefined); setTo(undefined); }}>Clear</Button>
+                  <Button className="flex-1" disabled={pending}>{pending ? 'Blocking…' : 'Block these nights'}</Button>
+                </div>
+              </form>
+            </CardContent>
+          )}
+        </Card>
       </div>
 
-      <section className="dash__section" aria-labelledby="h-upcoming">
-        <h2 id="h-upcoming">From today</h2>
+      <section className="flex flex-col gap-3" aria-labelledby="h-from-today">
+        <SectionHead id="h-from-today" title="From today" count={upcoming.length} />
         {upcoming.length ? (
-          <ul className="cal__list">
-            {upcoming.map((e) => (
-              <li key={`${e.kind}-${e.id}`}>
-                <i className={`cal__swatch cal__swatch--${e.kind}`} aria-hidden />
-                <span className="cal__when">{formatShort(e.checkIn as IsoDate)} to {formatShort(e.checkOut as IsoDate)}</span>
-                <span className="cal__what">{e.label}</span>
-                {e.removable && (
-                  <button className="book__text-button" disabled={pending} onClick={() => run(() => removeBlock(e.id))}>Unblock</button>
-                )}
-              </li>
-            ))}
-          </ul>
-        ) : <p className="dash__empty">Every night is free.</p>}
+          <Card className="gap-0 py-0 shadow-xs">
+            <Table>
+              <TableHeader>
+                <TableRow className="hover:bg-transparent">
+                  <TableHead className="pl-4">Dates</TableHead><TableHead>Channel</TableHead>
+                  <TableHead className="hidden sm:table-cell">Who or why</TableHead><TableHead className="pr-4"><span className="sr-only">Action</span></TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {upcoming.map((e) => (
+                  <TableRow key={`${e.kind}-${e.id}`}>
+                    <TableCell className="pl-4 font-mono text-xs tabular-nums">{formatShort(e.checkIn as IsoDate)} – {formatShort(e.checkOut as IsoDate)}</TableCell>
+                    <TableCell>
+                      <span className="inline-flex items-center gap-2 text-sm"><Swatch kind={e.kind} />{kindLabel[e.kind]}</span>
+                      <span className="text-muted-foreground block max-w-48 truncate text-xs sm:hidden">{e.label}</span>
+                    </TableCell>
+                    <TableCell className="text-muted-foreground hidden max-w-80 truncate sm:table-cell">{e.label}</TableCell>
+                    <TableCell className="pr-4 text-right">
+                      {e.removable && <Button variant="ghost" size="sm" disabled={pending} onClick={() => run(() => removeBlock(e.id))}>Unblock</Button>}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </Card>
+        ) : <p className="text-muted-foreground rounded-xl border border-dashed px-4 py-6 text-center text-sm">Every night is free.</p>}
       </section>
     </div>
   );

@@ -1,5 +1,6 @@
 import { connection } from 'next/server';
 import { CalendarBoard } from '@/components/dashboard/CalendarBoard';
+import { PageHead } from '@/components/dashboard/parts';
 import { destinationBySlug, destinations } from '@/lib/site';
 import { manilaToday } from '@/lib/booking/dates';
 import { calendarFor } from '@/lib/server/dashboard';
@@ -11,8 +12,8 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
   const now = new Date();
   const entries = await calendarFor(place.slug, now);
   return (
-    <div className="dash__page">
-      <h1 className="dash__h1">Calendar</h1>
+    <div className="flex flex-col gap-6">
+      <PageHead title="Calendar" lead="Every channel's nights for one place. Pick free nights to block them." />
       <CalendarBoard
         key={place.slug}
         places={destinations.map((p) => ({ slug: p.slug, label: `${p.name}, ${p.location}` }))}
