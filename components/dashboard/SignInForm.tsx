@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { sendSignInLink } from '@/app/sign-in/actions';
+import { sendSignInLink } from '@/app/(site)/sign-in/actions';
 
 export function SignInForm() {
   const [state, setState] = useState<{ ok: boolean; message: string } | null>(null);

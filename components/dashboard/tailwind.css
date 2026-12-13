@@ -1,6 +1,6 @@
 /* The dashboard's Tailwind v4 and shadcn theme. Only the dashboard imports this file, so the public site keeps its own CSS.
-   The site's kit stylesheets still load on every page (app/layout.tsx), unlayered, so they would beat Tailwind's layers:
-   inside .dash-ui every element rolls those back (all: revert-layer) and the tokens below win over the kit's. */
+   The site's kit stylesheets load only on the public pages (app/(site)/layout.tsx), not here. Inside .dash-ui every
+   element still rolls back any unlayered rule (all: revert-layer), so Tailwind's layers win if one ever comes in. */
 @import 'tailwindcss';
 
 @custom-variant dark (&:is(.dark *));
@@ -113,7 +113,7 @@
   * { @apply border-border outline-ring/50; }
 }
 
-/* the kit's element and :focus-visible rules stop at the dashboard; react-day-picker keeps its own stylesheet */
+/* unlayered element rules stop at the dashboard; react-day-picker keeps its own stylesheet */
 .dash-ui.dash-ui *:not(.rdp-root, .rdp-root *) { all: revert-layer; }
 body:has(.dash-ui) { background: var(--background); color: var(--foreground); font: 400 16px/1.5 var(--dash-sans), ui-sans-serif, system-ui, sans-serif; }
 

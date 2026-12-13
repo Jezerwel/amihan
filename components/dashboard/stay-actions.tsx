@@ -5,7 +5,7 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { IconAlertTriangle } from '@tabler/icons-react';
-import { acceptRequest, cancelStay, declineRequest, markPaid, type ActionResult } from '@/app/dashboard/actions';
+import { acceptRequest, cancelStay, declineRequest, markPaid, type ActionResult } from '@/app/(staff)/dashboard/actions';
 import { formatDate, type IsoDate } from '@/lib/booking/dates';
 import type { StayView } from '@/lib/server/dashboard';
 import { Button } from '@/components/ui/button';

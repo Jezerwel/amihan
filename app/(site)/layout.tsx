@@ -3,6 +3,10 @@ import type { ReactNode } from 'react';
 import { Analytics } from '@vercel/analytics/next';
 import { KitScripts } from '@/components/KitScripts';
 import { directChannelOn, site, withBase } from '@/lib/site';
+import { siteIcons } from '@/lib/head';
+
+// The public pages' root layout: the kit's stylesheets, its head script and its modules load here only.
+// The Dashboard has its own root layout in app/(staff), so it never downloads them.
 
 const title = 'Amihan Luxury Estate Collection: condos and a resort in the Philippines';
 const howToBook = directChannelOn ? 'Send us a request, or book on Airbnb.' : 'Book on Airbnb.';
@@ -13,13 +17,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title,
   description,
-  icons: {
-    icon: [
-      { url: withBase('/assets/brand/amihan-favicon.svg'), type: 'image/svg+xml' },
-      { url: withBase('/assets/brand/amihan-favicon-32.png'), type: 'image/png', sizes: '32x32' },
-    ],
-    apple: { url: withBase('/apple-touch-icon.png'), sizes: '180x180' },
-  },
+  icons: siteIcons,
   openGraph: { type: 'website', siteName: site.name, locale: 'en_PH', title, description: `Seven places to stay across the Philippines. ${howToBook}`, images: withBase('/share.jpg') },
   twitter: { card: 'summary_large_image' },
   // canonical: each public page sets its own (a canonical here would pass down to every page)
@@ -38,7 +36,7 @@ const headScript =
   "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700);" +
   "document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500);";
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-type="place" data-radius="soft" data-buttons="arrow" data-motion="" suppressHydrationWarning>
       <head>

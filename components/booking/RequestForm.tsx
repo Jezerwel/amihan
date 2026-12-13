@@ -1,7 +1,7 @@
 'use client';
 
 // The Direct channel's request form (GLOSSARY: Booking request). The calendar only offers nights that are free; the
-// server checks everything again (app/book/[slug]/actions.ts).
+// server checks everything again (app/(site)/book/[slug]/actions.ts).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { DayPicker } from 'react-day-picker';
 import 'react-day-picker/style.css';
@@ -10,7 +10,7 @@ import { IconFileText, IconMinus, IconPlus, IconUpload, IconX } from '@tabler/ic
 import { formatDate, formatShort, fromLocalDate, toLocalDate, type IsoDate } from '@/lib/booking/dates';
 import { HOLD_HOURS, bookingWindow, lastCheckOutAfter, nightsOf, type Stay } from '@/lib/booking/rules';
 import { peso, srcSet, withBase, type Photo } from '@/lib/site';
-import { submitRequest, type Field, type RequestResult } from '@/app/book/[slug]/actions';
+import { submitRequest, type Field, type RequestResult } from '@/app/(site)/book/[slug]/actions';
 
 export type PlaceForRequest = {
   slug: string; name: string; location: string; kind: 'resort' | 'residence'; guests: number; pricePerNight: number;

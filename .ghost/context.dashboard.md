@@ -1,7 +1,7 @@
 ---
 for: 'Staff-only screens behind sign-in: the Dashboard''s requests, calendar and settings, and the sign-in page.'
 materials:
-  - app/dashboard/layout.tsx
+  - app/(staff)/dashboard/layout.tsx
   - components/dashboard/dashboard.css
   - components/dashboard/StayCard.tsx
   - components/dashboard/CalendarBoard.tsx

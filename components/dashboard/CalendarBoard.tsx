@@ -7,7 +7,7 @@ import { toast } from 'sonner';
 import { DayPicker } from 'react-day-picker';
 import 'react-day-picker/style.css';
 import { IconChevronDown } from '@tabler/icons-react';
-import { addBlock, removeBlock } from '@/app/dashboard/actions';
+import { addBlock, removeBlock } from '@/app/(staff)/dashboard/actions';
 import { addDays, daysBetween, formatShort, fromLocalDate, toLocalDate, type IsoDate } from '@/lib/booking/dates';
 import type { CalendarEntry } from '@/lib/server/dashboard';
 import { cn } from '@/lib/utils';

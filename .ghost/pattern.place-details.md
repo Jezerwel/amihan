@@ -2,7 +2,7 @@
 for: 'Building, changing or reviewing a place''s details: the dialog and phone drawer that open from "See details", the place''s own page at /places/<slug>, and the photo gallery in them.'
 materials:
   - components/CondoDetails.tsx
-  - app/places/[slug]/page.tsx
+  - app/(site)/places/[slug]/page.tsx
   - components/booking/book.css
   - components/Gallery.tsx
   - public/assets/site.css

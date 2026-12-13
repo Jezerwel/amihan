@@ -1,7 +1,7 @@
 ---
 for: 'The request page at /book/[slug] and anything a guest fills in to send a booking request: dates, guests, contact details, proof of identity, errors and the sent confirmation.'
 materials:
-  - app/book/[slug]/page.tsx
+  - app/(site)/book/[slug]/page.tsx
   - components/booking/RequestForm.tsx
   - components/booking/book.css
   - docs/adr/0002-direct-channel-takes-requests-not-payments.md

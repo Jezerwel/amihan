@@ -1,7 +1,7 @@
 ---
 version: 1
 slug: "app-page-tsx"
-primary_target: "app/page.tsx"
+primary_target: "app/(site)/page.tsx"
 related_targets: ["components/variants/RegisterPage.tsx","components/variants/Register.tsx","components/variants/WindField.tsx","components/variants/GustFrame.tsx","components/variants/v2.css","components/CondoDetails.tsx","components/Gallery.tsx","public/assets/site.css"]
 ---
 

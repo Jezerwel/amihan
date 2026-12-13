@@ -4,7 +4,7 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { IconCheck, IconCopy, IconRefresh } from '@tabler/icons-react';
-import { addStaff, removeStaff, savePaymentMessage, saveFeeds, syncNow, type ActionResult } from '@/app/dashboard/actions';
+import { addStaff, removeStaff, savePaymentMessage, saveFeeds, syncNow, type ActionResult } from '@/app/(staff)/dashboard/actions';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
