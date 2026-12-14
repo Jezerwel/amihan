@@ -188,8 +188,50 @@
 .place .details__media { aspect-ratio: 4 / 5; min-height: 0; position: sticky; top: 104px; overflow: hidden; border-radius: 4px; background: var(--paper); }
 .place .details__text { padding: 0; }
 .place .details__title { font-size: clamp(34px, 3.4vw, 48px); line-height: 1.1; text-wrap: balance; }
+/* the name set large under a small label of kind and island group, as KOBU sets a hotel's name under its place */
+.place .details__head { display: block; }
+.place__title { display: grid; gap: 12px; }
+.place__eyebrow { margin: 0; color: var(--gold-text); font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; }
+.place .details__title { font-size: clamp(40px, 5vw, 72px); line-height: 1.02; text-wrap: balance; }
 @media (max-width: 639px) {
   .place { padding-top: 16px; }
   .place .details__media { aspect-ratio: 3 / 2; position: relative; top: auto; }
-  .place .details__title { font-size: 32px; line-height: 1.1; }
+  .place .details__title { font-size: 36px; line-height: 1.05; }
+}
+
+/* what to know: short answers in two columns, a hairline above the line that asks for other questions (KOBU) */
+.place-know { margin-top: 96px; padding-top: 48px; border-top: 1px solid var(--line); }
+.place-know h2, .place-more h2 { margin: 0; font-family: var(--v2-display), Georgia, serif; font-weight: 400;
+  font-size: clamp(32px, 3.4vw, 48px); line-height: 1.1; text-wrap: balance; }
+.place-know__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 64px; margin: 40px 0 0; }
+.place-know__grid dt { font-family: var(--v2-display), Georgia, serif; font-size: 22px; line-height: 1.25; }
+.place-know__grid dd { margin: 8px 0 0; color: var(--muted); max-width: 52ch; }
+.place-know__ask { margin: 48px 0 0; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); }
+.place-know__ask a, .place-more__all { color: var(--action); font-weight: 600; text-decoration: underline;
+  text-decoration-color: var(--action-underline); text-underline-offset: 5px; }
+@media (hover: hover) and (pointer: fine) { .place-know__ask a:hover, .place-more__all:hover { text-decoration-color: currentColor; } }
+
+/* more places: photograph, then the name with its price a night on one line and the place under it (KOBU's cards) */
+.place-more { margin-top: 96px; }
+.place-more__head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; }
+.place-more__grid { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; }
+.place-card { display: grid; gap: 8px; color: var(--ink); text-decoration: none; }
+.place-card__photo { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 4px; background: var(--paper); margin-bottom: 8px; }
+.place-card__photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: scale 400ms var(--ease-out); }
+.place-card__line { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.place-card__name { font-family: var(--v2-display), Georgia, serif; font-size: 24px; line-height: 1.15; }
+.place-card__price { flex: none; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.place-card__price span { color: var(--ink); font-size: 17px; }
+.place-card__where { color: var(--muted); font-size: 15px; }
+@media (hover: hover) and (pointer: fine) {
+  .place-card:hover .place-card__photo img { scale: 1.03; }
+  .place-card:hover .place-card__name { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+}
+.place-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { .place-card__photo img { transition: none; } }
+@media (max-width: 1023px) { .place-more__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) {
+  .place-know, .place-more { margin-top: 64px; }
+  .place-know__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 28px; }
+  .place-more__grid { grid-template-columns: minmax(0, 1fr); }
 }

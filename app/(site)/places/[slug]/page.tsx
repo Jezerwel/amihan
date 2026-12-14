@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SiteShell } from '@/components/SiteShell';
 import { Body } from '@/components/CondoDetails';
+import { MorePlaces, WhatToKnow } from '@/components/PlaceExtras';
 import { factsLine, islandOf } from '@/components/variants/shared';
 import { destinationBySlug, destinations, peso, placePath, site, withBase } from '@/lib/site';
 
@@ -46,7 +47,13 @@ export default async function PlacePage({ params }: Props) {
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
       <article className="v2-wrap place">
-        <Body condo={p} title={<h1 className="details__title">{p.name}</h1>} />
+        {/* the kind and island group above the name, as a small label (after KOBU's hotel pages) */}
+        <Body condo={p} title={<div className="place__title">
+          <p className="place__eyebrow">{p.kind === 'resort' ? 'Beach resort' : 'Condo residence'} in {islandOf(p) === 'Visayas' ? 'the Visayas' : islandOf(p)}</p>
+          <h1 className="details__title">{p.name}</h1>
+        </div>} />
+        <WhatToKnow p={p} />
+        <MorePlaces p={p} />
       </article>
     </SiteShell>
   );
