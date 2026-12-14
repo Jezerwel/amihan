@@ -30,8 +30,10 @@
   --gutter: 24px; --wrap: min(1200px, calc(100vw - 2 * var(--gutter) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   background: var(--cream); color: var(--ink);
-  font-family: var(--v2-text), system-ui, sans-serif; font-size: 16px; line-height: 1.6;
+  font-family: var(--v2-text), system-ui, sans-serif; font-size: 17px; line-height: 1.6;
 }
+/* body copy breaks without a lone last word; headings balance (below) */
+.v2 p, .v2 li, .v2 dd { text-wrap: pretty; }
 @media (min-width: 640px) { .v2 { --gutter: 40px; } }
 @media (min-width: 1280px) { .v2 { --gutter: 120px; } }
 html:has(.v2) { scroll-padding-top: 72px; }
@@ -113,9 +115,9 @@ html:has(.v2) { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .v2-index__frame { position: relative; }
 .v2-index__stick { position: sticky; top: 104px; }
 .v2-frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: var(--paper); }
-.v2-frame__photo { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); transition: clip-path 700ms var(--ease-out); }
+.v2-frame__photo { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); transition: clip-path 400ms var(--ease-out); }
 .v2-frame__photo[data-on] { clip-path: inset(0 0 0 0); z-index: 1; }
-.v2-frame__photo img { width: 100%; height: 100%; object-fit: cover; scale: 1.06; transition: scale 1200ms var(--ease-out); }
+.v2-frame__photo img { width: 100%; height: 100%; object-fit: cover; scale: 1.06; transition: scale 400ms var(--ease-out); }
 .v2-frame__photo[data-on] img { scale: 1; }
 .v2-frame__caption { margin-top: 16px; min-height: 3lh; color: var(--muted); font-size: 15px; max-width: 36ch; }
 .v2-frame__name { font-family: var(--v2-display), Georgia, serif; font-size: 22px; line-height: 1.2; color: var(--ink); }
@@ -181,20 +183,20 @@ html:has(.v2) { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
    follows the line, so every name stays at full ink */
 @media (min-width: 1024px) {
   .v2-index--reads .v2-row:not([data-active]) h3 { color: color-mix(in oklab, var(--ink) 58%, var(--cream)); }
-  .v2-index--reads .v2-row h3 { transition: color 450ms var(--ease-out); }
+  .v2-index--reads .v2-row h3 { transition: color 300ms var(--ease-out); }
 }
-.v2-index--reads .v2-row__mark { opacity: 0.45; transition: opacity 400ms ease, scale 500ms var(--ease-out); }
+.v2-index--reads .v2-row__mark { opacity: 0.45; transition: opacity 300ms ease, scale 300ms var(--ease-out); }
 .v2-index--reads .v2-row[data-active] .v2-row__mark { opacity: 1; scale: 1.15; }
 
 /* the details dialog grows out of the frame's photograph */
-::view-transition-group(place-photo) { animation-duration: 520ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+::view-transition-group(place-photo) { animation-duration: 400ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
 ::view-transition-old(place-photo), ::view-transition-new(place-photo) { height: 100%; object-fit: cover; }
 .details--dialog[data-morph] { animation: none !important; }
 
 /* ------------------------------------------------------------------ overdrive 2: the archipelago map */
 .v2-map { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: color-mix(in oklab, var(--cream) 50%, #b9cbc2); }
 .v2-map__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.v2-map__camera { transition: transform 1100ms cubic-bezier(0.65, 0, 0.35, 1); }
+.v2-map__camera { transition: transform 400ms cubic-bezier(0.65, 0, 0.35, 1); }
 .v2-map__land { fill: var(--paper); stroke: color-mix(in oklab, var(--green) 55%, transparent); stroke-width: 0.6; stroke-linejoin: round; }
 .v2-map__group { font-family: var(--v2-text), sans-serif; font-size: 13px; font-weight: 600; fill: color-mix(in oklab, var(--green) 60%, var(--cream)); }
 .v2-map__pin { fill: var(--cream); stroke: var(--gold); stroke-width: 1.4; transition: fill 400ms ease; }
@@ -205,7 +207,7 @@ html:has(.v2) { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .v2-map__marker::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--green);
     animation: v2-ping 2400ms cubic-bezier(0.16, 1, 0.3, 1) infinite; }
   @keyframes v2-ping { from { scale: 1; opacity: 0.7; } to { scale: 2.6; opacity: 0; } }
-  .v2-map__callout { animation: v2-callout 700ms cubic-bezier(0.16, 1, 0.3, 1) 600ms both; }
+  .v2-map__callout { animation: v2-callout 400ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both; }
   @keyframes v2-callout { from { opacity: 0; translate: 0 10px; } }
 }
 .v2-map__callout { position: absolute; left: 14px; bottom: 14px; width: min(44%, 176px); aspect-ratio: 4 / 3;
@@ -285,5 +287,40 @@ html:has(.v2) { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { .v2-wind--page { position: absolute; inset: -72px 0 auto; width: auto; height: 100svh; } }
 /* the row at the reading line: a gold line draws under its name */
 .v2--wind .v2-row__title { padding-bottom: 0.04em; background: linear-gradient(var(--gold), var(--gold)) no-repeat 0 100% / 0% 1.5px;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 800ms var(--ease-out); }
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 400ms var(--ease-out); }
 .v2--wind .v2-row[data-active] .v2-row__title { background-size: 100% 1.5px; }
+
+/* ------------------------------------------------------------------ design kit pass */
+/* the skip link: hidden until a keyboard user tabs to it, then a plain button over the logo */
+.v2-skip { position: absolute; left: var(--gutter); top: 14px; z-index: 30; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.v2-skip:focus { width: auto; height: 44px; padding: 0 16px; clip-path: none; display: inline-flex; align-items: center;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line-control); border-radius: 8px; font-weight: 600; text-decoration: none; }
+.v2 main:focus { outline: none; }
+
+/* each row: one action to read more, then one line to book */
+.v2-row__book { color: var(--muted); font-size: 16px; }
+.v2-row__book a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 5px;
+  display: inline-block; padding-block: 10px; }
+@media (hover: hover) and (pointer: fine) { .v2-row__book a:hover { text-decoration-color: currentColor; } }
+@media (pointer: coarse) { .v2-row__book a { padding-block: 12px; } }
+
+/* check-in and check-out: the two times set large, the note beside them small */
+.v2-booking dl { gap: 56px; }
+.v2-booking .v2-time { display: block; margin-top: 4px; font-family: var(--v2-display), Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1;
+  font-variant-numeric: tabular-nums; color: var(--cream); }
+.v2-booking .v2-time-note { display: block; margin-top: 8px; font-size: 15px; font-weight: 400; color: color-mix(in oklab, var(--cream) 85%, var(--green)); }
+
+/* the page that is not found: a short register of the seven places */
+.v2-lost { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px 64px; padding: 72px 0 96px; }
+.v2-lost h1 { font-size: clamp(34px, 3.4vw, 48px); line-height: 1.1; text-wrap: balance; }
+.v2-lost__text { margin-top: 16px; color: var(--muted); max-width: 36ch; }
+.v2-lost__mail { margin-top: 24px; color: var(--muted); }
+.v2-lost__mail a { color: var(--action); font-weight: 600; text-decoration: underline; text-decoration-color: var(--action-underline); text-underline-offset: 5px; }
+.v2-lost__list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.v2-lost__list li { border-top: 1px solid var(--line); }
+.v2-lost__list a { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 14px 0; text-decoration: none; color: var(--ink); }
+.v2-lost__name { font-family: var(--v2-display), Georgia, serif; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.1; }
+.v2-lost__name small { font-size: 0.55em; color: var(--gold-text); white-space: nowrap; }
+.v2-lost__price { font-family: var(--v2-display), Georgia, serif; font-size: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .v2-lost__list a:hover .v2-lost__name { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; } }
+@media (max-width: 1023px) { .v2-lost { grid-template-columns: minmax(0, 1fr); padding: 48px 0 72px; } }

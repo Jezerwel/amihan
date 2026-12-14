@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, type RefObject } from 'react';
 
-/** how long one gust takes to carry the old photograph off and settle the new one */
-const DURATION = 1400;
+/** how long one gust takes to carry the old photograph off and settle the new one (the design kit caps motion at 400 ms) */
+const DURATION = 400;
 
 const vertex = `
 attribute vec2 aPos;

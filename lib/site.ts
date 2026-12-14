@@ -55,6 +55,9 @@ export const site = {
   email: 'hello@theamihan.com',
   checkIn: 'From 14:00, self check-in',
   checkOut: 'By 11:00',
+  /** the two times alone, set large in the booking field */
+  checkInTime: '14:00',
+  checkOutTime: '11:00',
 } as const;
 
 const img = (id: string, alt: string, width: number, height: number, full = 1280): Photo => ({ id, alt, width, height, widths: [320, 500, 960], full });

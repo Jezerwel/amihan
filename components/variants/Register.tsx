@@ -6,7 +6,7 @@ import { CondoDetails } from '@/components/CondoDetails';
 import { directChannelOn, peso, type Property } from '@/lib/site';
 import { GustFrame } from './GustFrame';
 import { MapFrame } from './MapFrame';
-import { BookOnAirbnb, BookOnBookingCom, PlacePhoto, RequestToBook, byNorthToSouth, factsLine, islandOf, islands, markIcon } from './shared';
+import { PlacePhoto, RequestToBook, byNorthToSouth, factsLine, islandOf, islands, markIcon } from './shared';
 
 /** how the frame beside the index behaves: follows the pointer, also follows the scroll, or is the map */
 export type FrameMode = 'hover' | 'reads' | 'map';
@@ -100,8 +100,13 @@ export function Register({ mode = 'hover', gust = false }: { mode?: FrameMode; g
                         morph={mode === 'reads' ? { name: morphName, from: () => photoOf(p) } : undefined}>
                         See details
                       </CondoDetails>
-                      <BookOnAirbnb p={p} className="v2-book" label="Airbnb" />
-                      <BookOnBookingCom p={p} className="v2-book" label="Booking.com" />
+                      {/* one line to book: the two sites are the same step, so they read as one sentence, not two buttons */}
+                      <p className="v2-row__book">
+                        Book on{' '}
+                        <a href={p.airbnbUrl} target="_blank" rel="noopener" aria-label={`Book ${p.name} in ${p.location} on Airbnb`}>Airbnb</a>
+                        {p.bookingComUrl && <>{' '}or{' '}
+                          <a href={p.bookingComUrl} target="_blank" rel="noopener" aria-label={`Book ${p.name} in ${p.location} on Booking.com`}>Booking.com</a></>}
+                      </p>
                     </div>
                   </li>
                 );

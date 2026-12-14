@@ -11,6 +11,7 @@ export function SiteShell({ children, back = { href: '/#luzon', label: 'All plac
   return (
     <div className={`v2 v2-inner ${display.variable} ${text.variable}`}>
       <style>{rootFaces}</style>
+      <a className="v2-skip" href="#top">Skip to content</a>
       <header className="v2-top">
         <div className="v2-wrap v2-top__bar">
           <a href="/" className="v2-logo" aria-label={`${site.name}, home`}>
@@ -21,7 +22,7 @@ export function SiteShell({ children, back = { href: '/#luzon', label: 'All plac
           </nav>
         </div>
       </header>
-      <main id="top">{children}</main>
+      <main id="top" tabIndex={-1}>{children}</main>
       <footer className="v2-footer v2-footer--inner">
         <div className="v2-wrap v2-footer__grid">
           <p className="v2-footer__tagline">{site.tagline}</p>
