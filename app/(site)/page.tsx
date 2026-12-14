@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { SiteShell } from '@/components/SiteShell';
 import { PlaceCard } from '@/components/PlaceCard';
 import { byNorthToSouth, islandOf, islands } from '@/components/places';
-import { destinations, placePath, site } from '@/lib/site';
+import { destinations, directChannelOn, lowestPrice, peso, placePath, site } from '@/lib/site';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
@@ -35,6 +35,8 @@ const structuredData = {
   ],
 };
 
+const countLabel = (n: number) => `${n} ${n === 1 ? 'place' : 'places'}`;
+
 // the seven places, north to south by island group, and the two times every guest needs
 export default function Home() {
   return (
@@ -42,15 +44,23 @@ export default function Home() {
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
       <div className="wrap">
-        <div className="intro"><h1>Seven places to stay in the Philippines</h1></div>
+        <div className="intro">
+          <h1>Seven places to stay in the Philippines</h1>
+          <p>
+            A beach resort and six condo residences, from Pampanga in the north to Davao in the south,
+            from <span data-assumed="" className="num">{peso(lowestPrice)}</span> a night.
+          </p>
+        </div>
         <div id="places">
           {islands.map((island, g) => (
             <section key={island} className="group" aria-labelledby={`g-${island}`} id={island.toLowerCase()}>
-              <h2 className="group__name" id={`g-${island}`}>{island}</h2>
+              <h2 className="group__name" id={`g-${island}`}>
+                {island}<span className="group__count">{countLabel(byNorthToSouth.filter((p) => islandOf(p) === island).length)}</span>
+              </h2>
               <ul className="cards">
                 {byNorthToSouth.filter((p) => islandOf(p) === island).map((p, i) => (
                   <li key={p.slug}>
-                    <PlaceCard p={p} eager={g === 0 && i === 0}
+                    <PlaceCard p={p} actions eager={g === 0 && i === 0}
                       sizes="(max-width: 703px) calc(100vw - 32px), (max-width: 1103px) 50vw, 384px" />
                   </li>
                 ))}
@@ -58,11 +68,23 @@ export default function Home() {
             </section>
           ))}
         </div>
-        <dl className="times" id="booking">
-          <div><dt>Check-in from</dt><dd>{site.checkInTime}</dd></div>
-          <div><dt>Check-out by</dt><dd>{site.checkOutTime}</dd></div>
-        </dl>
       </div>
+      <section className="band" id="booking" aria-labelledby="booking-h">
+        <div className="wrap band__grid">
+          <h2 id="booking-h">{directChannelOn ? 'Book with us, or on Airbnb' : 'Book your stay on Airbnb'}</h2>
+          <div className="band__text">
+            <p>
+              {directChannelOn
+                ? 'Choose your nights on a place\u2019s page and send us a request. We hold the nights for 24 hours and reply by email. You pay nothing until we accept.'
+                : 'Every Amihan place is listed on Airbnb. You book, pay and message us there.'}
+            </p>
+            <dl className="band__times">
+              <div><dt>Check-in from</dt><dd>{site.checkInTime}</dd><dd className="band__note">Self check-in</dd></div>
+              <div><dt>Check-out by</dt><dd>{site.checkOutTime}</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
     </SiteShell>
   );
 }

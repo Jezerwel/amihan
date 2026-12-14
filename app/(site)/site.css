@@ -69,32 +69,50 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .top__nav a { font-weight: 600; text-decoration: none; color: var(--action); }
 
 .foot { margin-top: var(--s9); border-top: 1px solid var(--line); padding: var(--s6) 0 calc(var(--s6) + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: var(--t1); }
+.foot__brand { display: flex; align-items: center; gap: var(--s4); margin-bottom: var(--s6); }
+.foot__brand img { width: 72px; height: 40px; object-fit: contain; }
+.foot__tagline { font: 400 var(--t3)/1.3 var(--display); color: var(--ink); }
 .foot__bar { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); justify-content: space-between; }
 .foot ul { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); }
 .foot a { color: var(--ink); text-underline-offset: 4px; }
 
 /* ------------------------------------------------------------------ home: the seven places */
-.intro { padding: var(--s7) 0 var(--s6); }
+.intro { display: grid; gap: var(--s4); padding: var(--s7) 0 var(--s6); }
 .intro h1 { font-size: var(--t4); max-width: 640px; }
+.intro p { color: var(--muted); max-width: 440px; }
 @media (min-width: 640px) { .intro { padding: var(--s8) 0 var(--s7); } .intro h1 { font-size: var(--t5); } }
+@media (min-width: 1024px) { .intro { grid-template-columns: minmax(0, 1fr) 440px; gap: var(--s6); align-items: end; } }
 
 .group + .group { margin-top: var(--s8); }
-.group__name { font-size: var(--t3); padding-bottom: var(--s3); margin-bottom: var(--s5); border-bottom: 1px solid var(--line); }
+.group__name { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); font-size: var(--t4); padding-bottom: var(--s3); margin-bottom: var(--s5); border-bottom: 1px solid var(--line-strong); }
+.group__count { font: 400 var(--t1)/1.5 var(--text); color: var(--muted); font-variant-numeric: tabular-nums; }
 .cards { display: grid; gap: var(--s6) var(--s5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 
 .card { display: grid; gap: var(--s3); align-content: start; text-decoration: none; color: inherit; border-radius: var(--radius); }
 .card__photo { aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius); background: var(--line); }
 .card__photo img { width: 100%; height: 100%; object-fit: cover; }
 .card__name { font-size: var(--t3); }
+.card-wrap { display: grid; gap: var(--s4); align-content: start; }
+.card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s5); font-size: var(--t1); }
+.card__actions a:not(.btn) { color: var(--ink); text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+.btn--small { min-height: 44px; padding: 0 var(--s4); font-size: var(--t1); }
 .card__meta { color: var(--muted); font-size: var(--t1); }
 .card__price { font-weight: 600; font-variant-numeric: tabular-nums; }
 .card__price span { font-weight: 400; color: var(--muted); }
 @media (hover: hover) and (pointer: fine) { .card:hover .card__name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; } }
 
-.times { margin-top: var(--s8); padding-top: var(--s5); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); }
-.times div { display: flex; gap: var(--s2); align-items: baseline; }
-.times dt { color: var(--muted); }
-.times dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+/* the booking band: one solid block in ink, the two times every guest needs set large */
+.band { margin-top: var(--s9); background: var(--ink); color: var(--ground); padding: var(--s8) 0; }
+.band__grid { display: grid; gap: var(--s6); }
+.band h2 { font-size: var(--t4); max-width: 480px; }
+.band__text { display: grid; gap: var(--s6); max-width: 560px; }
+.band__times { display: flex; flex-wrap: wrap; gap: var(--s6) var(--s8); }
+.band__times dt { font-size: var(--t1); opacity: 0.8; }
+.band__times dd { font: 400 var(--t5)/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.band__times .band__note { font: 400 var(--t1)/1.5 var(--text); opacity: 0.8; }
+@media (min-width: 640px) { .band h2 { font-size: var(--t5); } }
+@media (min-width: 1024px) { .band { padding: var(--s9) 0; } .band__grid { grid-template-columns: 1fr 1fr; align-items: end; } }
+.page:has(.band) .foot { margin-top: 0; border-top: 0; }
 
 /* ------------------------------------------------------------------ a place's page */
 .place { padding-top: var(--s6); }
