@@ -12,9 +12,9 @@ export function WhatToKnow({ p }: { p: Property }) {
     { q: 'Arriving and leaving', a: `Check-in is from ${site.checkInTime}, and you let yourself in. Check-out is by ${site.checkOutTime}.` },
     directChannelOn
       ? { q: 'How booking with us works', a: `Choose your nights and send us a request. We hold the nights for you for ${HOLD_HOURS} hours and reply by email. Once we accept, we send the payment details. You pay nothing before that.` }
-      : { q: 'How booking works', a: `You book, pay and message us on ${channels}. We look forward to welcoming you.` },
+      : { q: 'How booking works', a: `You book, pay and message us on ${channels}. Use the links above to open ${p.name}'s listing.` },
     ...(directChannelOn ? [{ q: 'Your ID', a: 'Please add a photo of your government ID to your request. We use it only to decide on your request and to check you in, keep it private, and delete it on a set schedule.' }] : []),
-    { q: 'Other ways to book', a: directChannelOn ? `${p.name} is also on ${channels}, if you would rather book there.` : `${p.name} is listed on ${channels}. Use the links above to open its listing.` },
+    ...(directChannelOn ? [{ q: 'Other ways to book', a: `${p.name} is also on ${channels}, if you would rather book there.` }] : []),
   ];
   return (
     <section className="place-know" aria-labelledby="place-know-h">
