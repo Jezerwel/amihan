@@ -1,36 +1,32 @@
-// The frame of the inner pages (a place's page, its request page, the privacy notice): the register's header, faces and colours.
+// The frame of every public page: the logo, one link, the page, and a one-line footer.
 import type { ReactNode } from 'react';
-import { display, rootFaces, text } from '@/components/fonts';
-import { site, withBase } from '@/lib/site';
-import '@/components/variants/v2.css';
-import '@/components/booking/book.css';
+import { directChannelOn, site, withBase } from '@/lib/site';
 
-export function SiteShell({ children, back = { href: '/#luzon', label: 'All places' } }: {
-  children: ReactNode; back?: { href: string; label: string };
+export function SiteShell({ children, home = false, back = { href: '/', label: 'All places' } }: {
+  children: ReactNode; home?: boolean; back?: { href: string; label: string };
 }) {
   return (
-    <div className={`v2 v2-inner ${display.variable} ${text.variable}`}>
-      <style>{rootFaces}</style>
-      <a className="v2-skip" href="#top">Skip to content</a>
-      <header className="v2-top">
-        <div className="v2-wrap v2-top__bar">
-          <a href="/" className="v2-logo" aria-label={`${site.name}, home`}>
-            <img src={withBase('/assets/brand/amihan-lockup.svg')} alt="" width={180} height={46} />
+    <div className="page">
+      <a className="skip" href="#top">Skip to content</a>
+      <header className="top">
+        <div className="wrap top__bar">
+          <a href="/" className="top__logo" aria-label={`${site.name}, home`}>
+            <img src={withBase('/assets/brand/amihan-lockup.svg')} alt="" width={141} height={36} />
           </a>
-          <nav aria-label="Main" className="v2-nav v2-nav--inner">
-            <a href={back.href}>{back.label}</a>
+          <nav aria-label="Main" className="top__nav">
+            {home ? <a href="#places">Places</a> : <a href={back.href}>{back.label}</a>}
           </nav>
         </div>
       </header>
       <main id="top" tabIndex={-1}>{children}</main>
-      <footer className="v2-footer v2-footer--inner">
-        <div className="v2-wrap v2-footer__grid">
-          <p className="v2-footer__tagline">{site.tagline}</p>
-          <ul className="v2-footer__links">
-            <li><a href="/privacy">Privacy</a></li>
-            <li><a href={`mailto:${site.email}`}>Email us</a></li>
+      <footer className="foot">
+        <div className="wrap foot__bar">
+          <ul>
+            {directChannelOn && <li><a href="/privacy">Privacy</a></li>}
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><a href={withBase('/credits')}>Photo credits</a></li>
           </ul>
-          <p className="v2-footer__legal">&copy; 2026 {site.name}</p>
+          <p>&copy; 2026 {site.name}</p>
         </div>
       </footer>
     </div>

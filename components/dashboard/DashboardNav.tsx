@@ -18,7 +18,7 @@ const isHere = (href: string, path: string) => (href === '/dashboard' ? path ===
 export function SideNav() {
   const path = usePathname();
   return (
-    <nav className="flex flex-col gap-0.5 px-2 py-2" aria-label="Dashboard">
+    <nav className="flex flex-col gap-1 px-2 py-2" aria-label="Dashboard">
       {items.map(({ href, label, Icon }) => {
         const here = isHere(href, path);
         return (
@@ -40,7 +40,7 @@ export function PlaceNav({ places, first }: { places: { slug: string; name: stri
   const place = useSearchParams().get('place');
   const open = path.startsWith('/dashboard/calendar') ? (place ?? first) : null;
   return (
-    <nav className="flex flex-col gap-0.5 px-2 py-3" aria-labelledby="dash-places">
+    <nav className="flex flex-col gap-1 px-2 py-3" aria-labelledby="dash-places">
       <span id="dash-places" className="text-muted-foreground px-2 pb-1 text-xs font-medium">Calendars</span>
       {places.map((p) => {
         const here = open === p.slug;
@@ -49,7 +49,7 @@ export function PlaceNav({ places, first }: { places: { slug: string; name: stri
             'flex h-8 items-center gap-2 rounded-md px-2 text-sm transition-colors',
             here ? 'bg-sidebar-accent text-sidebar-accent-foreground font-medium' : 'text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
           )}>
-            <span className={cn('size-1.5 shrink-0 rounded-full', here ? 'bg-primary' : 'bg-border')} aria-hidden />
+            <span className={cn('size-2 shrink-0 rounded-full', here ? 'bg-primary' : 'bg-border')} aria-hidden />
             <span className="truncate">{p.name}</span>
           </Link>
         );
@@ -84,7 +84,7 @@ export function Crumb() {
   const path = usePathname();
   const here = items.find(({ href }) => isHere(href, path))?.label ?? 'Dashboard';
   return (
-    <p className="text-muted-foreground flex items-center gap-1.5 text-sm">
+    <p className="text-muted-foreground flex items-center gap-2 text-sm">
       <span className="hidden sm:inline">Dashboard</span><span className="hidden sm:inline" aria-hidden>/</span>
       <span className="text-foreground font-medium">{here}</span>
     </p>

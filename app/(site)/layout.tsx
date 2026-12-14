@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Analytics } from '@vercel/analytics/next';
-import { KitScripts } from '@/components/KitScripts';
+import { display, text } from '@/components/fonts';
+import './site.css';
 import { directChannelOn, site, withBase } from '@/lib/site';
 import { siteIcons } from '@/lib/head';
 
-// The public pages' root layout: the kit's stylesheets, its head script and its modules load here only.
-// The Dashboard has its own root layout in app/(staff), so it never downloads them.
+// The public pages' root layout: the two faces and the one stylesheet (site.css), both in the page head, so nothing
+// arrives after the first paint. The Dashboard has its own root layout in app/(staff).
 
 const title = 'Amihan Luxury Estate Collection: condos and a resort in the Philippines';
 const howToBook = directChannelOn ? 'Send us a request, or book on Airbnb.' : 'Book on Airbnb.';
@@ -31,30 +32,11 @@ export const viewport: Viewport = {
   themeColor: '#f3eee5',
 };
 
-// the hero's entrance and the moments' guard, set before the first paint (the kit's head lines)
-const headScript =
-  "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700);" +
-  "document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500);";
-
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-type="place" data-radius="soft" data-buttons="arrow" data-motion="" suppressHydrationWarning>
-      <head>
-        {/* the kit's stylesheets as plain files from public/assets, in the kit's order, then the page's own */}
-        <link rel="stylesheet" href={withBase("/assets/system.css")} />
-        <link rel="stylesheet" href={withBase("/assets/ui/cards.css")} />
-        <link rel="stylesheet" href={withBase("/assets/motion/motion.css")} />
-        <link rel="stylesheet" href={withBase("/assets/layout/layout.css")} />
-        <link rel="stylesheet" href={withBase("/assets/icons/icon.css")} />
-        <link rel="stylesheet" href={withBase("/assets/site.css?v=amihan-1")} />
-        <script dangerouslySetInnerHTML={{ __html: headScript }} />
-        <link rel="modulepreload" href={withBase("/assets/moments/moments.js")} />
-        <link rel="modulepreload" href={withBase("/assets/moments/lib.js")} />
-        <link rel="modulepreload" href={withBase("/assets/moments/word-highlight/moment.js")} />
-      </head>
+    <html lang="en" className={`${display.variable} ${text.variable}`}>
       <body>
         {children}
-        <KitScripts />
         <Analytics />
       </body>
     </html>

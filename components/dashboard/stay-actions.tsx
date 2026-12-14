@@ -22,11 +22,11 @@ const clashAdvice: Partial<Record<StayView['status'], string>> = {
 
 export function Clashes({ clashes, status }: { clashes: string[]; status: StayView['status'] }) {
   return (
-    <div role="note" className="flex gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-900">
+    <div role="note" className="flex gap-2 rounded-md border-destructive text-destructive border px-3 py-2 text-xs">
       <IconAlertTriangle className="mt-px size-3.5 shrink-0" aria-hidden />
       <div className="flex flex-col gap-1">
         <p className="font-medium">Shares nights with {clashes.length === 1 ? 'a booking' : 'bookings'} on another channel. {clashAdvice[status]}</p>
-        <ul className="flex flex-col gap-0.5">{clashes.map((c) => <li key={c}>{c}</li>)}</ul>
+        <ul className="flex flex-col gap-1">{clashes.map((c) => <li key={c}>{c}</li>)}</ul>
       </div>
     </div>
   );

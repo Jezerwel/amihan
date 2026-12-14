@@ -5,8 +5,6 @@ import { Toaster } from 'sonner';
 import { IconExternalLink, IconLogout } from '@tabler/icons-react';
 import { destinations, directChannelOn } from '@/lib/site';
 import { requireStaff } from '@/lib/server/staff';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Crumb, PlaceNav, SideNav, TabBar } from '@/components/dashboard/DashboardNav';
@@ -15,7 +13,7 @@ import { signOutAction } from './actions';
 import '@/components/dashboard/tailwind.css';
 
 export const metadata: Metadata = { title: 'Dashboard | Amihan', robots: { index: false, follow: false } };
-export const viewport: Viewport = { themeColor: '#ffffff', colorScheme: 'light' };
+export const viewport: Viewport = { themeColor: '#f3eee5', colorScheme: 'light' };
 
 function Emblem() {
   // eslint-disable-next-line @next/next/no-img-element
@@ -40,7 +38,6 @@ export default async function DashboardLayout({ children }: { children: ReactNod
           <a href="/dashboard" className="flex h-14 items-center gap-2 px-4" aria-label="Amihan Dashboard">
             <Emblem />
             <span className="font-semibold">Amihan</span>
-            <Badge variant="outline" className="text-muted-foreground ml-auto font-normal">Staff</Badge>
           </a>
           <SideNav />
           <Separator className="mx-4 w-auto" />
@@ -48,11 +45,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
             <Suspense><PlaceNav places={places} first={destinations[0].slug} /></Suspense>
           </div>
           <div className="flex items-center gap-2 border-t p-3">
-            <Avatar><AvatarFallback>{staff.email.slice(0, 2).toUpperCase()}</AvatarFallback></Avatar>
-            <div className="flex min-w-0 flex-col">
-              <span className="text-sm font-medium">Signed in</span>
-              <span className="text-muted-foreground truncate text-xs" title={staff.email}>{staff.email}</span>
-            </div>
+            <span className="text-muted-foreground min-w-0 truncate text-sm" title={staff.email}>{staff.email}</span>
             <div className="ml-auto">{signOut}</div>
           </div>
         </aside>

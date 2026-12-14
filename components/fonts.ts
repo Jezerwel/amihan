@@ -1,8 +1,7 @@
 import { Albert_Sans, Gloock } from 'next/font/google';
 
-// the register's two faces (DESIGN.md): Gloock for display and prices, Albert Sans for text
-export const display = Gloock({ subsets: ['latin', 'latin-ext'], weight: '400', variable: '--v2-display' });
-export const text = Albert_Sans({ subsets: ['latin', 'latin-ext'], variable: '--v2-text' });
-
-/** puts the faces on :root as well, for dialogs, drawers and toasts that portal out of the page */
-export const rootFaces = `:root { --v2-display: ${display.style.fontFamily}; --v2-text: ${text.style.fontFamily}; }`;
+// the site's two faces (DESIGN.md): Gloock for headings and prices, Albert Sans for text. next/font serves and preloads
+// them from this site. display 'optional': if a face is not there within about 100 ms the page keeps the fallback for
+// that visit, so text never rewraps (and moves the page) when a late font arrives. The next visit has it from cache.
+export const display = Gloock({ subsets: ['latin', 'latin-ext'], weight: '400', variable: '--font-display', display: 'optional' });
+export const text = Albert_Sans({ subsets: ['latin', 'latin-ext'], variable: '--font-text', display: 'optional' });

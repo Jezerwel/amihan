@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SiteShell } from '@/components/SiteShell';
-import { Body } from '@/components/CondoDetails';
+import { PlaceBody } from '@/components/PlaceBody';
 import { MorePlaces, WhatToKnow } from '@/components/PlaceExtras';
-import { factsLine, islandOf } from '@/components/variants/shared';
+import { factsLine, islandOf } from '@/components/places';
 import { destinationBySlug, destinations, peso, placePath, site, withBase } from '@/lib/site';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -46,12 +46,8 @@ export default async function PlacePage({ params }: Props) {
     <SiteShell back={{ href: `/#${islandOf(p).toLowerCase()}`, label: 'All places' }}>
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
-      <article className="v2-wrap place">
-        {/* the kind and island group above the name, as a small label (after KOBU's hotel pages) */}
-        <Body condo={p} title={<div className="place__title">
-          <p className="place__eyebrow">{p.kind === 'resort' ? 'Beach resort' : 'Condo residence'} in {islandOf(p) === 'Visayas' ? 'the Visayas' : islandOf(p)}</p>
-          <h1 className="details__title">{p.name}</h1>
-        </div>} />
+      <article className="wrap place">
+        <PlaceBody p={p} />
         <WhatToKnow p={p} />
         <MorePlaces p={p} />
       </article>

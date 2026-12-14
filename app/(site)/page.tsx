@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
-import { RegisterPage } from '@/components/variants/RegisterPage';
+import { SiteShell } from '@/components/SiteShell';
+import { PlaceCard } from '@/components/PlaceCard';
+import { byNorthToSouth, islandOf, islands } from '@/components/places';
 import { destinations, placePath, site } from '@/lib/site';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
@@ -33,14 +35,34 @@ const structuredData = {
   ],
 };
 
-// the register, reading itself as it scrolls; the amihan drifts behind it all, gusts with the scroll and carries each
-// photograph into the frame
+// the seven places, north to south by island group, and the two times every guest needs
 export default function Home() {
   return (
-    <>
+    <SiteShell home>
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
-      <RegisterPage mode="reads" wind gust />
-    </>
+      <div className="wrap">
+        <div className="intro"><h1>Seven places to stay in the Philippines</h1></div>
+        <div id="places">
+          {islands.map((island, g) => (
+            <section key={island} className="group" aria-labelledby={`g-${island}`} id={island.toLowerCase()}>
+              <h2 className="group__name" id={`g-${island}`}>{island}</h2>
+              <ul className="cards">
+                {byNorthToSouth.filter((p) => islandOf(p) === island).map((p, i) => (
+                  <li key={p.slug}>
+                    <PlaceCard p={p} eager={g === 0 && i === 0}
+                      sizes="(max-width: 703px) calc(100vw - 32px), (max-width: 1103px) 50vw, 384px" />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+        <dl className="times" id="booking">
+          <div><dt>Check-in from</dt><dd>{site.checkInTime}</dd></div>
+          <div><dt>Check-out by</dt><dd>{site.checkOutTime}</dd></div>
+        </dl>
+      </div>
+    </SiteShell>
   );
 }

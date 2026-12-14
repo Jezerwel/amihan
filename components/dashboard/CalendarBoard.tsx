@@ -64,13 +64,13 @@ export function CalendarBoard({ places, place, entries, today }: {
   return (
     <div className="flex flex-col gap-6">
       <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
-        <Card className="gap-4 py-4 shadow-xs">
+        <Card className="gap-4 py-4">
           <CardHeader className="flex flex-wrap items-center gap-3 px-4">
             <div className="relative w-full max-w-sm">
               <label htmlFor="cal-place" className="sr-only">Place</label>
               <select id="cal-place" value={place} onChange={(e) => router.push(`/dashboard/calendar?place=${e.target.value}`)}
                 className={cn(
-                  'border-input h-9 w-full appearance-none rounded-md border bg-transparent pr-9 pl-3 text-sm font-medium shadow-xs outline-none',
+                  'border-input h-9 w-full appearance-none rounded-md border bg-transparent pr-8 pl-3 text-sm font-medium outline-none',
                   'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
                 )}>
                 {places.map((p) => <option key={p.slug} value={p.slug}>{p.label}</option>)}
@@ -78,13 +78,14 @@ export function CalendarBoard({ places, place, entries, today }: {
               <IconChevronDown className="text-muted-foreground pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2" aria-hidden />
             </div>
             <ul className="text-muted-foreground flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label="Colours">
-              {KINDS.map(({ kind, label }) => <li key={kind} className="inline-flex items-center gap-1.5"><Swatch kind={kind} />{label}</li>)}
+              {KINDS.map(({ kind, label }) => <li key={kind} className="inline-flex items-center gap-2"><Swatch kind={kind} />{label}</li>)}
             </ul>
           </CardHeader>
           <CardContent className="dash-cal overflow-x-auto overscroll-x-contain px-4" data-calendar-ready={ready}>
             <DayPicker
               mode="range"
               numberOfMonths={2}
+              fixedWeeks
               weekStartsOn={1}
               defaultMonth={toLocalDate(today)}
               startMonth={toLocalDate(addDays(today, -31))}
@@ -102,36 +103,39 @@ export function CalendarBoard({ places, place, entries, today }: {
           </CardContent>
         </Card>
 
-        <Card className="gap-4 py-4 shadow-xs" aria-live="polite">
+        <Card className="gap-4 py-4" aria-live="polite">
           <CardHeader className="px-4">
             <CardTitle className="text-sm">Block nights</CardTitle>
             <CardDescription className="text-xs">
               {lastNight
                 ? <><span className="text-foreground font-medium">{count} {count === 1 ? 'night' : 'nights'}</span>: {formatShort(from!)}{lastNight !== from ? ` to ${formatShort(lastNight)}` : ''}</>
-                : 'Tap a free night, then the last night, to block them.'}
+                : 'Tap the first and last free night.'}
             </CardDescription>
           </CardHeader>
-          {lastNight && (
-            <CardContent className="px-4">
-              <form className="grid gap-3" onSubmit={(e) => { e.preventDefault(); run(() => addBlock(place, from!, addDays(lastNight, 1), note)); }}>
-                <div className="grid gap-2">
-                  <Label htmlFor="cal-note">Reason <span className="text-muted-foreground font-normal">(only staff see it)</span></Label>
-                  <Input id="cal-note" placeholder="For example, owner visit" value={note} maxLength={120} onChange={(e) => setNote(e.target.value)} />
-                </div>
-                <div className="flex gap-2">
-                  <Button type="button" variant="outline" className="flex-1" onClick={() => { setFrom(undefined); setTo(undefined); }}>Clear</Button>
-                  <Button className="flex-1" disabled={pending}>{pending ? 'Blocking…' : 'Block these nights'}</Button>
-                </div>
-              </form>
-            </CardContent>
-          )}
+          {/* the form is always there and waits for nights, so choosing them moves nothing on the page */}
+          <CardContent className="px-4">
+            <form className="grid gap-3" onSubmit={(e) => { e.preventDefault(); if (lastNight) run(() => addBlock(place, from!, addDays(lastNight, 1), note)); }}>
+              <div className="grid gap-2">
+                <Label htmlFor="cal-note">Reason</Label>
+                <Input id="cal-note" placeholder="For example, owner visit" value={note} maxLength={120} disabled={!lastNight}
+                  onChange={(e) => setNote(e.target.value)} />
+              </div>
+              <div className="flex gap-2">
+                <Button type="button" variant="outline" className="flex-1" disabled={!lastNight} onClick={() => { setFrom(undefined); setTo(undefined); }}>Clear</Button>
+                <Button className="flex-1" disabled={pending || !lastNight}>
+                  <span className="grid"><span className={cn('col-start-1 row-start-1', pending && 'invisible')}>Block these nights</span>
+                    <span className={cn('col-start-1 row-start-1', !pending && 'invisible')} aria-hidden={!pending}>Blocking…</span></span>
+                </Button>
+              </div>
+            </form>
+          </CardContent>
         </Card>
       </div>
 
       <section className="flex flex-col gap-3" aria-labelledby="h-from-today">
         <SectionHead id="h-from-today" title="From today" count={upcoming.length} />
         {upcoming.length ? (
-          <Card className="gap-0 py-0 shadow-xs">
+          <Card className="gap-0 py-0">
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
@@ -142,7 +146,7 @@ export function CalendarBoard({ places, place, entries, today }: {
               <TableBody>
                 {upcoming.map((e) => (
                   <TableRow key={`${e.kind}-${e.id}`}>
-                    <TableCell className="pl-4 font-mono text-xs tabular-nums">{formatShort(e.checkIn as IsoDate)} – {formatShort(e.checkOut as IsoDate)}</TableCell>
+                    <TableCell className="pl-4 text-xs whitespace-nowrap tabular-nums">{formatShort(e.checkIn as IsoDate)} – {formatShort(e.checkOut as IsoDate)}</TableCell>
                     <TableCell>
                       <span className="inline-flex items-center gap-2 text-sm"><Swatch kind={e.kind} />{kindLabel[e.kind]}</span>
                       <span className="text-muted-foreground block max-w-48 truncate text-xs sm:hidden">{e.label}</span>

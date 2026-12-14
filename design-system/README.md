@@ -2,7 +2,7 @@
 
 Amihan Luxury Estate Collection runs a beach resort and six condo residences across the Philippines. Every place is booked on Airbnb, so the website shows each place and sends the guest to its Airbnb listing. Tagline: "Where the Breeze Leads You Home". Product facts and the things never to invent are in `../PRODUCT.md`.
 
-Amihan replaces the earlier Alibio brand. `tokens.json` and `components.css` in this folder still hold the retired Alibio system (sea palette, TT Ramillas and Proxima Nova) and the site does not load them. The live values are in `public/assets/site.css` on top of the design kit's `public/assets/system.css`. Do not take colours or type from the two Alibio files.
+Amihan replaces the earlier Alibio brand. `tokens.json` and `components.css` in this folder still hold the retired Alibio system (sea palette, TT Ramillas and Proxima Nova) and the site does not load them. The live values and rules are in `../DESIGN.md` and `app/(site)/site.css`. Do not take colours or type from the two Alibio files.
 
 ## Content fundamentals
 
@@ -15,7 +15,7 @@ Amihan replaces the earlier Alibio brand. `tokens.json` and `components.css` in 
 
 ## Visual foundations
 
-Values as shipped in `public/assets/site.css`.
+Older notes; where they differ, `../DESIGN.md` and `app/(site)/site.css` win.
 
 - **Ground and ink.** A cream ground (`#f3eee5`) with deep green-black ink (`#1b2620`); muted text `#596059`; one raised surface `#e8e0d2`.
 - **Deep green** (`#1e3a2b`) is the action colour (buttons, links) and fills the brand band of the closing section and footer, where text and the logo turn cream.

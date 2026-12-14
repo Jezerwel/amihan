@@ -13,9 +13,8 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
   const expired = (await searchParams).link === 'expired';
   return (
     <SiteShell back={{ href: '/', label: 'Home' }}>
-      <div className="v2-wrap signin">
+      <div className="wrap narrow">
         <h1>Staff sign-in</h1>
-        <p className="signin__lead">We email you a link that signs you in. Only staff addresses get one.</p>
         {expired && <p className="book__alert" role="alert">That link has expired or was already used. Ask for a new one.</p>}
         <SignInForm />
       </div>

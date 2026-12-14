@@ -6,7 +6,6 @@ import { toast } from 'sonner';
 import { IconCheck, IconCopy, IconRefresh } from '@tabler/icons-react';
 import { addStaff, removeStaff, savePaymentMessage, saveFeeds, syncNow, type ActionResult } from '@/app/(staff)/dashboard/actions';
 import { cn } from '@/lib/utils';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -37,7 +36,7 @@ function CopyField({ id, value, label }: { id: string; value: string; label: str
   const [copied, setCopied] = useState(false);
   return (
     <div className="flex gap-2">
-      <Input id={id} readOnly value={value} aria-label={label} onFocus={(e) => e.currentTarget.select()} className="text-muted-foreground font-mono text-xs md:text-xs" />
+      <Input id={id} readOnly value={value} aria-label={label} onFocus={(e) => e.currentTarget.select()} className="text-muted-foreground text-xs md:text-xs" />
       <Button type="button" variant="outline" size="icon" className="shrink-0" aria-label={copied ? 'Copied' : `Copy ${label}`}
         onClick={async () => { await navigator.clipboard.writeText(value); setCopied(true); setTimeout(() => setCopied(false), 1600); }}>
         {copied ? <IconCheck aria-hidden /> : <IconCopy aria-hidden />}
@@ -54,7 +53,7 @@ export function FeedRow({ slug, label, airbnb, bookingCom, exportUrl, lastSynced
   const [b, setB] = useState(bookingCom);
   const dirty = a !== airbnb || b !== bookingCom;
   return (
-    <Card className="gap-4 py-4 shadow-xs">
+    <Card className="gap-4 py-4">
       <form className="contents" onSubmit={(e) => { e.preventDefault(); run(() => saveFeeds(slug, a, b)); }}>
         <CardHeader className="px-4">
           <CardTitle className="text-sm">{label}</CardTitle>
@@ -63,8 +62,8 @@ export function FeedRow({ slug, label, airbnb, bookingCom, exportUrl, lastSynced
           </CardDescription>
           {(error || lastSynced) && (
             <CardAction>
-              <Badge variant="outline" className="gap-1.5 font-normal">
-                <span className={cn('size-1.5 rounded-full', error ? 'bg-destructive' : 'bg-emerald-500')} aria-hidden />{error ? 'Error' : 'Connected'}
+              <Badge variant="outline" className="gap-2 font-normal">
+                <span className={cn('size-2 rounded-full', error ? 'bg-destructive' : 'bg-primary')} aria-hidden />{error ? 'Error' : 'Connected'}
               </Badge>
             </CardAction>
           )}
@@ -98,7 +97,7 @@ export function PaymentForm({ initial }: { initial: string }) {
   const { pending, run } = useAction();
   const [text, setText] = useState(initial);
   return (
-    <Card className="gap-4 py-4 shadow-xs">
+    <Card className="gap-4 py-4">
       <form className="contents" onSubmit={(e) => { e.preventDefault(); run(() => savePaymentMessage(text)); }}>
         <CardContent className="px-4">
           <Textarea aria-label="Payment message" rows={10} value={text} onChange={(e) => setText(e.target.value)} className="field-sizing-fixed" />
@@ -118,11 +117,10 @@ export function StaffList({ staff, me }: { staff: { userId: string; email: strin
   const { pending, run } = useAction();
   const [email, setEmail] = useState('');
   return (
-    <Card className="gap-0 py-0 shadow-xs">
+    <Card className="gap-0 py-0">
       <ul className="divide-y">
         {staff.map((s) => (
           <li key={s.userId} className="flex min-h-14 items-center gap-3 px-4 py-2">
-            <Avatar><AvatarFallback>{s.email.slice(0, 2).toUpperCase()}</AvatarFallback></Avatar>
             <span className="min-w-0 flex-1 truncate text-sm">{s.email}</span>
             {s.userId === me
               ? <Badge variant="secondary" className="font-normal">You</Badge>

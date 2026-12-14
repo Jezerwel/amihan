@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <SiteShell back={{ href: '/', label: 'Home' }}>
-      <article className="v2-wrap prose">
+      <article className="wrap prose">
         <p className="prose__draft">Draft: this notice needs legal review before the site takes real requests.</p>
         <h1>Privacy notice</h1>
         <p>

@@ -19,7 +19,7 @@ function usePhone() {
   return phone;
 }
 
-const overlay = 'dash-overlay fixed inset-0 z-50 bg-black/50';
+const overlay = 'dash-overlay fixed inset-0 z-50 bg-ink/50';
 const title = 'text-lg leading-tight font-semibold';
 
 export function Sheet({ open, onOpenChange, title: heading, children }: {
@@ -32,10 +32,10 @@ export function Sheet({ open, onOpenChange, title: heading, children }: {
         <Drawer.Portal>
           <Drawer.Overlay className={overlay} />
           <Drawer.Content aria-describedby={undefined} className={cn(
-            'dash-ui dash-drawer bg-background text-foreground fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] flex-col gap-4 overflow-auto overscroll-contain rounded-t-xl border-t px-5 outline-none',
+            'dash-ui dash-drawer bg-background text-foreground fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] flex-col gap-4 overflow-auto overscroll-contain rounded-t-xl border-t px-6 outline-none',
             'pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))]',
           )}>
-            <div className="bg-muted mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full" aria-hidden />
+            <div className="bg-muted mx-auto mt-3 h-1 w-12 shrink-0 rounded-full" aria-hidden />
             <Drawer.Title className={title}>{heading}</Drawer.Title>
             {children}
           </Drawer.Content>

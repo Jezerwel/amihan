@@ -6,72 +6,58 @@
 @custom-variant dark (&:is(.dark *));
 
 :root:has(.dash-ui) {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: #2e5741; /* Amihan green-700 */
-  --primary-foreground: #f3eee5;
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: #9dc2ac;
-  --chart-1: #2e5741;
-  --chart-2: #a88446;
-  --chart-3: #78a48b;
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: #2e5741;
-  --sidebar-primary-foreground: #f3eee5;
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: #9dc2ac;
-}
+  /* the site's five colours (app/(site)/site.css); every shadcn name below maps to one of them, or a mix of two */
+  --ground: #f3eee5;
+  --ink: #1b2620;
+  --muted-ink: #596059;
+  --action: #2e5741;
+  --error: #8c1d18;
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: #9dc2ac; /* Amihan green-300 */
-  --primary-foreground: #1e3a2b;
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: #78a48b;
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --radius: 0.5rem;
+  --background: var(--ground);
+  --foreground: var(--ink);
+  --card: var(--ground);
+  --card-foreground: var(--ink);
+  --popover: var(--ground);
+  --popover-foreground: var(--ink);
+  --primary: var(--action);
+  --primary-foreground: var(--ground);
+  --secondary: color-mix(in oklab, var(--ink) 6%, var(--ground));
+  --secondary-foreground: var(--ink);
+  --muted: color-mix(in oklab, var(--ink) 6%, var(--ground));
+  --muted-foreground: var(--muted-ink);
+  --accent: color-mix(in oklab, var(--ink) 6%, var(--ground));
+  --accent-foreground: var(--ink);
+  --destructive: var(--error);
+  --border: color-mix(in oklab, var(--ink) 14%, var(--ground));
+  --input: color-mix(in oklab, var(--ink) 32%, var(--ground));
+  --ring: var(--action);
+  --sidebar: var(--ground);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--action);
+  --sidebar-primary-foreground: var(--ground);
+  --sidebar-accent: color-mix(in oklab, var(--ink) 6%, var(--ground));
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: color-mix(in oklab, var(--ink) 14%, var(--ground));
+  --sidebar-ring: var(--action);
 }
 
 @theme inline {
   --font-sans: var(--dash-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--dash-mono), ui-monospace, monospace;
+  /* one face: figures use the text face with tabular numbers (below), not a monospace */
+  --font-mono: var(--dash-sans), ui-sans-serif, system-ui, sans-serif;
+  /* the site's type scale: 14 16 20 28 40 */
+  --text-xs: 14px; --text-xs--line-height: 1.45;
+  --text-sm: 14px; --text-sm--line-height: 1.45;
+  --text-base: 16px; --text-base--line-height: 1.5;
+  --text-lg: 20px; --text-lg--line-height: 1.3;
+  --text-xl: 20px; --text-xl--line-height: 1.3;
+  --text-2xl: 28px; --text-2xl--line-height: 1.2;
+  --text-3xl: 40px; --text-3xl--line-height: 1.15;
+  --shadow-xs: none; --shadow-sm: none; --shadow-md: none; --shadow-lg: none;
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-error: var(--error);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -94,11 +80,6 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -111,6 +92,7 @@
 
 @layer base {
   * { @apply border-border outline-ring/50; }
+  .{ font-variant-numeric: tabular-nums; }
 }
 
 /* unlayered element rules stop at the dashboard; react-day-picker keeps its own stylesheet */
@@ -129,18 +111,20 @@ body:has(.dash-ui) { background: var(--background); color: var(--foreground); fo
 
 /* the calendar: react-day-picker in the dashboard's colours; a night's colour says who has it */
 .dash-cal .rdp-root {
-  --rdp-accent-color: var(--primary); --rdp-accent-background-color: color-mix(in oklab, var(--primary) 10%, transparent);
+  --rdp-accent-color: var(--primary); --rdp-accent-background-color: color-mix(in oklab, var(--primary) 10%, var(--ground));
   --rdp-day-height: 40px; --rdp-day-width: 40px; --rdp-day_button-height: 38px; --rdp-day_button-width: 38px;
-  --rdp-day_button-border-radius: 6px; --rdp-months-gap: 2rem; font-size: 0.875rem;
+  --rdp-day_button-border-radius: 8px; --rdp-months-gap: 2rem; font-size: 14px; font-variant-numeric: tabular-nums;
 }
 .dash-cal .rdp-caption_label { font-weight: 500; }
-.dash-cal .rdp-weekday { color: var(--muted-foreground); font-size: 0.75rem; font-weight: 500; }
+.dash-cal .rdp-weekday { color: var(--muted-foreground); font-size: 14px; font-weight: 500; }
 .dash-cal .rdp-today:not(.rdp-outside) { color: var(--primary); font-weight: 600; }
-.dash-cal .cal-direct .rdp-day_button { background: var(--chart-1); color: var(--primary-foreground); }
-.dash-cal .cal-requested .rdp-day_button { background: #f3dfb4; color: #5a4214; }
-.dash-cal .cal-airbnb .rdp-day_button { background: #f4c7cc; color: #5b1a22; }
-.dash-cal .cal-booking_com .rdp-day_button { background: #c5d5f2; color: #0d2f6b; }
-.dash-cal .cal-staff .rdp-day_button { background: repeating-linear-gradient(135deg, var(--muted) 0 4px, var(--border) 4px 8px); color: var(--foreground); }
+/* who has a night, in the five colours: Direct is the action colour, a request its tint, Airbnb ink, Booking.com an ink
+   tint, a staff block a dashed outline (no gradients) */
+.dash-cal .cal-direct .rdp-day_button { background: var(--action); color: var(--ground); }
+.dash-cal .cal-requested .rdp-day_button { background: color-mix(in oklab, var(--action) 18%, var(--ground)); color: var(--action); }
+.dash-cal .cal-airbnb .rdp-day_button { background: var(--ink); color: var(--ground); }
+.dash-cal .cal-booking_com .rdp-day_button { background: color-mix(in oklab, var(--ink) 18%, var(--ground)); color: var(--ink); }
+.dash-cal .cal-staff .rdp-day_button { background: transparent; color: var(--ink); border: 1px dashed var(--ink); }
 .dash-cal .rdp-disabled:is(.cal-direct, .cal-requested, .cal-airbnb, .cal-booking_com, .cal-staff) { opacity: 1; }
 /* nights being chosen to block: an outline, so they never look like a Direct stay */
 .dash-cal :is(.rdp-range_start, .rdp-range_end, .rdp-selected) .rdp-day_button { background: var(--background); color: var(--foreground); border: 2px solid var(--foreground); }
@@ -148,10 +132,11 @@ body:has(.dash-ui) { background: var(--background); color: var(--foreground); fo
 .dash-cal .rdp-range_middle .rdp-day_button { border: 2px dashed color-mix(in oklab, var(--foreground) 40%, transparent); }
 
 /* the legend's swatches are dashboard elements, so they sit in a layer like Tailwind's own */
+/* the legend's swatches are dashboard elements, so they sit in a layer like Tailwind's own */
 @layer components {
-  .cal-swatch--direct { background: var(--chart-1); color: var(--primary-foreground); }
-  .cal-swatch--requested { background: #f3dfb4; color: #5a4214; }
-  .cal-swatch--airbnb { background: #f4c7cc; color: #5b1a22; }
-  .cal-swatch--booking_com { background: #c5d5f2; color: #0d2f6b; }
-  .cal-swatch--staff { background: repeating-linear-gradient(135deg, var(--muted) 0 4px, var(--border) 4px 8px); color: var(--foreground); }
+  .cal-swatch--direct { background: var(--action); color: var(--ground); }
+  .cal-swatch--requested { background: color-mix(in oklab, var(--action) 18%, var(--ground)); color: var(--action); }
+  .cal-swatch--airbnb { background: var(--ink); color: var(--ground); }
+  .cal-swatch--booking_com { background: color-mix(in oklab, var(--ink) 18%, var(--ground)); color: var(--ink); }
+  .cal-swatch--staff { background: transparent; color: var(--ink); border: 1px dashed var(--ink); }
 }

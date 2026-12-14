@@ -34,7 +34,8 @@ async function shrinkPhoto(file: File): Promise<File> {
   return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' });
 }
 
-function useWide(query: string) {
+/** true once the page runs on a screen that matches; false on the server and in the first render */
+function useMatch(query: string) {
   const [wide, setWide] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia(query);
@@ -68,7 +69,8 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
   const [pending, setPending] = useState(false);
   const [sent, setSent] = useState<Extract<RequestResult, { ok: true }> | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  const twoMonths = useWide('(min-width: 760px)');
+  // the server draws two months and a phone hides the second with CSS, so switching to one month here moves nothing
+  const oneMonth = useMatch('(max-width: 759px)');
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
 
@@ -155,49 +157,47 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
 
   if (sent && stay) {
     return (
-      <div className="v2-wrap book book--sent">
+      <div className="wrap book book--sent">
         <div className="book__sent" role="status">
-          <p className="book__eyebrow">Reference {sent.ref}</p>
-          <h1>Thank you, we have your request</h1>
-          <p className="book__lead">
-            We are holding {formatDate(stay.checkIn)} to {formatDate(stay.checkOut)} at {place.name} for you for {HOLD_HOURS}{' '}
-            hours, and we will reply to <strong>{sent.email}</strong> before then.
+          <h1>We have your request</h1>
+          <p>
+            We are holding {formatDate(stay.checkIn)} to {formatDate(stay.checkOut)} at {place.name} for {HOLD_HOURS}{' '}
+            hours, and we will reply to <strong>{sent.email}</strong> before then. Your reference is <strong>{sent.ref}</strong>.
           </p>
-          <ul className="book__next">
+          <ol className="book__next">
             <li>We check your request and your ID.</li>
             <li>If we accept, we email you the payment details. You pay nothing before that.</li>
             <li>Once your payment arrives, we send the check-in details.</li>
-          </ul>
-          <p className="book__lead">We look forward to welcoming you to {place.name}.</p>
-          <a className="v2-request" href="/#luzon">See all places</a>
+          </ol>
+          <a className="btn" href="/#places">See all places</a>
         </div>
       </div>
     );
   }
 
   const err = (k: Field) => (errors[k] ? { 'aria-invalid': true as const, 'aria-describedby': `e-${k}` } : {});
-  const errorText = (k: Field) => errors[k] && <p className="book__error" id={`e-${k}`}>{errors[k]}</p>;
+  // every error has its line reserved, so a message never pushes the form down
+  const errorText = (k: Field) => <p className="book__error" id={`e-${k}`}>{errors[k]}</p>;
   const total = stay ? peso(nights * place.pricePerNight) : null;
-  const submitLabel = pending ? 'Sending…' : 'Send request';
+  // both labels sit in one grid cell, so the button keeps its width when the words change
+  const submitLabel = <span className="btn__labels"><span hidden={pending}>Send request</span><span hidden={!pending}>Sending…</span></span>;
 
   return (
-    <div className="v2-wrap book">
-      <div className="book__head">
-        <h1>Request to book {place.name}</h1>
-        <p>{place.location}, {place.layout.toLowerCase()}, up to {place.guests} guests</p>
-      </div>
+    <div className="wrap book">
+      <h1>Request to book {place.name}</h1>
 
       <div className="book__grid">
         <form id="request-form" ref={formRef} className="book__form" onSubmit={onSubmit} noValidate aria-busy={pending}>
-          {message && <p className="book__alert" role="alert">{message}</p>}
+          <p className="book__alert" role="alert">{message}</p>
 
           <section className="book__section" aria-labelledby="h-dates">
             <h2 id="h-dates">Dates</h2>
             <div id="f-dates" tabIndex={-1} className="book__calendar" data-calendar-ready={ready} {...(errors.dates ? { 'aria-describedby': 'e-dates' } : {})}>
               <DayPicker
                 mode="range"
-                numberOfMonths={twoMonths ? 2 : 1}
+                numberOfMonths={oneMonth ? 1 : 2}
                 pagedNavigation
+                fixedWeeks
                 weekStartsOn={1}
                 startMonth={toLocalDate(firstCheckIn)}
                 endMonth={toLocalDate(lastCheckOut)}
@@ -213,7 +213,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
               />
             </div>
             <div className="book__hint" aria-live="polite">
-              {!checkIn && <p>Choose your check-in date. Crossed-out nights are taken.</p>}
+              {!checkIn && <p>Choose your check-in date.</p>}
               {choosingOut && <p>Now choose your check-out date, up to {formatShort(limit)}.</p>}
               {stay && (
                 <p>
@@ -240,7 +240,6 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
                 <IconPlus size={20} stroke={1.75} aria-hidden />
               </button>
             </div>
-            <p className="book__help">This place sleeps up to {place.guests} guests.</p>
             {errorText('guests')}
           </section>
 
@@ -269,9 +268,10 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
                   <option value="">Choose a time</option>
                   {ARRIVALS.map((a) => <option key={a}>{a}</option>)}
                 </select>
+                <p className="book__error" aria-hidden="true" />
               </div>
               <div className="book__field book__field--wide">
-                <label htmlFor="f-note">Anything we should know before you arrive <span>(optional)</span></label>
+                <label htmlFor="f-note">Note <span>(optional)</span></label>
                 <textarea id="f-note" name="note" rows={3} maxLength={1000} enterKeyHint="done" {...err('note')} />
                 {errorText('note')}
               </div>
@@ -280,10 +280,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
 
           <section className="book__section" aria-labelledby="h-id">
             <h2 id="h-id">Your ID</h2>
-            <p className="book__help">
-              A photo of a government ID (passport, driver&rsquo;s licence, UMID, national ID) of the person booking. We use it only to
-              decide on this request and to check you in, and we keep it private.
-            </p>
+            <p className="book__help">Passport, driver&rsquo;s licence, UMID or national ID of the person booking.</p>
             {file ? (
               <div className="book__file">
                 {preview ? <img src={preview} alt="Your ID, as you chose it" /> : <IconFileText size={32} stroke={1.5} aria-hidden />}
@@ -296,7 +293,6 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
               <label className="book__drop" htmlFor="f-id" data-reading={reading ? '' : undefined}>
                 <IconUpload size={24} stroke={1.5} aria-hidden />
                 <span>{reading ? 'Reading the photo…' : 'Take a photo or choose a file'}</span>
-                <span className="book__drop-sub">JPG, PNG or PDF</span>
               </label>
             )}
             <input id="f-id" className="book__file-input" type="file" accept="image/*,application/pdf"
@@ -336,12 +332,8 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
                 <dd>{stay ? total : peso(place.pricePerNight)}</dd></div>
             </dl>
             <p className="book__total"><span>Estimated total</span><span>{total ?? '–'}</span></p>
-            <button type="submit" form="request-form" className="book__submit" disabled={pending} aria-busy={pending}>{submitLabel}</button>
-            <p className="book__fine">You pay nothing now. We reply within {HOLD_HOURS} hours, and we confirm the final amount when we accept.</p>
-            <p className="book__also">
-              Or book on <a href={place.airbnbUrl} target="_blank" rel="noopener">Airbnb</a>
-              {place.bookingComUrl && <> or <a href={place.bookingComUrl} target="_blank" rel="noopener">Booking.com</a></>}
-            </p>
+            <button type="submit" form="request-form" className="btn book__submit" disabled={pending} aria-busy={pending}>{submitLabel}</button>
+            <p className="book__fine">You pay nothing now. We reply within {HOLD_HOURS} hours.</p>
           </div>
         </aside>
       </div>
@@ -354,7 +346,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
             <><strong>{peso(place.pricePerNight)}</strong><span>a night</span></>
           )}
         </div>
-        <button type="submit" form="request-form" className="book__submit" disabled={pending} aria-busy={pending}>{submitLabel}</button>
+        <button type="submit" form="request-form" className="btn book__submit" disabled={pending} aria-busy={pending}>{submitLabel}</button>
       </div>
     </div>
   );

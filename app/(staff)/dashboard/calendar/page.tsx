@@ -13,7 +13,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
   const entries = await calendarFor(place.slug, now);
   return (
     <div className="flex flex-col gap-6">
-      <PageHead title="Calendar" lead="Every channel's nights for one place. Pick free nights to block them." />
+      <PageHead title="Calendar" />
       <CalendarBoard
         key={place.slug}
         places={destinations.map((p) => ({ slug: p.slug, label: `${p.name}, ${p.location}` }))}

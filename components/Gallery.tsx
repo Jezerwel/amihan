@@ -1,16 +1,16 @@
 'use client';
 
-import { useCallback, useEffect, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 import { srcSet, withBase, type Photo } from '@/lib/site';
 
 /**
- * A place's photographs in the details view, on Embla Carousel: drag or swipe, previous and next buttons, the arrow
- * keys and a counter. The first photograph can carry a view-transition name so it morphs from the page.
+ * A place's photographs on Embla Carousel: drag or swipe, previous and next buttons, the arrow keys and a counter.
+ * The frame has a fixed 3:2 shape (site.css), so nothing moves while a photograph loads.
  */
-export function Gallery({ photos, label, sizes, firstName }: {
-  photos: readonly Photo[]; label: string; sizes: string; firstName?: string;
+export function Gallery({ photos, label, sizes }: {
+  photos: readonly Photo[]; label: string; sizes: string;
 }) {
   const many = photos.length > 1;
   const [viewport, embla] = useEmblaCarousel({ align: 'start', containScroll: 'trimSnaps', active: many });
@@ -50,15 +50,14 @@ export function Gallery({ photos, label, sizes, firstName }: {
               aria-label={`${i + 1} of ${photos.length}`} aria-hidden={i !== index || undefined}>
               <img src={withBase(`/assets/img/photo-${p.id}-960.webp`)} srcSet={srcSet(p)} sizes={sizes}
                 width={p.width} height={p.height} alt={p.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async"
-                draggable={false} data-source="stand-in"
-                style={i === 0 && firstName ? ({ viewTransitionName: firstName } as CSSProperties) : undefined} />
+                draggable={false} data-source="stand-in" />
             </figure>
           ))}
         </div>
       </div>
       {many && (
         <div className="gallery__bar">
-          <p className="gallery__count" aria-live="polite">{index + 1} / {photos.length}</p>
+          <p className="gallery__count" aria-live="polite">{index + 1} of {photos.length}</p>
           <div className="gallery__buttons">
             <button type="button" className="gallery__btn" onClick={() => go(index - 1)} aria-disabled={!ends.prev} aria-label="Previous photograph">
               <IconChevronLeft size={20} stroke={1.75} aria-hidden />

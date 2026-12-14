@@ -20,8 +20,11 @@ export function SignInForm() {
         <input id="s-email" name="email" type="email" required autoComplete="email" autoCapitalize="none" spellCheck={false}
           enterKeyHint="send" aria-describedby={state ? 's-msg' : undefined} />
       </div>
-      <button type="submit" className="book__submit" disabled={pending}>{pending ? 'Sending…' : 'Email me a sign-in link'}</button>
-      {state && <p id="s-msg" role={state.ok ? 'status' : 'alert'} className={state.ok ? 'signin__ok' : 'book__error'}>{state.message}</p>}
+      {/* both labels in one cell, so the button keeps its width; the message line is reserved, so nothing moves */}
+      <button type="submit" className="btn" disabled={pending}>
+        <span className="btn__labels"><span hidden={pending}>Email me a sign-in link</span><span hidden={!pending}>Sending…</span></span>
+      </button>
+      <p id="s-msg" role={state && !state.ok ? 'alert' : 'status'} className={state && !state.ok ? 'book__error' : 'signin__ok'}>{state?.message}</p>
     </form>
   );
 }
