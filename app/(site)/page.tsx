@@ -55,7 +55,7 @@ export default function Home() {
           {islands.map((island, g) => (
             <section key={island} className="group" aria-labelledby={`g-${island}`} id={island.toLowerCase()}>
               <h2 className="group__name" id={`g-${island}`}>
-                {island}<span className="group__count">{countLabel(byNorthToSouth.filter((p) => islandOf(p) === island).length)}</span>
+                {island}<span className="vh">, </span><span className="group__count">{countLabel(byNorthToSouth.filter((p) => islandOf(p) === island).length)}</span>
               </h2>
               <ul className="cards">
                 {byNorthToSouth.filter((p) => islandOf(p) === island).map((p, i) => (

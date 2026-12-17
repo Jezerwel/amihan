@@ -21,10 +21,10 @@ export function PlaceCard({ p, sizes, eager = false, heading = 'h3', actions = f
       {link}
       <div className="card__actions">
         {directChannelOn
-          ? <a className="btn btn--small" href={`/book/${p.slug}`} aria-label={`Request to book ${p.name}`}>Request to book</a>
-          : <a className="btn btn--small" href={p.airbnbUrl} target="_blank" rel="noopener" aria-label={`Book ${p.name} on Airbnb`}>Book on Airbnb</a>}
-        {directChannelOn && <a href={p.airbnbUrl} target="_blank" rel="noopener" aria-label={`${p.name} on Airbnb`}>Airbnb</a>}
-        {p.bookingComUrl && <a href={p.bookingComUrl} target="_blank" rel="noopener" aria-label={`${p.name} on Booking.com`}>Booking.com</a>}
+          ? <a className="btn btn--small" href={`/book/${p.slug}`} aria-label={`Request to book ${p.name}, ${p.location}`}>Request to book</a>
+          : <a className="btn btn--small" href={p.airbnbUrl} target="_blank" rel="noopener" aria-label={`Book ${p.name}, ${p.location}, on Airbnb`}>Book on Airbnb</a>}
+        {directChannelOn && <a href={p.airbnbUrl} target="_blank" rel="noopener" aria-label={`${p.name}, ${p.location}, on Airbnb`}>Airbnb</a>}
+        {p.bookingComUrl && <a href={p.bookingComUrl} target="_blank" rel="noopener" aria-label={`${p.name}, ${p.location}, on Booking.com`}>Booking.com</a>}
       </div>
     </div>
   );
