@@ -20,11 +20,11 @@ export function SiteShell({ children, home = false, back = { href: '/', label: '
       </header>
       <main id="top" tabIndex={-1}>{children}</main>
       <footer className="foot">
-        <div className="wrap foot__brand">
-          <img src={withBase('/assets/brand/amihan-logo.svg')} alt="" width={72} height={40} />
-          <p className="foot__tagline">{site.tagline}</p>
-        </div>
-        <div className="wrap foot__bar">
+        <div className="wrap foot__in">
+          <div className="foot__brand">
+            <img src={withBase('/assets/brand/amihan-logo.svg')} alt="" width={72} height={40} />
+            <p className="foot__tagline">{site.tagline}</p>
+          </div>
           <ul>
             {directChannelOn && <li><a href="/privacy">Privacy</a></li>}
             <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
