@@ -80,45 +80,21 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .foot a { color: var(--ink); text-underline-offset: 4px; }
 
 /* ------------------------------------------------------------------ home: the seven places */
-/* the opening: one picture leads, the offer and the one action beside it (Taste Skill's "one work first").
-   The split puts the second column on a 12-column line: the first column is five columns wide, gap included. */
-.intro { display: grid; gap: var(--s6); padding-block: var(--s6) var(--s8); }
-.intro__text { display: grid; gap: var(--s5); justify-items: start; align-content: start; }
+.intro { display: grid; gap: var(--s4); padding: var(--s7) 0 var(--s6); }
 .intro h1 { font-size: var(--t4); max-width: 640px; }
-.intro__text p { max-width: 440px; }
-.intro__picture { display: grid; gap: var(--s3); }
-.intro__photo { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius); background: var(--line); }
-.intro__photo img { width: 100%; height: 100%; object-fit: cover; }
-.fact-line { color: var(--muted); font-size: var(--t1); }
-.fact-line a { color: var(--ink); text-underline-offset: 4px; }
-@media (min-width: 640px) { .intro { padding-block: var(--s7) var(--s9); } .intro h1 { font-size: var(--t5); } }
-@media (min-width: 1024px) {
-  .intro, .band__grid { grid-template-columns: calc((100% + var(--s7)) * 5 / 12 - var(--s7)) minmax(0, 1fr); gap: var(--s7); }
-  .intro { align-items: center; padding-block: var(--s8); }
-}
+.intro p { color: var(--muted); max-width: 440px; }
+@media (min-width: 640px) { .intro { padding: var(--s8) 0 var(--s7); } .intro h1 { font-size: var(--t5); } }
+@media (min-width: 1024px) { .intro { grid-template-columns: minmax(0, 1fr) 440px; gap: var(--s6); align-items: end; } }
 
-/* the index: one section per island group, its name set large, its count under it, then its places */
-.group { padding-block: var(--s8); }
-.group + .group { padding-top: 0; }
-.group__head { display: grid; gap: var(--s1); margin-bottom: var(--s6); }
-.group__name { font-size: var(--t4); }
-.group__count { color: var(--muted); font-variant-numeric: tabular-nums; }
-@media (min-width: 640px) { .group__name { font-size: var(--t5); } .group + .group { padding-top: var(--s4); } }
-.cards { display: grid; gap: var(--s7) var(--s5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
-/* A region with one place: the photograph on the left, the words beside it, so the row is not left half empty. */
-@media (min-width: 1024px) {
-  .cards > li:only-child { grid-column: 1 / -1; }
-  .cards > li:only-child .card-wrap { grid-template-columns: calc((100% + var(--s7)) * 7 / 12 - var(--s7)) minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; gap: var(--s3) var(--s7); }
-  .cards > li:only-child .card { grid-column: 1 / -1; grid-row: 1 / -1; grid-template-columns: subgrid; grid-template-rows: subgrid; gap: var(--s3) var(--s7); }
-  .cards > li:only-child .card__photo { grid-column: 1; grid-row: 1 / -1; }
-  .cards > li:only-child .card__name, .cards > li:only-child .card__meta, .cards > li:only-child .card__price { grid-column: 2; }
-  .cards > li:only-child .card__actions { grid-column: 2; grid-row: 4; margin-top: var(--s2); }
-}
+.group + .group { margin-top: var(--s8); }
+.group__name { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); font-size: var(--t4); padding-bottom: var(--s3); margin-bottom: var(--s5); border-bottom: 1px solid var(--line-strong); }
+.group__count { font: 400 var(--t1)/1.5 var(--text); color: var(--muted); font-variant-numeric: tabular-nums; }
+.cards { display: grid; gap: var(--s6) var(--s5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 
 .card { display: grid; gap: var(--s3); align-content: start; text-decoration: none; color: inherit; border-radius: var(--radius); }
 .card__photo { aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius); background: var(--line); }
 .card__photo img { width: 100%; height: 100%; object-fit: cover; }
-.card__name { font-size: var(--t3); transition: color 150ms ease; }
+.card__name { font-size: var(--t3); }
 .card-wrap { display: grid; gap: var(--s4); align-content: start; }
 .card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s5); font-size: var(--t1); }
 .card__actions a:not(.btn) { color: var(--ink); text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
@@ -126,22 +102,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .card__meta { color: var(--muted); font-size: var(--t1); }
 .card__price { font-weight: 600; font-variant-numeric: tabular-nums; }
 .card__price span { font-weight: 400; color: var(--muted); }
-@media (hover: hover) and (pointer: fine) { .card:hover .card__name { color: var(--action); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; } }
+@media (hover: hover) and (pointer: fine) { .card:hover .card__name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; } }
 
 /* the booking band: one solid block in ink, the two times every guest needs set large */
-.band { margin-top: var(--s6); background: var(--ink); color: var(--ground); padding: var(--s8) 0; }
+.band { margin-top: var(--s9); background: var(--ink); color: var(--ground); padding: var(--s8) 0; }
 .band__grid { display: grid; gap: var(--s6); }
 .band h2 { font-size: var(--t4); max-width: 480px; }
-.band__text p { max-width: 480px; }
-.band__text { display: grid; gap: var(--s6); justify-items: start; max-width: 560px; }
-.btn--light { background: var(--ground); color: var(--ink); }
-@media (hover: hover) and (pointer: fine) { .btn--light:hover:not(:disabled) { background: color-mix(in oklab, var(--ground) 85%, var(--action)); } }
+.band__text { display: grid; gap: var(--s6); max-width: 560px; }
 .band__times { display: flex; flex-wrap: wrap; gap: var(--s6) var(--s8); }
 .band__times dt { font-size: var(--t1); opacity: 0.8; }
-.band__times dd { font: 400 var(--t4)/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.band__times dd { font: 400 var(--t5)/1.1 var(--display); font-variant-numeric: tabular-nums; }
 .band__times .band__note { font: 400 var(--t1)/1.5 var(--text); opacity: 0.8; }
-@media (min-width: 640px) { .band h2, .band__times dd { font-size: var(--t5); } .band__times .band__note { font-size: var(--t1); } }
-@media (min-width: 1024px) { .band { padding: var(--s9) 0; } .band__grid { align-items: start; gap: var(--s7); } }
+@media (min-width: 640px) { .band h2 { font-size: var(--t5); } }
+@media (min-width: 1024px) { .band { padding: var(--s9) 0; } .band__grid { grid-template-columns: 1fr 1fr; align-items: end; } }
 .page:has(.band) .foot { margin-top: 0; border-top: 0; }
 
 /* ------------------------------------------------------------------ a place's page */
