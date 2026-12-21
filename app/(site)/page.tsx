@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { SiteShell } from '@/components/SiteShell';
-import { PlaceCard } from '@/components/PlaceCard';
-import { byNorthToSouth, islandOf, islands } from '@/components/places';
+import { PlaceFinder } from '@/components/PlaceFinder';
 import { destinations, directChannelOn, lowestPrice, peso, placePath, site } from '@/lib/site';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
@@ -35,9 +34,7 @@ const structuredData = {
   ],
 };
 
-const countLabel = (n: number) => `${n} ${n === 1 ? 'place' : 'places'}`;
-
-// the seven places, north to south by island group, and the two times every guest needs
+// the seven places, north to south beside a map, and the two times every guest needs
 export default function Home() {
   return (
     <SiteShell home>
@@ -51,23 +48,7 @@ export default function Home() {
             from <span data-assumed="" className="num">{peso(lowestPrice)}</span> a night.
           </p>
         </div>
-        <div id="places">
-          {islands.map((island, g) => (
-            <section key={island} className="group" aria-labelledby={`g-${island}`} id={island.toLowerCase()}>
-              <h2 className="group__name" id={`g-${island}`}>
-                {island}<span className="vh">, </span><span className="group__count">{countLabel(byNorthToSouth.filter((p) => islandOf(p) === island).length)}</span>
-              </h2>
-              <ul className="cards">
-                {byNorthToSouth.filter((p) => islandOf(p) === island).map((p, i) => (
-                  <li key={p.slug}>
-                    <PlaceCard p={p} actions eager={g === 0 && i === 0}
-                      sizes="(max-width: 703px) calc(100vw - 32px), (max-width: 1103px) 50vw, 384px" />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+        <PlaceFinder />
       </div>
       <section className="band" id="booking" aria-labelledby="booking-h">
         <div className="wrap band__grid">

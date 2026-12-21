@@ -1,40 +1,59 @@
-// A place's page: its photographs beside its name, price, facts and the way to book.
-import { amenityLabel, directChannelOn, peso, photosOf, site, type Property } from '@/lib/site';
+// A place's page: its name and photographs, what it has, and a panel with the price and the way to book. On a phone
+// the price and the button stay at the bottom of the screen instead (BookBar).
+import { HOLD_HOURS } from '@/lib/booking/rules';
+import { amenityLabel, directChannelOn, mapSearch, peso, photosOf, site, type Property } from '@/lib/site';
 import { factsLine } from '@/components/places';
 import { Gallery } from './Gallery';
 
+const Price = ({ p }: { p: Property }) => (
+  <p className="price"><span data-assumed="" className="num">{peso(p.pricePerNight)}</span> a night</p>
+);
+const BookButton = ({ p }: { p: Property }) => directChannelOn
+  ? <a className="btn" href={`/book/${p.slug}`}>Request to book</a>
+  : <a className="btn" href={p.airbnbUrl} target="_blank" rel="noopener">Book on Airbnb</a>;
+
 export function PlaceBody({ p }: { p: Property }) {
-  const facts: [string, string][] = [
-    ['Size', factsLine(p)],
-    [p.kind === 'resort' ? 'At the resort' : 'In the residence', p.amenities.map((a) => amenityLabel[a]).join(', ')],
-    ['Check-in', `from ${site.checkInTime}`],
-    ['Check-out', `by ${site.checkOutTime}`],
-  ];
+  const airbnb = <a href={p.airbnbUrl} target="_blank" rel="noopener" aria-label={`${p.name} on Airbnb`}>Airbnb</a>;
+  const booking = p.bookingComUrl && <a href={p.bookingComUrl} target="_blank" rel="noopener" aria-label={`${p.name} on Booking.com`}>Booking.com</a>;
   return (
-    <div className="place__grid">
-      <Gallery photos={photosOf(p)} label={`Photographs of ${p.name}`} sizes="(max-width: 899px) calc(100vw - 32px), 640px" />
-      <div className="place__text">
-        <h1>{p.name}</h1>
-        <p className="place__where">{p.location}</p>
-        <p className="place__price"><span data-assumed="" className="num">{peso(p.pricePerNight)}</span> <span>a night</span></p>
-        <p data-assumed="">{p.summary}</p>
-        <dl className="place__facts" data-assumed="">
-          {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-        </dl>
-        <div className="place__book">
-          {directChannelOn
-            ? <a className="btn" href={`/book/${p.slug}`}>Request to book</a>
-            : <a className="btn" href={p.airbnbUrl} target="_blank" rel="noopener">Book on Airbnb</a>}
-          {(directChannelOn || p.bookingComUrl) && (
-            <p className="place__also">
-              {directChannelOn ? 'Also on ' : 'Or on '}
-              {directChannelOn && <a href={p.airbnbUrl} target="_blank" rel="noopener" aria-label={`${p.name} on Airbnb`}>Airbnb</a>}
-              {directChannelOn && p.bookingComUrl && ' and '}
-              {p.bookingComUrl && <a href={p.bookingComUrl} target="_blank" rel="noopener" aria-label={`${p.name} on Booking.com`}>Booking.com</a>}
-            </p>
-          )}
+    <>
+      <h1>{p.name}</h1>
+      <p className="place__where">
+        <span>{p.location}</span>
+        <a className="link" href={mapSearch(p)} target="_blank" rel="noopener" data-assumed="">See on Google Maps</a>
+      </p>
+      <Gallery photos={photosOf(p)} label={`Photographs of ${p.name}`} />
+      <div className="place__grid">
+        <div>
+          <p className="place__summary" data-assumed="">{p.summary}</p>
+          <p className="place__size" data-assumed="">{factsLine(p)}</p>
+          <section className="section" aria-labelledby="place-has-h">
+            <h2 id="place-has-h">{p.kind === 'resort' ? 'At the resort' : 'In the residence'}</h2>
+            <ul className="amenities" data-assumed="">{p.amenities.map((a) => <li key={a}>{amenityLabel[a]}</li>)}</ul>
+          </section>
         </div>
+        <section className="panel" aria-label="Book this place">
+          <div className="panel__main"><Price p={p} /><BookButton p={p} /></div>
+          {directChannelOn ? (
+            <>
+              <p>Send a request for your nights. We hold them for {HOLD_HOURS} hours and reply by email. You pay only after we accept.</p>
+              <p>We ask for a photo of a government ID with your request, and delete it on a set schedule.</p>
+              <p>Also on {airbnb}{booking && <> and {booking}</>}.</p>
+            </>
+          ) : (
+            <p>You book, pay and message us on Airbnb{booking && <> or {booking}</>}.</p>
+          )}
+          <dl>
+            <div><dt>Check-in</dt><dd>from {site.checkInTime}, self check-in</dd></div>
+            <div><dt>Check-out</dt><dd>by {site.checkOutTime}</dd></div>
+          </dl>
+        </section>
       </div>
-    </div>
+    </>
   );
+}
+
+/** the price and the button at the bottom of a phone's screen, until the footer */
+export function BookBar({ p }: { p: Property }) {
+  return <div className="buybar"><Price p={p} /><BookButton p={p} /></div>;
 }

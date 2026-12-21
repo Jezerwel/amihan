@@ -19,9 +19,15 @@ export const byNorthToSouth: readonly Property[] = [...destinations].sort(
 
 export const islands: readonly Island[] = ['Luzon', 'Visayas', 'Mindanao'];
 
+/** where a place is, as its heading in a list: two pairs of places share a name, so the city tells them apart */
+export const whereOf = (p: Property) => p.location.replace(/, Philippines$/, '');
+
+/** the layout and size: "Studio, 24 m²" */
+export const layoutLine = (p: Property) => [p.layout, p.areaM2 ? `${p.areaM2} m²` : null].filter(Boolean).join(', ');
+
 /** the layout, size and guests in one line: "Studio, 24 m², up to 2 guests" */
 export const factsLine = (p: Property) =>
-  [p.layout, p.areaM2 ? `${p.areaM2} m²` : null, `up to ${p.guests} guests`].filter(Boolean).join(', ');
+  `${layoutLine(p)}, up to ${p.guests} guests`;
 
 /** a place's stand-in photograph at its published widths */
 export function PlacePhoto({ photo, sizes, className, subject, eager = false }: {

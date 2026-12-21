@@ -6,14 +6,12 @@ import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 import { srcSet, withBase, type Photo } from '@/lib/site';
 
 /**
- * A place's photographs on Embla Carousel: drag or swipe, previous and next buttons, the arrow keys and a counter.
- * The frame has a fixed 3:2 shape (site.css), so nothing moves while a photograph loads.
+ * A place's photographs. On a wide screen they sit side by side; below 760px they become an Embla carousel to swipe,
+ * with previous and next buttons and a counter. Every frame has a fixed shape (site.css), so nothing moves on load.
  */
-export function Gallery({ photos, label, sizes }: {
-  photos: readonly Photo[]; label: string; sizes: string;
-}) {
+export function Gallery({ photos, label }: { photos: readonly Photo[]; label: string }) {
   const many = photos.length > 1;
-  const [viewport, embla] = useEmblaCarousel({ align: 'start', containScroll: 'trimSnaps', active: many });
+  const [viewport, embla] = useEmblaCarousel({ align: 'start', containScroll: 'trimSnaps', active: many, breakpoints: { '(min-width: 760px)': { active: false } } });
   const [index, setIndex] = useState(0);
   const [ends, setEnds] = useState({ prev: false, next: many });
 
@@ -37,18 +35,13 @@ export function Gallery({ photos, label, sizes }: {
 
   // the ends stay focusable (aria-disabled, not disabled), so keyboard focus is never dropped on the last photograph
   return (
-    <div className="gallery" role="group" aria-roledescription="carousel" aria-label={label}>
-      <div className="gallery__viewport" ref={viewport} tabIndex={many ? 0 : -1}
-        aria-label={many ? `${label}: use the arrow keys to move between photographs` : undefined}
-        onKeyDown={(e) => {
-          if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
-          if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
-        }}>
+    <div className="gallery" role="group" aria-label={label} data-count={photos.length}>
+      <div className="gallery__viewport" ref={viewport}>
         <div className="gallery__track">
           {photos.map((p, i) => (
-            <figure key={`${p.id}-${i}`} className="gallery__slide" role="group" aria-roledescription="slide"
-              aria-label={`${i + 1} of ${photos.length}`} aria-hidden={i !== index || undefined}>
-              <img src={withBase(`/assets/img/photo-${p.id}-960.webp`)} srcSet={srcSet(p)} sizes={sizes}
+            <figure key={`${p.id}-${i}`} className="gallery__slide">
+              <img src={withBase(`/assets/img/photo-${p.id}-960.webp`)} srcSet={srcSet(p)}
+                sizes={many ? `(max-width: 759px) calc(100vw - 32px), ${i === 0 ? 800 : 400}px` : '(max-width: 1295px) calc(100vw - 32px), 1200px'}
                 width={p.width} height={p.height} alt={p.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async"
                 draggable={false} data-source="stand-in" />
             </figure>

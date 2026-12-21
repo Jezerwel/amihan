@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SiteShell } from '@/components/SiteShell';
-import { PlaceBody } from '@/components/PlaceBody';
-import { MorePlaces, WhatToKnow } from '@/components/PlaceExtras';
+import { BookBar, PlaceBody } from '@/components/PlaceBody';
+import { MorePlaces } from '@/components/PlaceExtras';
 import { factsLine, islandOf } from '@/components/places';
 import { destinationBySlug, destinations, peso, placePath, site, withBase } from '@/lib/site';
 
@@ -48,9 +48,9 @@ export default async function PlacePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
       <article className="wrap place">
         <PlaceBody p={p} />
-        <WhatToKnow p={p} />
         <MorePlaces p={p} />
       </article>
+      <BookBar p={p} />
     </SiteShell>
   );
 }
