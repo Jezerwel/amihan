@@ -82,8 +82,8 @@ export const resort: Property = {
   amenities: ['wifi', 'aircon', 'beach', 'breakfast', 'parking'],
   airbnbUrl: 'https://www.airbnb.com/s/Antique--Philippines/homes',
   bookingComUrl: 'https://www.booking.com/searchresults.html?ss=Antique%2C+Philippines',
-  photo: img('f155558653', 'A double bed with white linen and patterned runners in a resort room', 960, 720),
-  gallery: [antiqueBeach, culasiShore],
+  photo: antiqueBeach,
+  gallery: [img('f155558653', 'A double bed with white linen and patterned runners in a resort room', 960, 720), culasiShore],
 };
 
 export const residences: readonly Property[] = [
@@ -127,8 +127,8 @@ export const residences: readonly Property[] = [
     amenities: ['wifi', 'aircon', 'kitchen', 'pool', 'beach'],
     airbnbUrl: 'https://www.airbnb.com/s/Boracay--Philippines/homes',
     bookingComUrl: 'https://www.booking.com/searchresults.html?ss=Boracay%2C+Philippines',
-    photo: img('f104842288', 'A double bed with white linen between two lamps and an armchair', 960, 720),
-    gallery: [seaViewBedroom, whiteBeach],
+    photo: whiteBeach,
+    gallery: [seaViewBedroom, img('f104842288', 'A double bed with white linen between two lamps and an armchair', 960, 720)],
   },
   {
     slug: 'megaworld-naia', name: 'Megaworld Residence', kind: 'residence',

@@ -1,9 +1,15 @@
 // A place's page: its name and photographs, what it has, and a panel with the price and the way to book. On a phone
 // the price and the button stay at the bottom of the screen instead (BookBar).
+import { IconAirConditioning, IconBeach, IconCoffee, IconDesk, IconParking, IconPool, IconToolsKitchen2, IconWashMachine, IconWifi, type Icon } from '@tabler/icons-react';
 import { HOLD_HOURS } from '@/lib/booking/rules';
-import { amenityLabel, directChannelOn, mapSearch, peso, photosOf, site, type Property } from '@/lib/site';
+import { amenityLabel, directChannelOn, mapSearch, peso, photosOf, site, type Amenity, type Property } from '@/lib/site';
 import { factsLine } from '@/components/places';
 import { Gallery } from './Gallery';
+
+const amenityIcon: Record<Amenity, Icon> = {
+  wifi: IconWifi, aircon: IconAirConditioning, kitchen: IconToolsKitchen2, pool: IconPool, parking: IconParking,
+  workspace: IconDesk, washer: IconWashMachine, beach: IconBeach, breakfast: IconCoffee,
+};
 
 const Price = ({ p }: { p: Property }) => (
   <p className="price"><span data-assumed="" className="num">{peso(p.pricePerNight)}</span> a night</p>
@@ -29,7 +35,12 @@ export function PlaceBody({ p }: { p: Property }) {
           <p className="place__size" data-assumed="">{factsLine(p)}</p>
           <section className="section" aria-labelledby="place-has-h">
             <h2 id="place-has-h">{p.kind === 'resort' ? 'At the resort' : 'In the residence'}</h2>
-            <ul className="amenities" data-assumed="">{p.amenities.map((a) => <li key={a}>{amenityLabel[a]}</li>)}</ul>
+            <ul className="amenities" data-assumed="">
+              {p.amenities.map((a) => {
+                const Mark = amenityIcon[a];
+                return <li key={a}><Mark size={24} stroke={1.5} aria-hidden />{amenityLabel[a]}</li>;
+              })}
+            </ul>
           </section>
         </div>
         <section className="panel" aria-label="Book this place">

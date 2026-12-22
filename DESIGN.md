@@ -16,6 +16,7 @@ typography:
   t3: "20px, Gloock"
   t4: "28px, Gloock"
   t5: "40px, Gloock"
+  t6: "56px, Gloock (home heading, wide screens)"
 spacing: [4, 8, 12, 16, 24, 32, 48, 64, 96]
 rounded:
   all: "8px"
@@ -31,21 +32,21 @@ The live values are in `app/(site)/site.css` (public pages) and `components/dash
 - **Gold** stays in the logo only.
 - **No gradients, no shadows, no decorative motion.** Only short colour changes on hover and focus.
 - **Spacing scale:** 4 8 12 16 24 32 48 64 96 px. Page gutter 16 / 24 / 48 px at 0 / 640 / 1024 px.
-- **Type scale:** 14 16 20 28 40 px. Gloock (400) at 20 px and up, Albert Sans below. Sentence case. No italics.
+- **Type scale:** 14 16 20 28 40 px, and 56 px for the home heading on a wide screen only. Gloock (400) at 20 px and up, Albert Sans below. Sentence case. No italics.
 - **Numbers that change are tabular** (`font-variant-numeric: tabular-nums`): prices, totals, counts, dates, timers.
 - **No taglines, helper text or secondary labels.** A label names the field. If a screen needs an explanation to make sense, fix the layout.
 - **One main action per screen.** On a place page that is "Request to book".
 
 ## Pages
 
-- **Home** is a list beside a map. Places run north to south, headed by where they are, because two pairs share a name. Layout, guests and price sit in the same spot on every row, so places compare down the page. The map stays in view on a wide screen; on a phone it is small and comes first.
+- **Home** is a list beside a map. Places run north to south, headed by where they are, because two pairs share a name. Layout, guests and price sit in the same spot on every row, so places compare down the page. The map sits on the page's one deep green panel, beside the heading; it stays in view on a wide screen and comes before the list on a phone. Photographs are large: 400 px wide beside the facts, the full width on a phone. Beach places lead with the beach.
 - **A place** opens with its name and photographs, then what it has beside a panel with the price and the button. On a phone the price and button stay at the bottom of the screen.
 
 ## Layout shifts
 
 Nothing may move after it appears, on load or after input.
 
-- Every image has a width and height or a fixed aspect ratio (3:2 for cards, list rows and the phone gallery; 4:5 for list rows on a phone; 5:2 for the photographs across a wide place page).
+- Every image has a width and height or a fixed aspect ratio (3:2 for cards, list rows and the phone gallery; 5:2 for the photographs across a wide place page).
 - Widths never depend on the web font: use px measures, not `ch`.
 - Server and client render the same thing. The book calendar renders two months on the server and hides the second below 760 px with CSS.
 - Calendars use `fixedWeeks`, so a month is always six rows.

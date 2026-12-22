@@ -41,14 +41,15 @@ export default function Home() {
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
       <div className="wrap">
-        <div className="intro">
-          <h1>Seven places to stay in the Philippines</h1>
-          <p>
-            A beach resort and six condo residences, from Pampanga in the north to Davao in the south,
-            from <span data-assumed="" className="num">{peso(lowestPrice)}</span> a night.
-          </p>
-        </div>
-        <PlaceFinder />
+        <PlaceFinder>
+          <div className="intro">
+            <h1>Seven places to stay in the Philippines</h1>
+            <p>
+              A beach resort and six condo residences, from Pampanga in the north to Davao in the south,
+              from <span data-assumed="" className="num">{peso(lowestPrice)}</span> a night.
+            </p>
+          </div>
+        </PlaceFinder>
       </div>
       <section className="band" id="booking" aria-labelledby="booking-h">
         <div className="wrap band__grid">

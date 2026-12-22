@@ -11,8 +11,10 @@ IMG = Path('public/assets/img')
 W, H = 1200, 630
 
 site = Path('lib/site.ts').read_text()
-# each place: its slug, then the first `photo: img('<id>'` after it
-places = re.findall(r"slug: '([a-z0-9-]+)'.*?photo: img\('([a-z0-9]+)'", site, re.S)
+# each place: its slug, then the first `photo:` after it, either `img('<id>'` or a photograph named above the places
+named = dict(re.findall(r"const (\w+): Photo = \{ id: '([a-z0-9]+)'", site))
+places = [(slug, photo or named[name]) for slug, photo, name in
+          re.findall(r"slug: '([a-z0-9-]+)'.*?\bphoto: (?:img\('([a-z0-9]+)'|(\w+),)", site, re.S)]
 assert len(places) == 7, places
 
 for slug, photo in places:
