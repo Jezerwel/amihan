@@ -146,7 +146,7 @@
       "Don't add a second green field, or shadows to anything in the page flow.",
       "Don't use italics, negative letter-spacing, uppercase labels or label lines above headings.",
       "Don't show ratings, review counts, testimonials or Airbnb badges; none exist.",
-      "Don't use the retired Alibio system (design-system/tokens.json, components.css), its EB Garamond and Jost pairing or its blue action color."
+      "Don't use the retired Alibio system, or the first Amihan design's EB Garamond and Jost pairing."
     ]
   }
 }

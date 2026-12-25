@@ -45,3 +45,5 @@ for the group, "Request to book" on a place.
   action.
 - Never put an error only in a toast or banner when one field caused it; put it
   beside the field.
+- Never recolour the Airbnb icon or use it as Amihan's mark; it is Airbnb's
+  trademark.
