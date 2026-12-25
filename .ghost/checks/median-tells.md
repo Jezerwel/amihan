@@ -9,7 +9,6 @@ references:
   - standard.model-defaults > Gradients
   - standard.model-defaults > Glassmorphism
   - standard.model-defaults > Side-stripe
-  - standard.model-defaults > Chat bubbles
   - standard.model-defaults > Stock copy
   - standard.model-defaults > Celebration
   - standard.model-defaults > Hero metric
@@ -49,9 +48,6 @@ solid color.
 Flag a thick colored border on one side of an element (`border-left` or a
 `border-l-*` utility at 2px or more in a non-neutral color) while the
 other sides stay thin. (`standard.model-defaults > Side-stripe`)
-
-Flag assistant messages rendered as bubbles with initials-circle avatars.
-(`standard.model-defaults > Chat bubbles`)
 
 Flag emoji used as icons or imagery in interface chrome. Text labels carry
 meaning.

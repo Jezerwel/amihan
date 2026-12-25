@@ -3,14 +3,13 @@ for: 'The request page at /book/[slug] and anything a guest fills in to send a b
 materials:
   - app/(site)/book/[slug]/page.tsx
   - components/booking/RequestForm.tsx
-  - components/booking/book.css
+  - app/(site)/site.css
   - docs/adr/0002-direct-channel-takes-requests-not-payments.md
   - docs/adr/0004-collect-proof-of-identity-with-the-request.md
 ---
 
-In this situation the page is a form, so containers are allowed where the
-register forbids them: fields, the stepper and the ID drop zone sit on
-`--surface` with a `--line-control` edge. Elsewhere the foundations hold.
+In this situation the page is a form, so fields, the stepper and the ID drop
+zone have a visible edge. Elsewhere the foundations hold.
 
 ## Usage
 
@@ -23,11 +22,11 @@ private and deleted on a schedule.
 ## Rules
 
 - The calendar offers only free nights; blocked nights are struck through.
-  Selected dates use the action green; today is in `--gold-text`.
+  Selected dates use the action green.
 - Show the estimated total (price a night × nights) before sending, and say
   Staff confirm the final amount when they accept.
-- Errors sit beside the field that caused them, with the circled "!" and words;
-  a form-level alert uses `--error-subtle`.
+- Errors sit beside the field that caused them, in words; a form-level alert has
+  an error-coloured edge.
 - The sent confirmation states what happens next (Staff reply by email within
   24 hours; nothing is paid yet) without celebration.
 

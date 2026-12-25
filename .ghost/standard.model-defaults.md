@@ -47,10 +47,6 @@ hairline border, a 4–8% surface tint, or a leading glyph.
 Reject glassmorphism (decorative backdrop blur) → flat surfaces with real
 borders and the package's elevation tiers.
 
-### Chat bubbles
-Reject chat bubbles with initials-circle avatars for assistant turns →
-assistant text plain on the page surface; user turns marked compactly.
-
 ### Stock copy
 Reject stock template copy ("Simple, transparent pricing") → headings that
 state what this product specifically does.

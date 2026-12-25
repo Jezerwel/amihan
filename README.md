@@ -23,31 +23,31 @@ Sign in at `/sign-in`; the sign-in email lands in the mail catcher.
 ## Test it
 
 ```
-npm test        # the booking rules (Vitest)
+npm test        # the booking rules and the CSS build (Vitest)
 npm run e2e     # the whole Direct channel in Chrome (Playwright), against the local Supabase and dev server
 ```
 
-`npm run e2e` resets the Coastal Coast Residence's stays and blocks in the local database and writes screenshots to `shots/direct-channel/`.
+`npm run e2e` adds staff@amihan.test as Staff, resets the Coastal Coast Residence's stays and blocks, clears every place's calendar links, all request attempts and all caught mail in the local stack, and writes screenshots to `shots/direct-channel/`.
 
 ## Where things are
 
 - `PRODUCT.md`: who the site is for, what it must do, and what must never be invented. Read it before changing the site.
-- `.ghost/`: the brand guidance from `DESIGN.md` and `PRODUCT.md` as a ghost package, with review checks. Before changing the UI, run `npx ghost gather "<the task>"`, then `npx ghost pull <ids>`; after it, `npx ghost review`. The skill that teaches agents this loop is in `.claude/skills/ghost/`.
+- `.ghost/`: the brand guidance as a ghost package, with review checks. Parts of it describe an earlier design; where it differs, `DESIGN.md` wins. Before changing the UI, run `npx ghost gather "<the task>"`, then `npx ghost pull <ids>`; after it, `npx ghost review`. The skill that teaches agents this loop is in `.claude/skills/ghost/`.
 - `GLOSSARY.md` and `docs/adr/`: the booking words (Channel, Booking request, Reservation, Blocked dates, Proof of identity) and why it works this way.
 - `lib/site.ts`: the content. The seven destinations, each with its name, location, price, layout, size, guests, amenities, photo, Airbnb link and, where it has one, Booking.com link (`bookingComUrl`); the check-in times and the contact address.
 - `lib/booking/`: the booking rules as pure functions (nights, holds, expiry, ID deletion, iCal, the emails' text), with their tests.
 - `lib/server/`: the server side: Supabase clients, the staff check, mail, calendar sync and housekeeping.
 - `app/`: the home page, a place's page (`places/[slug]`), its request page (`book/[slug]`), the privacy notice, staff sign-in, the Dashboard (`dashboard/`: requests, calendar, settings), the calendar feeds (`api/ical`) and the timed jobs (`api/jobs`).
-- `components/`: the register (`variants/`), the place details (`CondoDetails.tsx`), the request form (`booking/`) and the Dashboard (`dashboard/`).
+- `components/`: the public pages' parts, the request form (`booking/`) and the Dashboard (`dashboard/`).
 - `supabase/`: the database (`migrations/`), local settings (`config.jsonc`) and local seed.
-- `public/assets/`: the design kit's stylesheets and scripts, the photographs (and each place's share image, built by `scripts/build-share-images.py`), the logos and icons, and `site.css`.
+- `public/assets/`: the photographs (and each place's share image, built by `scripts/build-share-images.py`), the logos and icons. The public site's stylesheet is `app/(site)/site.css`.
 - `public/credits.html`: photo credits (Wikimedia Commons), served at `/credits`.
 
 ## Production setup
 
 Until `NEXT_PUBLIC_SUPABASE_URL` is set, the site runs as before: Airbnb is the main button, and `/book`, `/sign-in`, `/dashboard`, `/auth` and the calendar feeds answer 404 (`directChannelOn` in `lib/site.ts`, and `proxy.ts`). So merging is safe before the steps below; the Direct channel appears once they are done.
 
-1. **Supabase.** Create a project; run `npx supabase link` and `npx supabase db push` to apply `supabase/migrations/`. In Auth settings, turn sign-ups off, set the Site URL to the site's address and add `<site>/dashboard` to the redirect URLs, and set custom SMTP to Resend so sign-in emails come from Amihan's domain. In Auth > Email Templates, paste `supabase/templates/magic_link.html` into the Magic Link template: its link goes to `/auth/confirm`, which works when the email is opened on another device or browser (the default template's link does not).
+1. **Supabase.** Create a project; run `npx supabase link` and `npx supabase db push` to apply `supabase/migrations/`. In Auth settings, turn sign-ups off, set the Site URL to the site's address, and set custom SMTP to Resend so sign-in emails come from Amihan's domain. In Auth > Email Templates, paste `supabase/templates/magic_link.html` into the Magic Link template: its link goes to `/auth/confirm`, which works when the email is opened on another device or browser (the default template's link does not).
 2. **Timed jobs.** In the Supabase SQL editor, store where the site runs and its job secret:
    `select vault.create_secret('https://<site>', 'site_url'); select vault.create_secret('<CRON_SECRET>', 'cron_secret');`
    Postgres then calls `/api/jobs/sync` and `/api/jobs/housekeeping` every 15 minutes.
