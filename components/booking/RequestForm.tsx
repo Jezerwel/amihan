@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { DayPicker } from 'react-day-picker';
 import 'react-day-picker/style.css';
-import { Turnstile } from '@marsidev/react-turnstile';
+import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 import { IconFileText, IconMinus, IconPlus, IconUpload, IconX } from '@tabler/icons-react';
 import { formatDate, formatShort, fromLocalDate, toLocalDate, type IsoDate } from '@/lib/booking/dates';
 import { HOLD_HOURS, bookingWindow, lastCheckOutAfter, nightsOf, type Stay } from '@/lib/booking/rules';
@@ -59,6 +59,9 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
   const [reading, setReading] = useState(false);
   const tokenRef = useRef('');
   const takeToken = (t: string) => { tokenRef.current = t; };
+  const turnstile = useRef<TurnstileInstance>(null);
+  /** Cloudflare accepts a token once, so a request that did not go through needs a new one for the next try */
+  const renewToken = () => { takeToken(''); turnstile.current?.reset(); };
   /** the person check usually finishes while the guest types; if not, wait for it rather than fail */
   const waitForToken = async () => {
     for (let i = 0; i < 50 && turnstileSiteKey && !tokenRef.current; i++) await new Promise((r) => setTimeout(r, 200));
@@ -147,8 +150,9 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
       data.set('cf-turnstile-response', await waitForToken());
       const res = await submitRequest(data);
       if (res.ok) { setSent(res); window.scrollTo({ top: 0 }); return; }
-      setErrors(res.fields); setMessage(res.message); focusFirstError(res.fields);
+      setErrors(res.fields); setMessage(res.message); focusFirstError(res.fields); renewToken();
     } catch {
+      renewToken();
       setMessage('We could not reach our server. Please check your connection and try again.');
     } finally {
       setPending(false);
@@ -311,7 +315,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
             {errorText('consent')}
             {turnstileSiteKey && (
               <div id="f-check" tabIndex={-1} className="book__turnstile">
-                <Turnstile siteKey={turnstileSiteKey} onSuccess={takeToken} onExpire={() => takeToken('')}
+                <Turnstile ref={turnstile} siteKey={turnstileSiteKey} onSuccess={takeToken} onExpire={() => takeToken('')}
                   options={{ size: 'flexible', appearance: 'interaction-only', theme: 'light' }} />
               </div>
             )}
