@@ -26,6 +26,9 @@ export function SiteShell({ children, home = false, back = { href: '/', label: '
             <p className="foot__tagline">{site.tagline}</p>
           </div>
           <ul>
+            <li><a href="/about">About</a></li>
+            <li><a href="/house-rules">House rules</a></li>
+            {directChannelOn && <li><a href="/cancellation">Cancellation</a></li>}
             {directChannelOn && <li><a href="/privacy">Privacy</a></li>}
             <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
             <li><a href="/credits">Photo credits</a></li>

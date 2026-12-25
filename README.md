@@ -37,7 +37,7 @@ npm run e2e     # the whole Direct channel in Chrome (Playwright), against the l
 - `lib/site.ts`: the content. The seven destinations, each with its name, location, price, layout, size, guests, amenities, photo, Airbnb link and, where it has one, Booking.com link (`bookingComUrl`); the check-in times and the contact address.
 - `lib/booking/`: the booking rules as pure functions (nights, holds, expiry, ID deletion, iCal, the emails' text), with their tests.
 - `lib/server/`: the server side: Supabase clients, the staff check, mail, calendar sync and housekeeping.
-- `app/`: the home page, a place's page (`places/[slug]`), its request page (`book/[slug]`), the privacy notice, staff sign-in, the Dashboard (`dashboard/`: requests, calendar, settings), the calendar feeds (`api/ical`) and the timed jobs (`api/jobs`).
+- `app/`: the home page, a place's page (`places/[slug]`), its request page (`book/[slug]`), the privacy notice, the cancellation terms, house rules and About pages, staff sign-in, the Dashboard (`dashboard/`: requests, calendar, settings), the calendar feeds (`api/ical`) and the timed jobs (`api/jobs`).
 - `components/`: the public pages' parts, the request form (`booking/`) and the Dashboard (`dashboard/`).
 - `supabase/`: the database (`migrations/`), local settings (`config.jsonc`) and local seed.
 - `public/assets/`: the photographs (and each place's share image, built by `scripts/build-share-images.py`), the logos and icons. The public site's stylesheet is `app/(site)/site.css`.
@@ -61,4 +61,5 @@ Until `NEXT_PUBLIC_SUPABASE_URL` is set, the site runs as before: Airbnb is the 
 
 - The real listings. The seven names and locations come from the client's brand board and are not final. Every district, price, size, amenity, summary and photograph is a stand-in.
 - Each place's own Airbnb listing URL (the links open an Airbnb search for the city until then), and the Booking.com URL of each place listed there.
-- The payment details in Dashboard > Settings > Payment message, and a legal review of the privacy notice.
+- The payment details in Dashboard > Settings > Payment message, and a legal review of the privacy notice and the cancellation terms.
+- The client's confirmation of the draft cancellation terms, house rules and About page (each shows a draft note and is hidden from search engines), with an urgent phone number, who runs Amihan and its business registration.

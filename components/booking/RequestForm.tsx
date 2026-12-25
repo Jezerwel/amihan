@@ -293,6 +293,10 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
               </span>
             </label>
             {errorText('consent')}
+            <p className="book__help">
+              Please also read our <a href="/cancellation" target="_blank">cancellation terms</a> and{' '}
+              <a href="/house-rules" target="_blank">house rules</a>. Both are still drafts.
+            </p>
             {turnstileSiteKey && (
               <div id="f-check" tabIndex={-1}>
                 <Turnstile ref={turnstile} siteKey={turnstileSiteKey} onSuccess={takeToken} onExpire={() => takeToken('')}
