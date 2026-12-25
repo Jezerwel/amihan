@@ -37,8 +37,8 @@ welcome is for guests.
   name.
 - Write in full forms ("we are", "we will"), in English. Do not add Filipino
   greetings as decoration.
-- Buttons are a verb and an object, in sentence case: "Book a stay", "Request
-  to book", "See details", "Send request".
+- Buttons are a verb and an object, in sentence case: "Request to book",
+  "Send request", "Book on Airbnb".
 - Sentence case everywhere; no exclamation marks.
 - Pesos as ₱2,400; times in 24-hour form (14:00, 11:00).
 - The group is "Amihan Luxury Estate Collection", "Amihan" for short. A place

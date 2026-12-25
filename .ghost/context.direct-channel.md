@@ -9,7 +9,7 @@ materials:
 ---
 
 In this situation the page is a form, so fields, the stepper and the ID drop
-zone have a visible edge. Elsewhere the foundations hold.
+zone have a visible edge. Elsewhere `DESIGN.md` and the foundations hold.
 
 ## Usage
 

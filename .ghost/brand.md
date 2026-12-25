@@ -20,7 +20,8 @@ Brand-only refusals:
 - Never fill with gold or add a second deep green field.
 - Never set type in italics, uppercase labels or negative tracking.
 
-PRODUCT.md and DESIGN.md are the long-form sources. Positioning is an open
+PRODUCT.md and DESIGN.md are the long-form sources; read DESIGN.md for colour,
+type, layout, controls and motion. Positioning is an open
 decision the client has not confirmed.
 
 ## If no guidance applies

@@ -36,6 +36,10 @@ The live values are in `app/(site)/site.css` (public pages) and `components/dash
 - **Type scale:** 14 16 20 28 40 px, and 56 px for the home heading on a wide screen only. Gloock (400) at 20 px and up, Albert Sans below. Sentence case. No italics.
 - **Numbers that change are tabular** (`font-variant-numeric: tabular-nums`): prices, totals, counts, dates, timers.
 - **No taglines, helper text or secondary labels.** A label names the field. If a screen needs an explanation to make sense, fix the layout.
+- **Contrast.** Text is at least 4.5:1 on its ground, the edge of a field at least 3:1 (`line-field`).
+- **Controls.** Buttons and fields on the public pages are at least 44 px tall. Focus is a 2 px outline in the action colour.
+- **Errors** sit beside the field that caused them, in words, never by colour alone, and say what to do next.
+- **Channel names and marks.** Never recolour the Airbnb icon or use it as Amihan's mark; it is Airbnb's trademark.
 - **One main action per screen.** On a place page that is "Request to book".
 
 ## Pages

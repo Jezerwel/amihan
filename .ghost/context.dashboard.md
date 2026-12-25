@@ -16,7 +16,8 @@ comes from its stylesheet and is provisional until the client confirms it.
 
 What bends here: each booking request or reservation is a card (12px radius, a
 hairline edge), because Staff act on many at once; and each card may carry its
-own filled action. What does not bend: the colour roles and the error rules.
+own filled action. What does not bend: the colour and error
+rules in `DESIGN.md`.
 
 ## Rules
 
