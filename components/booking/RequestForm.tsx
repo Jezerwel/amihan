@@ -3,6 +3,7 @@
 // The Direct channel's request form (GLOSSARY: Booking request). The calendar only offers nights that are free; the
 // server checks everything again (app/(site)/book/[slug]/actions.ts).
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { DayPicker } from 'react-day-picker';
 import 'react-day-picker/style.css';
 import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
@@ -17,6 +18,8 @@ type PlaceForRequest = Pick<Property, 'slug' | 'name' | 'guests' | 'pricePerNigh
 
 const ARRIVALS = ['14:00 to 16:00', '16:00 to 18:00', '18:00 to 20:00', '20:00 to 22:00', 'After 22:00', 'Not sure yet'];
 const MAX_SIDE = 2000;
+/** the phone number is the only field with a pattern */
+const PHONE_HINT = 'Please enter a phone number, for example +63 917 123 4567.';
 
 /** a phone photo can be 5 to 12 MB; a 2000-pixel JPEG of an ID is still sharp and stays far under the 4 MB limit */
 async function shrinkPhoto(file: File): Promise<File> {
@@ -35,6 +38,7 @@ async function shrinkPhoto(file: File): Promise<File> {
 export function RequestForm({ place, taken, today, turnstileSiteKey }: {
   place: PlaceForRequest; taken: Stay[]; today: IsoDate; turnstileSiteKey: string;
 }) {
+  const router = useRouter();
   const { firstCheckIn, lastCheckOut } = bookingWindow(today);
   const [checkIn, setCheckIn] = useState<IsoDate>();
   const [checkOut, setCheckOut] = useState<IsoDate>();
@@ -47,8 +51,11 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
   const turnstile = useRef<TurnstileInstance>(null);
   /** Cloudflare accepts a token once, so a request that did not go through needs a new one for the next try */
   const renewToken = () => { takeToken(''); turnstile.current?.reset(); };
+  /** set when the connection failed: the check cannot load offline, so the next try renews the token, not the failed one */
+  const renewOnNextTry = useRef(false);
   /** the person check usually finishes while the guest types; if not, wait for it rather than fail */
   const waitForToken = async () => {
+    if (renewOnNextTry.current) { renewOnNextTry.current = false; renewToken(); }
     for (let i = 0; i < 50 && turnstileSiteKey && !tokenRef.current; i++) await new Promise((r) => setTimeout(r, 200));
     return tokenRef.current;
   };
@@ -113,7 +120,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
     if (!file) local.id = 'Please add a photo or PDF of a government ID.';
     if (!form.checkValidity()) {
       for (const el of Array.from(form.elements) as HTMLInputElement[]) {
-        if (el.name && !el.validity.valid) local[el.name as Field] ??= el.validationMessage;
+        if (el.name && !el.validity.valid) local[el.name as Field] ??= el.validity.patternMismatch ? PHONE_HINT : el.validationMessage;
       }
     }
     if (Object.keys(local).length) {
@@ -131,8 +138,10 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
       const res = await submitRequest(data);
       if (res.ok) { setSent(res); window.scrollTo({ top: 0 }); return; }
       setErrors(res.fields); setMessage(res.message); focusFirstError(res.fields); renewToken();
+      // the calendar was out of date: drop the refused dates and read the free nights again
+      if (res.fields.dates) { setCheckIn(undefined); setCheckOut(undefined); router.refresh(); }
     } catch {
-      renewToken();
+      renewOnNextTry.current = true;
       setMessage('We could not reach our server. Please check your connection and try again.');
     } finally {
       setPending(false);
@@ -183,6 +192,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
                 pagedNavigation
                 fixedWeeks
                 weekStartsOn={1}
+                today={toLocalDate(today)}
                 startMonth={toLocalDate(firstCheckIn)}
                 endMonth={toLocalDate(lastCheckOut)}
                 selected={checkIn ? { from: toLocalDate(checkIn), to: checkOut ? toLocalDate(checkOut) : undefined } : undefined}
@@ -243,7 +253,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
               <div className="book__field">
                 <label htmlFor="f-phone">Mobile number</label>
                 <input id="f-phone" name="phone" type="tel" required inputMode="tel" autoComplete="tel" placeholder="+63 917 123 4567"
-                  pattern="\+?[0-9 ()\-]{7,20}" {...err('phone')} />
+                  pattern="\+?[0-9 \(\)\-]{7,20}" {...err('phone')} />
                 {errorText('phone')}
               </div>
               <div className="book__field">

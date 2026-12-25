@@ -87,6 +87,50 @@ test('the form asks for an ID before it sends', async ({ page }) => {
   await expect(page.locator('#e-id')).toHaveText('Please add a photo or PDF of a government ID.');
 });
 
+test('a refused request can be corrected and sent again', async ({ page }) => {
+  await page.goto(`/book/${PLACE}`);
+  await (await dayButton(page, isoIn(90))).click();
+  await (await dayButton(page, isoIn(92))).click();
+  await page.getByLabel('Full name, as on your ID').fill('Ana Cruz');
+  await page.getByLabel('Email').fill('ana.cruz@guest.test');
+  await page.getByLabel('Mobile number').fill('abc');
+  await page.locator('#f-id').setInputFiles({ name: 'id.png', mimeType: 'image/png', buffer: tinyPng });
+  await page.getByRole('checkbox').check();
+  const send = page.locator('.book__aside').getByRole('button', { name: 'Send request' });
+  // a bad number is caught in the browser, before anything is sent
+  let posts = 0;
+  page.on('request', (r) => { if (r.method() === 'POST' && r.url().includes('/book/')) posts++; });
+  await send.click();
+  await expect(page.locator('#e-phone')).toHaveText(/Please enter a phone number/);
+  expect(posts).toBe(0);
+  await page.getByLabel('Mobile number').fill('+63 (917) 555-0103');
+
+  // another guest takes the nights while the form is open: they close on the calendar without a reload
+  const { error } = await db().rpc('create_booking_request', {
+    p_destination: PLACE, p_check_in: isoIn(90), p_check_out: isoIn(92), p_guests: 2, p_guest_name: 'First Guest',
+    p_email: 'first@guest.test', p_phone: '+63 917 000 0003', p_arrival_time: null, p_note: null, p_estimated_total: 10400, p_id_path: null,
+  });
+  expect(error).toBeNull();
+  await send.click();
+  await expect(page.locator('#e-dates')).toContainText('Some of these nights are taken');
+  await expect(await dayButton(page, isoIn(90))).toBeDisabled();
+  await (await dayButton(page, isoIn(94))).click();
+  await (await dayButton(page, isoIn(95))).click();
+
+  // the connection drops: the first try after it returns goes through
+  await page.context().setOffline(true);
+  await send.click();
+  await expect(page.locator('.book__alert')).toContainText('We could not reach our server', { timeout: 20_000 });
+  await page.context().setOffline(false);
+  await send.click();
+  await expect(page.getByRole('heading', { name: 'We have your request' })).toBeVisible({ timeout: 20_000 });
+});
+
+test('a request page for no place shows the site and its places', async ({ page }) => {
+  expect((await page.goto('/book/nowhere'))!.status()).toBe(404);
+  await expect(page.getByRole('list', { name: 'Our places' }).getByRole('link')).toHaveCount(7);
+});
+
 test('Staff sign in by email link, accept, mark paid and decline', async ({ page, browser }) => {
   // the link is asked for in one browser and opened in another, as when a phone opens it from the mail app
   const asker = await (await browser.newContext()).newPage();
@@ -184,6 +228,8 @@ test('Staff see every channel on the calendar and block nights, on a phone', asy
 
   await page.getByRole('navigation', { name: 'Dashboard' }).getByRole('link', { name: 'Calendar' }).click();
   await page.getByLabel('Place').selectOption(PLACE);
+  // today is Manila's, whatever time zone the server and the browser are in
+  await expect(page.locator('.rdp-root [data-today]')).toHaveAttribute('data-day', isoIn(0));
   const fromToday = page.getByRole('region', { name: 'From today' });
   await expect(fromToday).toContainText('Maria Santos, paid');
   await expect(fromToday).toContainText('Reserved');
