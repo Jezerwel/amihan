@@ -17,8 +17,5 @@
     "lib": "@/lib",
     "hooks": "@/hooks"
   },
-  "iconLibrary": "lucide",
-  "registries": {
-    "@chatcn": "https://chatcn.dev/r/{style}/{name}.json"
-  }
+  "iconLibrary": "lucide"
 }

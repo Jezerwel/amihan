@@ -1,7 +1,6 @@
 'use server';
 
 import { z } from 'zod';
-import { siteUrl } from '@/lib/server/mail';
 import { sessionClient } from '@/lib/server/supabase';
 
 export type SignInResult = { ok: boolean; message: string };
@@ -14,7 +13,7 @@ export async function sendSignInLink(email: string): Promise<SignInResult> {
   const supabase = await sessionClient();
   const { error } = await supabase.auth.signInWithOtp({
     email: parsed.data,
-    options: { shouldCreateUser: false, emailRedirectTo: `${siteUrl()}/dashboard` },
+    options: { shouldCreateUser: false },
   });
   if (error && error.status === 429) return { ok: false, message: 'Too many sign-in emails. Wait a minute and try again.' };
   if (error && !/signups not allowed|user not found/i.test(error.message)) console.error('[sign-in]', error.message);
