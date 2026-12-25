@@ -1,4 +1,5 @@
 // The Direct channel end to end: a guest asks on a phone, Staff accept on a laptop, the calendars follow.
+import { execFileSync } from 'node:child_process';
 import { createServer, type Server } from 'node:http';
 import { expect, test } from '@playwright/test';
 import { clearMail, dayButton, db, isoIn, mailTo, signInLink, tinyPng } from './helpers';
@@ -17,15 +18,17 @@ let feed: Server;
 test.describe.configure({ mode: 'serial' });
 
 test.beforeAll(async () => {
+  execFileSync('node', ['scripts/add-staff.mjs', STAFF]);
   const sb = db();
   await sb.from('stays').delete().eq('destination', PLACE);
   await sb.from('blocks').delete().eq('destination', PLACE);
   await sb.from('request_attempts').delete().neq('ip_hash', '');
   await sb.from('destination_settings').update({ airbnb_ical_url: null, booking_com_ical_url: null, last_sync_error: null }).neq('destination', '');
   await clearMail();
-  // a stand-in for Airbnb's calendar export
+  // a stand-in for Airbnb's calendar export, and at /broken.ics for a channel that is down
   const compact = (s: string) => s.replaceAll('-', '');
-  feed = createServer((_, res) => {
+  feed = createServer((req, res) => {
+    if (req.url === '/broken.ics') { res.writeHead(500).end(); return; }
     res.writeHead(200, { 'content-type': 'text/calendar' });
     res.end(['BEGIN:VCALENDAR', 'PRODID:-//Airbnb Inc//Hosting Calendar 0.8.8//EN', 'BEGIN:VEVENT',
       `DTSTART;VALUE=DATE:${compact(airbnbIn)}`, `DTEND;VALUE=DATE:${compact(airbnbOut)}`, 'UID:e2e-airbnb-1@airbnb.com',
@@ -74,7 +77,6 @@ test('a guest sends a Booking request from a phone', async ({ browser }) => {
 
 test('the form asks for an ID before it sends', async ({ page }) => {
   await page.goto(`/book/${PLACE}`);
-  // the form refuses to send without an ID, before the server is asked
   await (await dayButton(page, isoIn(30))).click();
   await (await dayButton(page, isoIn(31))).click();
   await page.getByLabel('Full name, as on your ID').fill('No Id');
@@ -82,7 +84,7 @@ test('the form asks for an ID before it sends', async ({ page }) => {
   await page.getByLabel('Mobile number').fill('+63 917 555 0102');
   await page.getByRole('checkbox').check();
   await page.locator('.book__aside').getByRole('button', { name: 'Send request' }).click();
-  await expect(page.locator('#e-id')).toHaveText('Add a photo or PDF of a government ID.');
+  await expect(page.locator('#e-id')).toHaveText('Please add a photo or PDF of a government ID.');
 });
 
 test('Staff sign in by email link, accept, mark paid and decline', async ({ page, browser }) => {
@@ -150,10 +152,13 @@ test('the Amihan feed exports the stay, and an Airbnb feed blocks nights', async
 
   // jobs answer only to the cron secret
   expect((await request.post('/api/jobs/sync')).status()).toBe(404);
-  await sb.from('destination_settings').update({ airbnb_ical_url: 'http://127.0.0.1:4599/feed.ics' }).eq('destination', PLACE);
+  await sb.from('destination_settings').update({ airbnb_ical_url: 'http://127.0.0.1:4599/feed.ics', booking_com_ical_url: 'http://127.0.0.1:4599/broken.ics' }).eq('destination', PLACE);
   const sync = await request.post('/api/jobs/sync', { headers: { authorization: `Bearer ${process.env.CRON_SECRET}` } });
   expect(sync.status()).toBe(200);
   expect((await sync.json()).results).toContainEqual(expect.objectContaining({ destination: PLACE, source: 'airbnb', ok: true, events: 1 }));
+  // the channel that is down is reported, whichever of the two finishes first
+  const { data: settings } = await sb.from('destination_settings').select('last_sync_error').eq('destination', PLACE).single();
+  expect(settings!.last_sync_error).toBe('Booking.com: HTTP 500');
   const house = await request.post('/api/jobs/housekeeping', { headers: { authorization: `Bearer ${process.env.CRON_SECRET}` } });
   expect(house.status()).toBe(200);
 
@@ -173,26 +178,35 @@ test('Staff see every channel on the calendar and block nights, on a phone', asy
   // Booking.com takes some of Maria's nights after she paid: Staff are warned, nothing is refused
   await db().from('blocks').insert({ destination: PLACE, source: 'booking_com', uid: 'e2e-clash@booking.com', check_in: isoIn(12), check_out: isoIn(14), summary: 'CLOSED - Not available' });
   await page.reload();
-  await expect(page.locator('.stay__clash')).toContainText('Booking.com, ');
+  await expect(page.getByRole('note')).toContainText('Booking.com, ');
   await page.screenshot({ path: `${SHOTS}/phone-4-dashboard.png`, fullPage: true });
   await db().from('blocks').delete().eq('uid', 'e2e-clash@booking.com');
 
   await page.getByRole('navigation', { name: 'Dashboard' }).getByRole('link', { name: 'Calendar' }).click();
   await page.getByLabel('Place').selectOption(PLACE);
-  await expect(page.locator('.cal__list')).toContainText('Maria Santos, paid');
-  await expect(page.locator('.cal__list')).toContainText('Reserved');
+  const fromToday = page.getByRole('region', { name: 'From today' });
+  await expect(fromToday).toContainText('Maria Santos, paid');
+  await expect(fromToday).toContainText('Reserved');
 
   const first = isoIn(40), last = isoIn(41);
   await (await dayButton(page, first)).click();
   await (await dayButton(page, last)).click();
-  await page.getByPlaceholder(/Reason/).fill('Owner visit');
+  await page.getByLabel('Reason').fill('Owner visit');
   await page.screenshot({ path: `${SHOTS}/phone-5-calendar.png`, fullPage: true });
   await page.getByRole('button', { name: 'Block these nights' }).click();
   await expect(page.getByText(/^Blocked\./)).toBeVisible();
-  await expect(page.locator('.cal__list')).toContainText('Owner visit');
+  await expect(fromToday).toContainText('Owner visit');
 
   await page.getByRole('navigation', { name: 'Dashboard' }).getByRole('link', { name: 'Settings' }).click();
   await expect(page.getByRole('heading', { name: 'Calendars' })).toBeVisible();
   await page.screenshot({ path: `${SHOTS}/phone-6-settings.png` });
+
+  // removing a channel's link frees the nights that came from it, and only those
+  await page.locator(`#a-${PLACE}`).fill('');
+  await page.locator(`#b-${PLACE}`).fill('');
+  await page.getByRole('button', { name: 'Save links' }).click();
+  await expect(page.getByText(/^Saved\./)).toBeVisible();
+  const { data: left } = await db().from('blocks').select('source').eq('destination', PLACE);
+  expect(left).toEqual([{ source: 'staff' }]);
   await ctx.close();
 });
