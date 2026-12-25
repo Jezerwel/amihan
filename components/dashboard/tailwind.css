@@ -25,7 +25,7 @@
   --accent-foreground: var(--ink);
   --destructive: var(--error);
   --border: color-mix(in oklab, var(--ink) 14%, var(--ground));
-  --input: color-mix(in oklab, var(--ink) 32%, var(--ground));
+  --input: color-mix(in oklab, var(--ink) 50%, var(--ground)); /* the edge of a field: at least 3:1 on the ground */
   --ring: var(--action);
   --sidebar: var(--ground);
   --sidebar-foreground: var(--ink);

@@ -11,6 +11,7 @@
   --error: #8c1d18;  /* errors only */
   --line: color-mix(in oklab, var(--ink) 14%, var(--ground));
   --line-strong: color-mix(in oklab, var(--ink) 32%, var(--ground));
+  --line-field: color-mix(in oklab, var(--ink) 50%, var(--ground)); /* the edge of a field: 3.4:1 on the ground, at least 3:1 needed */
   --tint: color-mix(in oklab, var(--action) 10%, var(--ground));
 
   /* spacing scale (px): 4 8 12 16 24 32 48 64 96 */
@@ -287,7 +288,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .book__field label { font-weight: 600; }
 .book__field label span { font-weight: 400; color: var(--muted); }
 .book input:not([type="checkbox"]):not([type="file"]), .book select, .book textarea {
-  width: 100%; min-height: 48px; padding: var(--s3) var(--s4); border: 1px solid var(--line-strong); border-radius: var(--radius);
+  width: 100%; min-height: 48px; padding: var(--s3) var(--s4); border: 1px solid var(--line-field); border-radius: var(--radius);
   background: transparent; font: var(--t2)/1.4 var(--text); }
 .book textarea { resize: vertical; min-height: 96px; }
 .book input:focus-visible, .book select:focus-visible, .book textarea:focus-visible { outline: 2px solid var(--action); outline-offset: 0; border-color: var(--action); }
@@ -297,7 +298,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* the ID: the empty target and the chosen file are the same height */
 .book__file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .book__drop, .book__file { height: 96px; border-radius: var(--radius); }
-.book__drop { display: grid; place-content: center; justify-items: center; gap: var(--s2); padding: 0 var(--s4); border: 1px dashed var(--line-strong);
+.book__drop { display: grid; place-content: center; justify-items: center; gap: var(--s2); padding: 0 var(--s4); border: 1px dashed var(--line-field);
   text-align: center; font-weight: 600; color: var(--action); cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
 .book__drop[data-reading] { opacity: 0.7; }
 .book__drop:has(+ .book__file-input:focus-visible) { outline: 2px solid var(--action); outline-offset: 2px; }

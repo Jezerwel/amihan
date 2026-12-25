@@ -9,6 +9,7 @@ colors:
   error: "#8c1d18"
   line: "color-mix(in oklab, #1b2620 14%, #f3eee5)"
   line-strong: "color-mix(in oklab, #1b2620 32%, #f3eee5)"
+  line-field: "color-mix(in oklab, #1b2620 50%, #f3eee5)"
   tint: "color-mix(in oklab, #2e5741 10%, #f3eee5)"
 typography:
   t1: "14px, Albert Sans"
