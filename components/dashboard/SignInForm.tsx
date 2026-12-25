@@ -12,7 +12,9 @@ export function SignInForm() {
       onSubmit={async (e) => {
         e.preventDefault();
         setPending(true);
-        setState(await sendSignInLink(String(new FormData(e.currentTarget).get('email') ?? '')).finally(() => setPending(false)));
+        setState(await sendSignInLink(String(new FormData(e.currentTarget).get('email') ?? ''))
+          .catch(() => ({ ok: false, message: 'We could not reach our server. Check your connection and try again.' })));
+        setPending(false);
       }}
     >
       <div className="book__field">

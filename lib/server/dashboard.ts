@@ -49,16 +49,18 @@ export async function requestLists(now = new Date()) {
   const today = manilaToday(now);
   const since = new Date(now.getTime() - 30 * 86_400_000).toISOString();
   const { data, error } = await adminClient().from('stays').select('*')
-    .or(`status.in.(requested,awaiting_payment),and(status.eq.paid,check_out.gte.${addDays(today, -30)}),created_at.gte.${since}`)
+    .or(`status.in.(requested,awaiting_payment),and(status.eq.paid,check_out.gte.${addDays(today, -30)}),closed_at.gte.${since}`)
     .order('check_in');
   if (error) throw error;
+  // a request whose hold ran out may not be recorded as closed yet, and a stay that went ahead ends at check-out
+  const endedAt = (s: StayView) => s.closedAt ?? (s.status === 'paid' ? s.checkOut : s.holdUntil);
   const all = await withClashes((data as StayRow[]).map((r) => view(r, now)), today);
   return {
     waiting: all.filter((s) => s.status === 'requested').sort((a, b) => a.holdUntil.localeCompare(b.holdUntil)),
     awaiting: all.filter((s) => s.status === 'awaiting_payment'),
     upcoming: all.filter((s) => s.status === 'paid' && s.checkOut >= today),
     closed: all.filter((s) => ['declined', 'expired', 'cancelled'].includes(s.status) || (s.status === 'paid' && s.checkOut < today))
-      .sort((a, b) => (b.closedAt ?? b.createdAt).localeCompare(a.closedAt ?? a.createdAt)),
+      .sort((a, b) => endedAt(b).localeCompare(endedAt(a))),
   };
 }
 
@@ -104,6 +106,7 @@ export async function settingsData() {
 }
 
 export async function paymentMessage() {
-  const { data } = await adminClient().from('app_settings').select('payment_message').eq('id', true).single();
-  return (data?.payment_message as string) ?? '';
+  const { data, error } = await adminClient().from('app_settings').select('payment_message').eq('id', true).single();
+  if (error) throw error;
+  return data.payment_message as string;
 }

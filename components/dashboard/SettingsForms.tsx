@@ -43,7 +43,7 @@ export function FeedRow({ slug, label, airbnb, bookingCom, exportUrl, lastSynced
   const dirty = a !== airbnb || b !== bookingCom;
   return (
     <Card className="gap-4 py-4">
-      <form className="contents" onSubmit={(e) => { e.preventDefault(); run(() => saveFeeds(slug, a, b)); }}>
+      <form className="contents" onSubmit={(e) => { e.preventDefault(); run(() => saveFeeds(slug, a, b), () => { setA(a.trim()); setB(b.trim()); }); }}>
         <CardHeader className="px-4">
           <CardTitle className="text-sm">{label}</CardTitle>
           <CardDescription className={cn('text-xs', error && 'text-destructive font-medium')}>
@@ -87,7 +87,7 @@ export function PaymentForm({ initial }: { initial: string }) {
   const [text, setText] = useState(initial);
   return (
     <Card className="gap-4 py-4">
-      <form className="contents" onSubmit={(e) => { e.preventDefault(); run(() => savePaymentMessage(text)); }}>
+      <form className="contents" onSubmit={(e) => { e.preventDefault(); run(() => savePaymentMessage(text), () => setText(text.trim())); }}>
         <CardContent className="px-4">
           <Textarea aria-label="Payment message" rows={10} value={text} onChange={(e) => setText(e.target.value)} className="field-sizing-fixed" />
         </CardContent>

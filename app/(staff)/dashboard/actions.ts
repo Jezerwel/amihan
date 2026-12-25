@@ -24,7 +24,8 @@ const no = (message: string): ActionResult => ({ ok: false, message });
 
 async function loadStay(id: string): Promise<StayRow | null> {
   if (!z.uuid().safeParse(id).success) return null;
-  const { data } = await adminClient().from('stays').select('*').eq('id', id).maybeSingle();
+  const { data, error } = await adminClient().from('stays').select('*').eq('id', id).maybeSingle();
+  if (error) throw new Error(error.message);
   return (data as StayRow) ?? null;
 }
 
@@ -35,9 +36,9 @@ async function move(id: string, from: StayRow['status'][], patch: Record<string,
   return data as StayRow | null;
 }
 
-async function tell(row: StayRow, mail: Mail) {
-  const sent = await sendMail(row.email, mail);
-  return sent ? '' : ' The email to the guest did not go out: contact them directly.';
+/** emails the guest; `told` is what to say when it went out */
+async function tell(row: StayRow, mail: Mail, told: string) {
+  return (await sendMail(row.email, mail)) ? told : `The email to ${row.guest_name} did not go out: contact them directly.`;
 }
 
 export async function acceptRequest(id: string, paymentMessage: string): Promise<ActionResult> {
@@ -53,8 +54,7 @@ export async function acceptRequest(id: string, paymentMessage: string): Promise
     status: 'awaiting_payment', decided_at: now, decided_by: staff.userId, payment_message: paymentMessage.trim(),
   });
   if (!moved) return no('Someone else decided on this request first.');
-  const warn = await tell(moved, requestAccepted(summaryOf(moved), paymentMessage));
-  return done(`Accepted. ${moved.guest_name} has the payment details.${warn}`);
+  return done(`Accepted. ${await tell(moved, requestAccepted(summaryOf(moved), paymentMessage), `${moved.guest_name} has the payment details.`)}`);
 }
 
 export async function declineRequest(id: string, reason: string): Promise<ActionResult> {
@@ -65,8 +65,7 @@ export async function declineRequest(id: string, reason: string): Promise<Action
   });
   if (!moved) return no('This request was already decided or has expired.');
   const idGone = await deleteProofOfIdentity(moved); // docs/adr/0004: no stay, no reason to keep it
-  const warn = await tell(moved, requestDeclined(summaryOf(moved), reason, idGone));
-  return done(`Declined. We told ${moved.guest_name}.${warn}`);
+  return done(`Declined. ${await tell(moved, requestDeclined(summaryOf(moved), reason, idGone), `We told ${moved.guest_name}.`)}`);
 }
 
 export async function markPaid(id: string): Promise<ActionResult> {
@@ -82,8 +81,7 @@ export async function cancelStay(id: string, reason: string): Promise<ActionResu
   const moved = await move(id, ['awaiting_payment', 'paid'], { status: 'cancelled', closed_at: now, close_reason: reason.trim() || null });
   if (!moved) return no('This stay was already cancelled or is not a reservation.');
   await deleteProofOfIdentity(moved);
-  const warn = await tell(moved, stayCancelled(summaryOf(moved), reason));
-  return done(`Cancelled. The nights are free again.${warn}`);
+  return done(`Cancelled. The nights are free again. ${await tell(moved, stayCancelled(summaryOf(moved), reason), `We told ${moved.guest_name}.`)}`);
 }
 
 // ------------------------------------------------------------------ Blocked dates
@@ -103,7 +101,8 @@ export async function addBlock(destination: string, checkIn: string, checkOut: s
 export async function removeBlock(id: string): Promise<ActionResult> {
   await requireStaff();
   if (!z.uuid().safeParse(id).success) return no('Unknown block.');
-  const { data } = await adminClient().from('blocks').delete().eq('id', id).eq('source', 'staff').select('id');
+  const { data, error } = await adminClient().from('blocks').delete().eq('id', id).eq('source', 'staff').select('id');
+  if (error) return no('Could not unblock these nights.');
   if (!data?.length) return no('Only nights blocked here can be unblocked here.');
   return done('Unblocked.');
 }
@@ -156,17 +155,18 @@ export async function addStaff(email: string): Promise<ActionResult> {
   if (!userId) return no('Could not add this person.');
   const { error } = await db.from('staff').upsert({ user_id: userId, email: parsed.data });
   if (error) return no('Could not add this person.');
-  await sendMail(parsed.data, {
+  const told = await sendMail(parsed.data, {
     subject: 'You can now use the Amihan Dashboard',
     text: `You have been added as Amihan staff.\n\nSign in with this email address at:\n${siteUrl()}/sign-in\n\nAmihan Luxury Estate Collection`,
   });
-  return done(`Added ${parsed.data}. We emailed them how to sign in.`);
+  return done(`Added ${parsed.data}. ${told ? 'We emailed them how to sign in.' : `The email to them did not go out: ask them to sign in at ${siteUrl()}/sign-in.`}`);
 }
 
 export async function removeStaff(userId: string): Promise<ActionResult> {
   const me = await requireStaff();
   if (userId === me.userId) return no('You cannot remove yourself. Ask another staff member.');
-  const { data } = await adminClient().from('staff').delete().eq('user_id', userId).select('email');
+  const { data, error } = await adminClient().from('staff').delete().eq('user_id', userId).select('email');
+  if (error) return no('Could not remove this person.');
   if (!data?.length) return no('Not found.');
   return done(`Removed ${data[0].email}.`);
 }
