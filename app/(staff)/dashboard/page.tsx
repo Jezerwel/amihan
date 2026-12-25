@@ -3,6 +3,7 @@ import { connection } from 'next/server';
 import { IconCalendarOff } from '@tabler/icons-react';
 import { destinationBySlug, peso } from '@/lib/site';
 import { paymentMessage, requestLists, type StayView } from '@/lib/server/dashboard';
+import { requireStaff } from '@/lib/server/staff';
 import { buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { PageHead, SectionHead, StatCard } from '@/components/dashboard/parts';
@@ -37,6 +38,8 @@ const sum = (stays: StayView[]) => stays.reduce((t, s) => t + s.estimatedTotal, 
 
 export default async function RequestsPage() {
   await connection();
+  // the layout's check does not stop this page rendering: without its own, a signed-out visitor is sent guests' details
+  await requireStaff();
   const now = new Date();
   const [lists, payment] = await Promise.all([requestLists(now), paymentMessage()]);
   const t = now.getTime();
