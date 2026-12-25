@@ -1,6 +1,6 @@
 import 'server-only';
 import { destinationBySlug, peso } from '@/lib/site';
-import { addMonths, daysBetween, manilaToday, type IsoDate } from '@/lib/booking/dates';
+import { daysBetween, manilaToday, type IsoDate } from '@/lib/booking/dates';
 import type { StaySummary } from '@/lib/booking/messages';
 import type { Stay, StoredStatus } from '@/lib/booking/rules';
 import { adminClient } from './supabase';
@@ -41,12 +41,11 @@ export function summaryOf(r: StayRow): StaySummary {
  *  nothing about who is staying leaves the server. */
 export async function takenStays(destination: string, now = new Date()): Promise<Stay[]> {
   const today = manilaToday(now);
-  const until = addMonths(today, 13);
   const db = adminClient();
   const [stays, blocks] = await Promise.all([
     db.from('stays').select('check_in, check_out, status, hold_until').eq('destination', destination)
-      .in('status', ['requested', 'awaiting_payment', 'paid']).gt('check_out', today).lt('check_in', until),
-    db.from('blocks').select('check_in, check_out').eq('destination', destination).gt('check_out', today).lt('check_in', until),
+      .in('status', ['requested', 'awaiting_payment', 'paid']).gt('check_out', today),
+    db.from('blocks').select('check_in, check_out').eq('destination', destination).gt('check_out', today),
   ]);
   if (stays.error) throw stays.error;
   if (blocks.error) throw blocks.error;

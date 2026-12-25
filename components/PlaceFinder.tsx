@@ -3,8 +3,8 @@
 // The seven places as a list beside a map of the country. Pointing at a row marks its place on the map, and a place
 // on the map is a link to its row, so the map works before the script runs.
 import { useState, type PointerEvent, type ReactNode } from 'react';
-import { PlacePhoto, byNorthToSouth, islandOf, islands, layoutLine, whereOf } from '@/components/places';
-import { directChannelOn, peso, placePath, withBase, type Property } from '@/lib/site';
+import { PlacePhoto, byNorthToSouth, islands, layoutLine, whereOf } from '@/components/places';
+import { directChannelOn, peso, placePath, type Property } from '@/lib/site';
 
 /** where each place sits on philippines.svg (500 × 630), and which side its label goes. `labelY` moves a label clear
  *  of its neighbour: Metro Manila and Panay each hold places a few pixels apart. */
@@ -30,11 +30,10 @@ export function PlaceFinder({ children }: { children: ReactNode }) {
       {children}
       <nav className="map" aria-label="Places on the map">
         <div className="map__in">
-        <img src={withBase('/assets/img/philippines.svg')} alt="" width={500} height={630} />
+        <img src="/assets/img/philippines.svg" alt="" width={500} height={630} />
         <ul>
           {byNorthToSouth.map((p) => {
             const pin = pins[p.slug];
-            if (!pin) return null;
             return (
               <li key={p.slug} data-active={active === p.slug || undefined}>
                 <span className="map__dot" style={at(pin.x, pin.y)} />
@@ -50,7 +49,7 @@ export function PlaceFinder({ children }: { children: ReactNode }) {
       </nav>
       <div className="finder__list" id="places">
         {islands.map((island, g) => {
-          const places = byNorthToSouth.filter((p) => islandOf(p) === island);
+          const places = byNorthToSouth.filter((p) => p.island === island);
           return (
             <section key={island} className="group" aria-labelledby={`g-${island}`} id={island.toLowerCase()}>
               <h2 className="group__name" id={`g-${island}`}>
@@ -74,7 +73,7 @@ function PlaceRow({ p, eager, active, onPoint }: { p: Property; eager: boolean; 
   const where = whereOf(p);
   return (
     <li className="row" id={p.slug} data-active={active || undefined} onPointerMove={onMouse(onPoint)} onFocus={onPoint}>
-      <div className="row__photo"><PlacePhoto photo={p.photo} subject={p.name} sizes="(max-width: 639px) calc(100vw - 32px), 400px" eager={eager} /></div>
+      <div className="row__photo"><PlacePhoto photo={p.photo} sizes="(max-width: 639px) calc(100vw - 32px), 400px" eager={eager} /></div>
       <h3 className="row__where"><a href={placePath(p)}>{where}</a></h3>
       <p className="row__name">{p.name}</p>
       <p className="row__layout" data-assumed="">{layoutLine(p)}</p>

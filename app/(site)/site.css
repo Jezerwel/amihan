@@ -36,6 +36,7 @@ body { margin: 0; background: var(--ground); color: var(--ink); font: 400 var(--
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: var(--t4); }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -82,9 +83,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ------------------------------------------------------------------ home: the seven places */
 .intro { display: grid; gap: var(--s4); }
-.intro h1 { font-size: var(--t4); max-width: 640px; }
+.intro h1 { max-width: 640px; }
 .intro p { color: var(--muted); max-width: 440px; }
-@media (min-width: 640px) { .intro h1 { font-size: var(--t5); } }
+@media (min-width: 640px) { .intro h1, .place h1, .book h1 { font-size: var(--t5); } }
 @media (min-width: 1200px) { .intro h1 { font-size: var(--t6); line-height: 1.05; } }
 
 .group + .group { margin-top: var(--s8); }
@@ -178,8 +179,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ------------------------------------------------------------------ a place's page */
 .place { padding-block: var(--s6) var(--s7); }
-.place h1 { font-size: var(--t4); }
-@media (min-width: 640px) { .place h1 { font-size: var(--t5); } }
 .place__where { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s5); margin-bottom: var(--s4); color: var(--muted); }
 .place__where a { display: inline-flex; align-items: center; min-height: 44px; }
 .place__grid { display: grid; gap: var(--s6); margin-top: var(--s6); }
@@ -223,9 +222,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .gallery__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
 .gallery__count { color: var(--muted); font-size: var(--t1); font-variant-numeric: tabular-nums; min-width: 48px; }
 .gallery__buttons { display: flex; gap: var(--s2); }
-.gallery__btn { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 50%;
+.gallery__btn, .book__stepper button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 50%;
   background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-.gallery__btn[aria-disabled="true"] { opacity: 0.35; cursor: default; }
+.gallery__btn[aria-disabled="true"], .book__stepper button:disabled { opacity: 0.35; cursor: default; }
 @media (min-width: 760px) {
   .gallery__viewport { aspect-ratio: 5 / 2; }
   .gallery__track { display: grid; gap: var(--s4); }
@@ -239,8 +238,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ------------------------------------------------------------------ the request page */
 .book { padding-block: var(--s6) calc(var(--s9) + env(safe-area-inset-bottom, 0px)); }
 @media (min-width: 1024px) { .book { padding-block-end: 0; } }
-.book h1 { font-size: var(--t4); max-width: 720px; }
-@media (min-width: 640px) { .book h1 { font-size: var(--t5); } }
+.book h1 { max-width: 720px; }
 .book__grid { display: grid; gap: var(--s7); margin-top: var(--s6); }
 @media (min-width: 1024px) { .book__grid { grid-template-columns: minmax(0, 1fr) 360px; gap: var(--s8); align-items: start; } }
 .book__form { display: grid; min-width: 0; }
@@ -248,7 +246,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .book__section h2 { font-size: var(--t3); }
 .book__help { color: var(--muted); font-size: var(--t1); }
 /* every message has its line reserved, so an error never pushes the form down */
-.book__alert { min-height: 0; }
 .book__alert:not(:empty) { margin-bottom: var(--s4); padding: var(--s3) var(--s4); border-radius: var(--radius); border: 1px solid var(--error); color: var(--error); font-weight: 600; }
 .book__error { min-height: 1.5em; color: var(--error); font-size: var(--t1); font-weight: 600; line-height: 1.5em; }
 
@@ -258,12 +255,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   --rdp-accent-color: var(--action);
   --rdp-accent-background-color: var(--tint);
   --rdp-day-width: min(48px, calc((100vw - 2 * var(--gutter)) / 7));
-  --rdp-day-height: 44px;
   --rdp-day_button-width: 40px;
   --rdp-day_button-height: 40px;
   --rdp-day_button-border-radius: var(--radius);
-  --rdp-selected-border: 2px solid var(--action);
-  --rdp-today-color: var(--action);
   --rdp-disabled-opacity: 0.35;
   --rdp-months-gap: var(--s7);
   font-family: var(--text); font-variant-numeric: tabular-nums; margin: 0;
@@ -286,9 +280,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .book__stepper { display: inline-flex; align-items: center; gap: var(--s2); justify-self: start; outline: none; }
 .book__stepper output { width: 88px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
-.book__stepper button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong);
-  background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-.book__stepper button:disabled { opacity: 0.35; cursor: default; }
 
 .book__fields { display: grid; gap: var(--s1) var(--s4); }
 @media (min-width: 640px) { .book__fields { grid-template-columns: 1fr 1fr; } .book__field--wide { grid-column: 1 / -1; } }
@@ -316,7 +307,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .book__check { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--s3); align-items: start; font-size: var(--t1); cursor: pointer; }
 .book__check input { width: 22px; height: 22px; margin: 0; accent-color: var(--action); }
-.book__turnstile { min-height: 0; }
 
 /* the stay's summary: beside the form on a wide screen; the bar below on a phone */
 .book__aside { display: none; }
@@ -349,13 +339,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ------------------------------------------------------------------ sign-in, privacy, not found */
 .narrow { max-width: 480px; padding-top: var(--s7); display: grid; gap: var(--s5); }
-.narrow h1 { font-size: var(--t4); }
 .signin__form { display: grid; gap: var(--s3); }
 .signin__ok { min-height: 1.5em; color: var(--action); font-weight: 600; }
 
 /* a measure in px, not ch: ch is the width of the font's "0", so a ch measure changes when the web font arrives */
 .prose { padding-top: var(--s7); max-width: calc(720px + 2 * var(--gutter)); }
-.prose h1 { font-size: var(--t4); margin-bottom: var(--s5); }
+.prose h1 { margin-bottom: var(--s5); }
 .prose h2 { font-size: var(--t3); margin: var(--s6) 0 var(--s3); }
 .prose p + p, .prose ul + p, .prose p + ul { margin-top: var(--s3); }
 .prose ul { list-style: disc; padding-left: var(--s5); display: grid; gap: var(--s2); }
@@ -363,7 +352,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .prose__draft { margin-bottom: var(--s5); padding: var(--s3) var(--s4); border: 1px solid var(--line-strong); border-radius: var(--radius); font-size: var(--t1); }
 
 .lost { padding-top: var(--s7); display: grid; gap: var(--s6); }
-.lost h1 { font-size: var(--t4); }
 .lost__list { display: grid; border-top: 1px solid var(--line); }
 .lost__list a { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s3) 0; border-bottom: 1px solid var(--line); text-decoration: none; }
 .lost__list span:last-child { font-variant-numeric: tabular-nums; color: var(--muted); }

@@ -1,4 +1,5 @@
 // The emails of the Direct channel, as plain text. Pure: the server fills them and sends them (lib/server/mail.ts).
+import { site } from '@/lib/site';
 import { formatDate, type IsoDate } from './dates';
 import { HOLD_HOURS } from './rules';
 
@@ -20,8 +21,8 @@ const sign = '\n\nWarm regards,\nAmihan Luxury Estate Collection';
 const lines = (s: StaySummary) =>
   [
     `${s.placeName}, ${s.placeWhere}`,
-    `Check-in: ${formatDate(s.checkIn)}, from 14:00`,
-    `Check-out: ${formatDate(s.checkOut)}, by 11:00`,
+    `Check-in: ${formatDate(s.checkIn)}, from ${site.checkInTime}`,
+    `Check-out: ${formatDate(s.checkOut)}, by ${site.checkOutTime}`,
     `${s.nights} ${s.nights === 1 ? 'night' : 'nights'}, ${s.guests} ${s.guests === 1 ? 'guest' : 'guests'}`,
     `Estimated total: ${s.estimatedTotal}`,
     `Reference: ${s.ref}`,

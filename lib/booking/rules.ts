@@ -76,8 +76,6 @@ export function effectiveStatus(s: { status: StoredStatus; holdUntil: Date }, no
 /** statuses whose nights are taken */
 export const HOLDING: readonly StoredStatus[] = ['requested', 'awaiting_payment', 'paid'];
 
-export const holdUntil = (createdAt: Date) => new Date(createdAt.getTime() + HOLD_HOURS * 3_600_000);
-
 /** a waiting request that Staff should be warned about */
 export const needsExpiryWarning = (createdAt: Date, now: Date) =>
   now.getTime() - createdAt.getTime() >= WARN_AFTER_HOURS * 3_600_000;

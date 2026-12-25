@@ -8,14 +8,12 @@ import 'react-day-picker/style.css';
 import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 import { IconFileText, IconMinus, IconPlus, IconUpload, IconX } from '@tabler/icons-react';
 import { formatDate, formatShort, fromLocalDate, toLocalDate, type IsoDate } from '@/lib/booking/dates';
-import { HOLD_HOURS, bookingWindow, lastCheckOutAfter, nightsOf, type Stay } from '@/lib/booking/rules';
-import { peso, srcSet, withBase, type Photo } from '@/lib/site';
+import { HOLD_HOURS, bookingWindow, lastCheckOutAfter, nightsList, nightsOf, type Stay } from '@/lib/booking/rules';
+import { useMatch } from '@/lib/use-match';
+import { peso, srcSet, type Property } from '@/lib/site';
 import { submitRequest, type Field, type RequestResult } from '@/app/(site)/book/[slug]/actions';
 
-export type PlaceForRequest = {
-  slug: string; name: string; location: string; kind: 'resort' | 'residence'; guests: number; pricePerNight: number;
-  airbnbUrl: string; bookingComUrl?: string; photo: Photo; layout: string;
-};
+type PlaceForRequest = Pick<Property, 'slug' | 'name' | 'guests' | 'pricePerNight' | 'photo'>;
 
 const ARRIVALS = ['14:00 to 16:00', '16:00 to 18:00', '18:00 to 20:00', '20:00 to 22:00', 'After 22:00', 'Not sure yet'];
 const MAX_SIDE = 2000;
@@ -32,19 +30,6 @@ async function shrinkPhoto(file: File): Promise<File> {
   const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/jpeg', 0.86));
   if (!blob) throw new Error('encode');
   return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' });
-}
-
-/** true once the page runs on a screen that matches; false on the server and in the first render */
-function useMatch(query: string) {
-  const [wide, setWide] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia(query);
-    const set = () => setWide(mq.matches);
-    set();
-    mq.addEventListener('change', set);
-    return () => mq.removeEventListener('change', set);
-  }, [query]);
-  return wide;
 }
 
 export function RequestForm({ place, taken, today, turnstileSiteKey }: {
@@ -71,18 +56,13 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
   const [message, setMessage] = useState('');
   const [pending, setPending] = useState(false);
   const [sent, setSent] = useState<Extract<RequestResult, { ok: true }> | null>(null);
-  const formRef = useRef<HTMLFormElement>(null);
   // the server draws two months and a phone hides the second with CSS, so switching to one month here moves nothing
   const oneMonth = useMatch('(max-width: 759px)');
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
 
-  const isTaken = useMemo(() => {
-    const set = new Set<string>();
-    for (const t of taken) for (let d = toLocalDate(t.checkIn); fromLocalDate(d) < t.checkOut; d.setDate(d.getDate() + 1)) set.add(fromLocalDate(d));
-    return (d: IsoDate) => set.has(d);
-  }, [taken]);
-  const canCheckIn = (d: IsoDate) => d >= firstCheckIn && d < lastCheckOut && !isTaken(d);
+  const takenNights = useMemo(() => new Set(taken.flatMap(nightsList)), [taken]);
+  const canCheckIn = (d: IsoDate) => d >= firstCheckIn && d < lastCheckOut && !takenNights.has(d);
   const choosingOut = !!checkIn && !checkOut;
   const limit = checkIn ? lastCheckOutAfter(checkIn, taken, lastCheckOut) : lastCheckOut;
   const stay = checkIn && checkOut ? { checkIn, checkOut } : null;
@@ -191,7 +171,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
       <h1>Request to book {place.name}</h1>
 
       <div className="book__grid">
-        <form id="request-form" ref={formRef} className="book__form" onSubmit={onSubmit} noValidate aria-busy={pending}>
+        <form id="request-form" className="book__form" onSubmit={onSubmit} noValidate aria-busy={pending}>
           <p className="book__alert" role="alert">{message}</p>
 
           <section className="book__section" aria-labelledby="h-dates">
@@ -212,7 +192,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
                   if (choosingOut && d > checkIn!) return d > limit;
                   return !canCheckIn(d);
                 }}
-                modifiers={{ taken: (date: Date) => isTaken(fromLocalDate(date)) }}
+                modifiers={{ taken: (date: Date) => takenNights.has(fromLocalDate(date)) }}
                 modifiersClassNames={{ taken: 'rdp-taken' }}
               />
             </div>
@@ -314,7 +294,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
             </label>
             {errorText('consent')}
             {turnstileSiteKey && (
-              <div id="f-check" tabIndex={-1} className="book__turnstile">
+              <div id="f-check" tabIndex={-1}>
                 <Turnstile ref={turnstile} siteKey={turnstileSiteKey} onSuccess={takeToken} onExpire={() => takeToken('')}
                   options={{ size: 'flexible', appearance: 'interaction-only', theme: 'light' }} />
               </div>
@@ -325,7 +305,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
 
         <aside className="book__aside" aria-label="Your stay">
           <div className="book__card">
-            <img className="book__photo" src={withBase(`/assets/img/photo-${place.photo.id}-500.webp`)} srcSet={srcSet(place.photo)}
+            <img className="book__photo" src={`/assets/img/photo-${place.photo.id}-500.webp`} srcSet={srcSet(place.photo)}
               sizes="360px" width={place.photo.width} height={place.photo.height} alt="" />
             <p className="book__place">{place.name}</p>
             <dl className="book__sum">

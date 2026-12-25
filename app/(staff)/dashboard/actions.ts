@@ -15,7 +15,11 @@ import { freeUnlinkedNights, syncCalendars } from '@/lib/server/sync';
 import { adminClient, sessionClient } from '@/lib/server/supabase';
 
 export type ActionResult = { ok: boolean; message: string };
-const ok = (message: string): ActionResult => ({ ok: true, message });
+/** a change went through: every Dashboard screen reads its data again */
+function done(message: string): ActionResult {
+  revalidatePath('/dashboard', 'layout');
+  return { ok: true, message };
+}
 const no = (message: string): ActionResult => ({ ok: false, message });
 
 async function loadStay(id: string): Promise<StayRow | null> {
@@ -50,8 +54,7 @@ export async function acceptRequest(id: string, paymentMessage: string): Promise
   });
   if (!moved) return no('Someone else decided on this request first.');
   const warn = await tell(moved, requestAccepted(summaryOf(moved), paymentMessage));
-  revalidatePath('/dashboard', 'layout');
-  return ok(`Accepted. ${moved.guest_name} has the payment details.${warn}`);
+  return done(`Accepted. ${moved.guest_name} has the payment details.${warn}`);
 }
 
 export async function declineRequest(id: string, reason: string): Promise<ActionResult> {
@@ -63,16 +66,14 @@ export async function declineRequest(id: string, reason: string): Promise<Action
   if (!moved) return no('This request was already decided or has expired.');
   const idGone = await deleteProofOfIdentity(moved); // docs/adr/0004: no stay, no reason to keep it
   const warn = await tell(moved, requestDeclined(summaryOf(moved), reason, idGone));
-  revalidatePath('/dashboard', 'layout');
-  return ok(`Declined. We told ${moved.guest_name}.${warn}`);
+  return done(`Declined. We told ${moved.guest_name}.${warn}`);
 }
 
 export async function markPaid(id: string): Promise<ActionResult> {
   await requireStaff();
   const moved = await move(id, ['awaiting_payment'], { status: 'paid', paid_at: new Date().toISOString() });
   if (!moved) return no('This stay is not awaiting payment any more.');
-  revalidatePath('/dashboard', 'layout');
-  return ok(`Marked paid: ${moved.guest_name}.`);
+  return done(`Marked paid: ${moved.guest_name}.`);
 }
 
 export async function cancelStay(id: string, reason: string): Promise<ActionResult> {
@@ -82,8 +83,7 @@ export async function cancelStay(id: string, reason: string): Promise<ActionResu
   if (!moved) return no('This stay was already cancelled or is not a reservation.');
   await deleteProofOfIdentity(moved);
   const warn = await tell(moved, stayCancelled(summaryOf(moved), reason));
-  revalidatePath('/dashboard', 'layout');
-  return ok(`Cancelled. The nights are free again.${warn}`);
+  return done(`Cancelled. The nights are free again.${warn}`);
 }
 
 // ------------------------------------------------------------------ Blocked dates
@@ -97,8 +97,7 @@ export async function addBlock(destination: string, checkIn: string, checkOut: s
     p_destination: destination, p_check_in: a, p_check_out: b, p_summary: note.trim().slice(0, 120), p_by: staff.userId,
   });
   if (error) return no(error.message.includes('nights_taken') ? 'A direct stay holds some of these nights. Choose other nights.' : 'Could not block these nights.');
-  revalidatePath('/dashboard', 'layout');
-  return ok('Blocked. Airbnb and Booking.com see it at their next calendar import.');
+  return done('Blocked. Airbnb and Booking.com see it at their next calendar import.');
 }
 
 export async function removeBlock(id: string): Promise<ActionResult> {
@@ -106,8 +105,7 @@ export async function removeBlock(id: string): Promise<ActionResult> {
   if (!z.uuid().safeParse(id).success) return no('Unknown block.');
   const { data } = await adminClient().from('blocks').delete().eq('id', id).eq('source', 'staff').select('id');
   if (!data?.length) return no('Only nights blocked here can be unblocked here.');
-  revalidatePath('/dashboard', 'layout');
-  return ok('Unblocked.');
+  return done('Unblocked.');
 }
 
 // ------------------------------------------------------------------ Settings
@@ -123,8 +121,7 @@ export async function saveFeeds(destination: string, airbnb: string, bookingCom:
   const { error } = await adminClient().from('destination_settings').update({ ...links, last_sync_error: null }).eq('destination', destination);
   if (error) return no('Could not save the links.');
   await freeUnlinkedNights([{ destination, ...links }]);
-  revalidatePath('/dashboard', 'layout');
-  return ok('Saved. Sync now to read them.');
+  return done('Saved. Sync now to read them.');
 }
 
 export async function syncNow(): Promise<ActionResult> {
@@ -133,7 +130,7 @@ export async function syncNow(): Promise<ActionResult> {
   revalidatePath('/dashboard', 'layout');
   if (!results.length) return no('No calendar links yet. Add them per place first.');
   const failed = results.filter((r) => !r.ok).length;
-  return failed ? no(`${failed} of ${results.length} calendars could not be read. See the places below.`) : ok(`Read ${results.length} calendars.`);
+  return failed ? no(`${failed} of ${results.length} calendars could not be read. See the places below.`) : { ok: true, message: `Read ${results.length} calendars.` };
 }
 
 export async function savePaymentMessage(message: string): Promise<ActionResult> {
@@ -141,8 +138,7 @@ export async function savePaymentMessage(message: string): Promise<ActionResult>
   if (message.trim().length < 20) return no('Write the payment details guests need.');
   const { error } = await adminClient().from('app_settings').update({ payment_message: message.trim().slice(0, 4000) }).eq('id', true);
   if (error) return no('Could not save the message.');
-  revalidatePath('/dashboard', 'layout');
-  return ok('Saved. New acceptances start from this message.');
+  return done('Saved. New acceptances start from this message.');
 }
 
 export async function addStaff(email: string): Promise<ActionResult> {
@@ -164,8 +160,7 @@ export async function addStaff(email: string): Promise<ActionResult> {
     subject: 'You can now use the Amihan Dashboard',
     text: `You have been added as Amihan staff.\n\nSign in with this email address at:\n${siteUrl()}/sign-in\n\nAmihan Luxury Estate Collection`,
   });
-  revalidatePath('/dashboard', 'layout');
-  return ok(`Added ${parsed.data}. We emailed them how to sign in.`);
+  return done(`Added ${parsed.data}. We emailed them how to sign in.`);
 }
 
 export async function removeStaff(userId: string): Promise<ActionResult> {
@@ -173,8 +168,7 @@ export async function removeStaff(userId: string): Promise<ActionResult> {
   if (userId === me.userId) return no('You cannot remove yourself. Ask another staff member.');
   const { data } = await adminClient().from('staff').delete().eq('user_id', userId).select('email');
   if (!data?.length) return no('Not found.');
-  revalidatePath('/dashboard', 'layout');
-  return ok(`Removed ${data[0].email}.`);
+  return done(`Removed ${data[0].email}.`);
 }
 
 export async function signOutAction() {

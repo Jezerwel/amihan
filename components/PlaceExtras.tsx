@@ -1,12 +1,12 @@
 // The end of a place's page: the places to look at next.
-import { byNorthToSouth, islandOf } from '@/components/places';
+import { byNorthToSouth } from '@/components/places';
 import { PlaceCard } from '@/components/PlaceCard';
 import { type Property } from '@/lib/site';
 
 /** the three places nearest this one: the same island group first, then the rest from north to south */
 export const nearestPlaces = (p: Property, count = 3) => {
   const others = byNorthToSouth.filter((o) => o.slug !== p.slug);
-  return [...others.filter((o) => islandOf(o) === islandOf(p)), ...others.filter((o) => islandOf(o) !== islandOf(p))].slice(0, count);
+  return [...others.filter((o) => o.island === p.island), ...others.filter((o) => o.island !== p.island)].slice(0, count);
 };
 
 export function MorePlaces({ p }: { p: Property }) {

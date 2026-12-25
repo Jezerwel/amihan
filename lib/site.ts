@@ -2,11 +2,6 @@
 // client's brand board (the names are not final). Districts, prices, sizes, amenities, summaries and every
 // photograph are stand-ins until the real listings arrive; replace each `airbnbUrl` and `bookingComUrl` (city searches for now) with the listing's own link.
 
-/** the site's path prefix: '' locally, '/alibio' on GitHub Pages (set by the deploy workflow) */
-export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
-/** prefixes every root path in a string (a src, an href or a whole srcset) with the base path */
-export const withBase = (s: string) => s.replace(/(^|[\s,])\/(assets|credits|share\.jpg)/g, `$1${basePath}/$2`);
-
 export type Photo = {
   id: string;
   alt: string;
@@ -18,6 +13,9 @@ export type Photo = {
 };
 
 export type Amenity = 'wifi' | 'aircon' | 'kitchen' | 'pool' | 'parking' | 'workspace' | 'washer' | 'beach' | 'breakfast';
+
+/** the island group a place is in, north to south */
+export type Island = 'Luzon' | 'Visayas' | 'Mindanao';
 
 /** the icon the brand board gives each destination */
 export type Mark = 'resort' | 'church' | 'tower' | 'wave' | 'plane' | 'mountain';
@@ -31,6 +29,7 @@ export type Property = {
   /** district and city for the map search */
   district: string;
   city: string;
+  island: Island;
   mark: Mark;
   pricePerNight: number;
   layout: string;
@@ -48,14 +47,9 @@ export type Property = {
 
 export const site = {
   name: 'Amihan Luxury Estate Collection',
-  shortName: 'Amihan',
   url: 'https://www.theamihan.com',
   tagline: 'Where the Breeze Leads You Home',
-  mainAction: 'Book a stay',
   email: 'hello@theamihan.com',
-  checkIn: 'From 14:00, self check-in',
-  checkOut: 'By 11:00',
-  /** the two times alone, set large in the booking field */
   checkInTime: '14:00',
   checkOutTime: '11:00',
 } as const;
@@ -74,22 +68,22 @@ const davaoSkyline: Photo = { id: 'f148634125', alt: 'High-rise towers of Davao 
 /** every photograph of a place, the main one first */
 export const photosOf = (p: { photo: Photo; gallery?: readonly Photo[] }): readonly Photo[] => [p.photo, ...(p.gallery ?? [])];
 
-export const resort: Property = {
-  slug: 'sol-del-mar', name: 'Amihan Sol del Mar Resort', kind: 'resort',
-  location: 'Antique, Philippines', district: 'Culasi', city: 'Antique', mark: 'resort',
-  pricePerNight: 4800, layout: 'Beachfront room', guests: 3,
-  summary: 'Rooms a few steps from the sand on the west coast of Panay, with breakfast and the sea out front.',
-  amenities: ['wifi', 'aircon', 'beach', 'breakfast', 'parking'],
-  airbnbUrl: 'https://www.airbnb.com/s/Antique--Philippines/homes',
-  bookingComUrl: 'https://www.booking.com/searchresults.html?ss=Antique%2C+Philippines',
-  photo: antiqueBeach,
-  gallery: [img('f155558653', 'A double bed with white linen and patterned runners in a resort room', 960, 720), culasiShore],
-};
-
-export const residences: readonly Property[] = [
+/** the seven destinations in the brand board's order */
+export const destinations: readonly Property[] = [
+  {
+    slug: 'sol-del-mar', name: 'Amihan Sol del Mar Resort', kind: 'resort',
+    location: 'Antique, Philippines', district: 'Culasi', city: 'Antique', island: 'Visayas', mark: 'resort',
+    pricePerNight: 4800, layout: 'Beachfront room', guests: 3,
+    summary: 'Rooms a few steps from the sand on the west coast of Panay, with breakfast and the sea out front.',
+    amenities: ['wifi', 'aircon', 'beach', 'breakfast', 'parking'],
+    airbnbUrl: 'https://www.airbnb.com/s/Antique--Philippines/homes',
+    bookingComUrl: 'https://www.booking.com/searchresults.html?ss=Antique%2C+Philippines',
+    photo: antiqueBeach,
+    gallery: [img('f155558653', 'A double bed with white linen and patterned runners in a resort room', 960, 720), culasiShore],
+  },
   {
     slug: 'saint-dominique', name: 'Saint Dominique', kind: 'residence',
-    location: 'Iloilo City', district: 'Iloilo Business Park', city: 'Iloilo City', mark: 'church',
+    location: 'Iloilo City', district: 'Iloilo Business Park', city: 'Iloilo City', island: 'Visayas', mark: 'church',
     pricePerNight: 4300, layout: '2 bedrooms', areaM2: 64, guests: 5,
     summary: 'A two-bedroom unit with a full kitchen and a balcony over Iloilo Business Park.',
     amenities: ['wifi', 'aircon', 'kitchen', 'pool', 'parking', 'washer'],
@@ -100,7 +94,7 @@ export const residences: readonly Property[] = [
   },
   {
     slug: 'smdc-pampanga', name: 'SMDC Residence', kind: 'residence',
-    location: 'Pampanga', district: 'San Fernando', city: 'Pampanga', mark: 'tower',
+    location: 'Pampanga', district: 'San Fernando', city: 'Pampanga', island: 'Luzon', mark: 'tower',
     pricePerNight: 2600, layout: '1 bedroom', areaM2: 35, guests: 3,
     summary: 'A one-bedroom with a separate living room and balcony, an hour from Clark airport.',
     amenities: ['wifi', 'aircon', 'kitchen', 'pool', 'workspace'],
@@ -110,7 +104,7 @@ export const residences: readonly Property[] = [
   },
   {
     slug: 'smdc-quezon-city', name: 'SMDC Residence', kind: 'residence',
-    location: 'Quezon City', district: 'Cubao', city: 'Quezon City', mark: 'tower',
+    location: 'Quezon City', district: 'Cubao', city: 'Quezon City', island: 'Luzon', mark: 'tower',
     pricePerNight: 2400, layout: 'Studio', areaM2: 24, guests: 2,
     summary: 'A bright studio with a window wall and a desk, close to the malls and trains of Cubao.',
     amenities: ['wifi', 'aircon', 'kitchen', 'workspace', 'washer'],
@@ -121,7 +115,7 @@ export const residences: readonly Property[] = [
   },
   {
     slug: 'coastal-coast', name: 'Coastal Coast Residence', kind: 'residence',
-    location: 'Boracay', district: 'Newcoast', city: 'Boracay', mark: 'wave',
+    location: 'Boracay', district: 'Newcoast', city: 'Boracay', island: 'Visayas', mark: 'wave',
     pricePerNight: 5200, layout: '1 bedroom', areaM2: 40, guests: 4,
     summary: 'A one-bedroom in Newcoast with a queen bed, a sofa bed and the pool a floor down.',
     amenities: ['wifi', 'aircon', 'kitchen', 'pool', 'beach'],
@@ -132,7 +126,7 @@ export const residences: readonly Property[] = [
   },
   {
     slug: 'megaworld-naia', name: 'Megaworld Residence', kind: 'residence',
-    location: 'NAIA, Metro Manila', district: 'Newport City', city: 'Pasay', mark: 'plane',
+    location: 'NAIA, Metro Manila', district: 'Newport City', city: 'Pasay', island: 'Luzon', mark: 'plane',
     pricePerNight: 3100, layout: 'Studio', areaM2: 28, guests: 2,
     summary: 'A studio suite with a dining table for four, a short ride from the NAIA terminals.',
     amenities: ['wifi', 'aircon', 'kitchen', 'pool', 'parking'],
@@ -143,7 +137,7 @@ export const residences: readonly Property[] = [
   },
   {
     slug: 'megaworld-davao', name: 'Megaworld Residence', kind: 'residence',
-    location: 'Davao City', district: 'Lanang', city: 'Davao City', mark: 'mountain',
+    location: 'Davao City', district: 'Lanang', city: 'Davao City', island: 'Mindanao', mark: 'mountain',
     pricePerNight: 2650, layout: '1 bedroom', areaM2: 38, guests: 2,
     summary: 'A one-bedroom with a dining corner by the window, in Lanang on the north side of the city.',
     amenities: ['wifi', 'aircon', 'kitchen', 'pool', 'workspace'],
@@ -154,9 +148,6 @@ export const residences: readonly Property[] = [
   },
 ];
 
-/** the seven destinations in the brand board's order */
-export const destinations: readonly Property[] = [resort, ...residences];
-
 export const amenityLabel: Record<Amenity, string> = {
   wifi: 'Wi-Fi', aircon: 'Air conditioning', kitchen: 'Kitchen', pool: 'Shared pool', parking: 'Parking',
   workspace: 'Desk for work', washer: 'Washer', beach: 'On or near the beach', breakfast: 'Breakfast',
@@ -166,20 +157,29 @@ export const amenityLabel: Record<Amenity, string> = {
  *  the main action and the request pages and Dashboard do not exist (NEXT_PUBLIC_ variables are fixed at build time). */
 export const directChannelOn = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL);
 
-/** a place's own page */
 export const placePath = (p: Pick<Property, 'slug'>) => `/places/${p.slug}`;
 
-/** a place by its slug */
 export const destinationBySlug = (slug: string) => destinations.find((p) => p.slug === slug);
 
 export const peso = (n: number) => `₱${n.toLocaleString('en-US')}`;
 
 export const lowestPrice = Math.min(...destinations.map((p) => p.pricePerNight));
 
+/** a place as schema.org data: only facts the client has given; prices and photographs are stand-ins and are left out */
+export const placeData = (p: Property) => ({
+  '@type': p.kind === 'resort' ? 'Resort' : 'LodgingBusiness',
+  name: p.name,
+  url: `${site.url}${placePath(p)}`,
+  address: { '@type': 'PostalAddress', addressLocality: p.city, addressCountry: 'PH' },
+  checkinTime: site.checkInTime,
+  checkoutTime: site.checkOutTime,
+  parentOrganization: { '@type': 'Organization', '@id': `${site.url}/#org`, name: site.name, url: site.url },
+});
+
 /** a Google Maps search for the district and city */
 export const mapSearch = (p: Property) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.district}, ${p.city}, Philippines`)}`;
 
 /** srcset for a fetched photograph: its sized files, then the largest */
-export const srcSet = (p: Photo) => withBase(
-  [...p.widths.map((w) => `/assets/img/photo-${p.id}-${w}.webp ${w}w`), ...(p.full ? [`/assets/img/photo-${p.id}.webp ${p.full}w`] : [])].join(', '));
+export const srcSet = (p: Photo) =>
+  [...p.widths.map((w) => `/assets/img/photo-${p.id}-${w}.webp ${w}w`), ...(p.full ? [`/assets/img/photo-${p.id}.webp ${p.full}w`] : [])].join(', ');

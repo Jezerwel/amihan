@@ -4,6 +4,6 @@ The site was a static export with no server, by design. The **Dashboard** and th
 
 ## Consequences
 
-- `output: 'export'` is gone: `next build` no longer writes a static `out/` for any host, and GitHub Pages can no longer serve the site. `withBase` stays harmless with no base path set.
+- `output: 'export'` is gone: `next build` no longer writes a static `out/` for any host, and GitHub Pages can no longer serve the site.
 - Timed jobs run from Postgres (pg_cron + pg_net calling the site with a shared secret), so they do not depend on Vercel's cron limits.
 - The site now has secrets (Supabase keys) and personal data to protect.

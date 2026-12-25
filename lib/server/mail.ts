@@ -20,10 +20,9 @@ function smtp() {
 
 /** sends one email; a failure is logged and reported, never thrown, so a mail outage cannot lose a request */
 export async function sendMail(to: string | string[], mail: Mail, replyTo?: string): Promise<boolean> {
-  const list = (Array.isArray(to) ? to : [to]).filter(Boolean);
-  if (!list.length) return false;
+  if (!to.length) return false;
   try {
-    await smtp().sendMail({ from: process.env.MAIL_FROM, to: list, replyTo, subject: mail.subject, text: mail.text });
+    await smtp().sendMail({ from: process.env.MAIL_FROM, to, replyTo, subject: mail.subject, text: mail.text });
     return true;
   } catch (e) {
     console.error('[mail] failed:', mail.subject, e instanceof Error ? e.message : e);

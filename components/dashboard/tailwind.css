@@ -1,6 +1,4 @@
-/* The dashboard's Tailwind v4 and shadcn theme. Only the dashboard imports this file, so the public site keeps its own CSS.
-   The site's kit stylesheets load only on the public pages (app/(site)/layout.tsx), not here. Inside .dash-ui every
-   element still rolls back any unlayered rule (all: revert-layer), so Tailwind's layers win if one ever comes in. */
+/* The dashboard's Tailwind v4 and shadcn theme. Only the dashboard imports this file, so the public site keeps its own CSS. */
 @import 'tailwindcss';
 
 @custom-variant dark (&:is(.dark *));
@@ -13,13 +11,10 @@
   --action: #2e5741;
   --error: #8c1d18;
 
-  --radius: 0.5rem;
   --background: var(--ground);
   --foreground: var(--ink);
   --card: var(--ground);
   --card-foreground: var(--ink);
-  --popover: var(--ground);
-  --popover-foreground: var(--ink);
   --primary: var(--action);
   --primary-foreground: var(--ground);
   --secondary: color-mix(in oklab, var(--ink) 6%, var(--ground));
@@ -34,17 +29,13 @@
   --ring: var(--action);
   --sidebar: var(--ground);
   --sidebar-foreground: var(--ink);
-  --sidebar-primary: var(--action);
-  --sidebar-primary-foreground: var(--ground);
   --sidebar-accent: color-mix(in oklab, var(--ink) 6%, var(--ground));
   --sidebar-accent-foreground: var(--ink);
-  --sidebar-border: color-mix(in oklab, var(--ink) 14%, var(--ground));
-  --sidebar-ring: var(--action);
 }
 
 @theme inline {
   --font-sans: var(--dash-sans), ui-sans-serif, system-ui, sans-serif;
-  /* one face: figures use the text face with tabular numbers (below), not a monospace */
+  /* one face: figures use the text face with tabular numbers, not a monospace */
   --font-mono: var(--dash-sans), ui-sans-serif, system-ui, sans-serif;
   /* the site's type scale: 14 16 20 28 40 */
   --text-xs: 14px; --text-xs--line-height: 1.45;
@@ -55,19 +46,11 @@
   --text-2xl: 28px; --text-2xl--line-height: 1.2;
   --text-3xl: 40px; --text-3xl--line-height: 1.15;
   --shadow-xs: none; --shadow-sm: none; --shadow-md: none; --shadow-lg: none;
-  --color-ground: var(--ground);
   --color-ink: var(--ink);
-  --color-error: var(--error);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -82,20 +65,14 @@
   --color-ring: var(--ring);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
   --color-sidebar-accent: var(--sidebar-accent);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 @layer base {
   * { @apply border-border outline-ring/50; }
 }
 
-/* unlayered element rules stop at the dashboard; react-day-picker keeps its own stylesheet */
-.dash-ui.dash-ui *:not(.rdp-root, .rdp-root *) { all: revert-layer; }
 body:has(.dash-ui) { background: var(--background); color: var(--foreground); font: 400 16px/1.5 var(--dash-sans), ui-sans-serif, system-ui, sans-serif; }
 
 /* the confirm panel: a dialog fades and rises in 200ms and leaves in 150ms; the phone drawer has no tail below it */
@@ -119,23 +96,13 @@ body:has(.dash-ui) { background: var(--background); color: var(--foreground); fo
 .dash-cal .rdp-today:not(.rdp-outside) { color: var(--primary); font-weight: 600; }
 /* who has a night, in the five colours: Direct is the action colour, a request its tint, Airbnb ink, Booking.com an ink
    tint, a staff block a dashed outline (no gradients) */
-.dash-cal .cal-direct .rdp-day_button { background: var(--action); color: var(--ground); }
-.dash-cal .cal-requested .rdp-day_button { background: color-mix(in oklab, var(--action) 18%, var(--ground)); color: var(--action); }
-.dash-cal .cal-airbnb .rdp-day_button { background: var(--ink); color: var(--ground); }
-.dash-cal .cal-booking_com .rdp-day_button { background: color-mix(in oklab, var(--ink) 18%, var(--ground)); color: var(--ink); }
-.dash-cal .cal-staff .rdp-day_button { background: transparent; color: var(--ink); border: 1px dashed var(--ink); }
+.dash-cal .cal-direct .rdp-day_button, .cal-swatch--direct { background: var(--action); color: var(--ground); }
+.dash-cal .cal-requested .rdp-day_button, .cal-swatch--requested { background: color-mix(in oklab, var(--action) 18%, var(--ground)); color: var(--action); }
+.dash-cal .cal-airbnb .rdp-day_button, .cal-swatch--airbnb { background: var(--ink); color: var(--ground); }
+.dash-cal .cal-booking_com .rdp-day_button, .cal-swatch--booking_com { background: color-mix(in oklab, var(--ink) 18%, var(--ground)); color: var(--ink); }
+.dash-cal .cal-staff .rdp-day_button, .cal-swatch--staff { background: transparent; color: var(--ink); border: 1px dashed var(--ink); }
 .dash-cal .rdp-disabled:is(.cal-direct, .cal-requested, .cal-airbnb, .cal-booking_com, .cal-staff) { opacity: 1; }
 /* nights being chosen to block: an outline, so they never look like a Direct stay */
 .dash-cal :is(.rdp-range_start, .rdp-range_end, .rdp-selected) .rdp-day_button { background: var(--background); color: var(--foreground); border: 2px solid var(--foreground); }
 .dash-cal .rdp-range_middle { background: transparent; }
 .dash-cal .rdp-range_middle .rdp-day_button { border: 2px dashed color-mix(in oklab, var(--foreground) 40%, transparent); }
-
-/* the legend's swatches are dashboard elements, so they sit in a layer like Tailwind's own */
-/* the legend's swatches are dashboard elements, so they sit in a layer like Tailwind's own */
-@layer components {
-  .cal-swatch--direct { background: var(--action); color: var(--ground); }
-  .cal-swatch--requested { background: color-mix(in oklab, var(--action) 18%, var(--ground)); color: var(--action); }
-  .cal-swatch--airbnb { background: var(--ink); color: var(--ground); }
-  .cal-swatch--booking_com { background: color-mix(in oklab, var(--ink) 18%, var(--ground)); color: var(--ink); }
-  .cal-swatch--staff { background: transparent; color: var(--ink); border: 1px dashed var(--ink); }
-}

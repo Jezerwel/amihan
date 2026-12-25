@@ -23,11 +23,7 @@ export default async function BookPage({ params }: Props) {
   return (
     <SiteShell>
       <RequestForm
-        place={{
-          slug: place.slug, name: place.name, location: place.location, kind: place.kind, guests: place.guests,
-          pricePerNight: place.pricePerNight, airbnbUrl: place.airbnbUrl, bookingComUrl: place.bookingComUrl,
-          photo: place.photo, layout: place.layout,
-        }}
+        place={{ slug: place.slug, name: place.name, guests: place.guests, pricePerNight: place.pricePerNight, photo: place.photo }}
         taken={taken}
         today={manilaToday(now)}
         turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ''}

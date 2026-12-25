@@ -1,9 +1,8 @@
 'use client';
 
 // One place's nights across every Channel, and Staff blocks. Pick nights on the calendar to block them.
-import { useEffect, useMemo, useState, useTransition } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { toast } from 'sonner';
 import { DayPicker } from 'react-day-picker';
 import 'react-day-picker/style.css';
 import { IconChevronDown } from '@tabler/icons-react';
@@ -17,6 +16,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { SectionHead } from './parts';
+import { useAction } from './use-action';
 
 const KINDS: { kind: CalendarEntry['kind']; label: string }[] = [
   { kind: 'direct', label: 'Direct' },
@@ -36,7 +36,8 @@ export function CalendarBoard({ places, place, entries, today }: {
   const [from, setFrom] = useState<IsoDate>();
   const [to, setTo] = useState<IsoDate>();
   const [note, setNote] = useState('');
-  const [pending, start] = useTransition();
+  const { pending, run } = useAction();
+  const clear = () => { setFrom(undefined); setTo(undefined); };
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
 
@@ -49,12 +50,6 @@ export function CalendarBoard({ places, place, entries, today }: {
   const modifiers = Object.fromEntries(
     KINDS.map(({ kind }) => [kind, (date: Date) => byNight.get(fromLocalDate(date))?.kind === kind]),
   );
-
-  const run = (job: () => Promise<{ ok: boolean; message: string }>) => start(async () => {
-    const res = await job();
-    if (res.ok) { toast.success(res.message); setFrom(undefined); setTo(undefined); setNote(''); router.refresh(); }
-    else toast.error(res.message);
-  });
 
   const upcoming = entries.filter((e) => e.checkOut > today);
   // a block is chosen by its first and last night; it ends the morning after the last night
@@ -114,14 +109,14 @@ export function CalendarBoard({ places, place, entries, today }: {
           </CardHeader>
           {/* the form is always there and waits for nights, so choosing them moves nothing on the page */}
           <CardContent className="px-4">
-            <form className="grid gap-3" onSubmit={(e) => { e.preventDefault(); if (lastNight) run(() => addBlock(place, from!, addDays(lastNight, 1), note)); }}>
+            <form className="grid gap-3" onSubmit={(e) => { e.preventDefault(); if (lastNight) run(() => addBlock(place, from!, addDays(lastNight, 1), note), () => { clear(); setNote(''); }); }}>
               <div className="grid gap-2">
                 <Label htmlFor="cal-note">Reason</Label>
                 <Input id="cal-note" placeholder="For example, owner visit" value={note} maxLength={120} disabled={!lastNight}
                   onChange={(e) => setNote(e.target.value)} />
               </div>
               <div className="flex gap-2">
-                <Button type="button" variant="outline" className="flex-1" disabled={!lastNight} onClick={() => { setFrom(undefined); setTo(undefined); }}>Clear</Button>
+                <Button type="button" variant="outline" className="flex-1" disabled={!lastNight} onClick={clear}>Clear</Button>
                 <Button className="flex-1" disabled={pending || !lastNight}>
                   <span className="grid"><span className={cn('col-start-1 row-start-1', pending && 'invisible')}>Block these nights</span>
                     <span className={cn('col-start-1 row-start-1', !pending && 'invisible')} aria-hidden={!pending}>Blocking…</span></span>

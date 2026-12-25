@@ -1,10 +1,8 @@
 'use client';
 
-import { useState, useTransition } from 'react';
-import { useRouter } from 'next/navigation';
-import { toast } from 'sonner';
+import { useState } from 'react';
 import { IconCheck, IconCopy, IconRefresh } from '@tabler/icons-react';
-import { addStaff, removeStaff, savePaymentMessage, saveFeeds, syncNow, type ActionResult } from '@/app/(staff)/dashboard/actions';
+import { addStaff, removeStaff, savePaymentMessage, saveFeeds, syncNow } from '@/app/(staff)/dashboard/actions';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -12,16 +10,7 @@ import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader,
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-
-function useAction() {
-  const router = useRouter();
-  const [pending, start] = useTransition();
-  const run = (job: () => Promise<ActionResult>, after?: () => void) => start(async () => {
-    const res = await job();
-    if (res.ok) { toast.success(res.message); after?.(); router.refresh(); } else toast.error(res.message);
-  });
-  return { pending, run };
-}
+import { useAction } from './use-action';
 
 export function SyncButton() {
   const { pending, run } = useAction();

@@ -1,5 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 import { createClient } from '@supabase/supabase-js';
+import { addDays, manilaToday } from '../lib/booking/dates';
 
 export const db = () => createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
 
@@ -22,21 +23,13 @@ export async function mailTo(to: string, subject: string): Promise<{ Subject: st
 export const clearMail = () => fetch(`${MAILPIT}/messages`, { method: 'DELETE' });
 
 /** a date n days from today in Manila, as "YYYY-MM-DD" */
-export function isoIn(days: number) {
-  const d = new Date(Date.now() + 8 * 3_600_000 + days * 86_400_000);
-  return d.toISOString().slice(0, 10);
-}
+export const isoIn = (days: number) => addDays(manilaToday(new Date()), days);
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const ordinal = (n: number) => `${n}${n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'}`;
-
-/** the calendar's button for a date ("Saturday, December 12th, 2026"), paging forward until it shows */
+/** the calendar's button for a date, paging forward until it shows */
 export async function dayButton(page: Page, iso: string) {
-  const [y, m, d] = iso.split('-').map(Number);
-  const name = new RegExp(`${MONTHS[m - 1]} ${ordinal(d)}, ${y}`);
   // a click before hydration lands on a calendar React has not wired yet: the calendar says when it is ready
   await expect(page.locator('[data-calendar-ready]').first()).toHaveAttribute('data-calendar-ready', 'true');
-  const button = page.locator('.rdp-root').getByRole('button', { name });
+  const button = page.locator(`.rdp-root [data-day="${iso}"] button`);
   for (let i = 0; i < 13 && !(await button.first().isVisible()); i++) {
     await page.getByRole('button', { name: /next month/i }).click();
   }

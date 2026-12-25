@@ -6,7 +6,6 @@ import { siteUrl } from '@/lib/server/mail';
 import { requireStaff } from '@/lib/server/staff';
 import { settingsData } from '@/lib/server/dashboard';
 
-
 export default async function SettingsPage() {
   await connection();
   const me = await requireStaff();

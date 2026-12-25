@@ -14,7 +14,6 @@ function dateOf(value: string): IsoDate | null {
   const m = /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})(Z)?)?$/.exec(value.trim());
   if (!m) return null;
   const [, y, mo, d, h, mi, s, z] = m;
-  if (h === undefined) return parseIsoDate(`${y}-${mo}-${d}`);
   // a time with Z is UTC; a floating time is read as Manila time already
   if (z) return manilaToday(new Date(Date.UTC(+y, +mo - 1, +d, +h, +mi, +s)));
   return parseIsoDate(`${y}-${mo}-${d}`);

@@ -6,10 +6,10 @@ import { adminClient } from './supabase';
 
 /** a direct stay as the Dashboard shows it; everything a Client Component needs and nothing more */
 export type StayView = {
-  id: string; ref: string; destination: string; checkIn: string; checkOut: string; guests: number; guestName: string;
+  id: string; ref: string; destination: string; checkIn: IsoDate; checkOut: IsoDate; guests: number; guestName: string;
   email: string; phone: string; arrivalTime: string | null; note: string | null; estimatedTotal: number;
   hasId: boolean; idDeleted: boolean; status: StayRow['status']; createdAt: string; holdUntil: string;
-  paymentMessage: string | null; closeReason: string | null; closedAt: string | null; paidAt: string | null;
+  closeReason: string | null; closedAt: string | null;
   /** Airbnb or Booking.com bookings that share nights with this stay, e.g. "Airbnb, 12 Mar to 14 Mar" */
   clashes: string[];
 };
@@ -19,8 +19,8 @@ const view = (r: StayRow, now: Date): StayView => ({
   guestName: r.guest_name, email: r.email, phone: r.phone, arrivalTime: r.arrival_time, note: r.note,
   estimatedTotal: r.estimated_total, hasId: !!r.id_path, idDeleted: !!r.id_deleted_at,
   status: effectiveStatus({ status: r.status, holdUntil: new Date(r.hold_until) }, now),
-  createdAt: r.created_at, holdUntil: r.hold_until, paymentMessage: r.payment_message, closeReason: r.close_reason,
-  closedAt: r.closed_at, paidAt: r.paid_at, clashes: [],
+  createdAt: r.created_at, holdUntil: r.hold_until, closeReason: r.close_reason,
+  closedAt: r.closed_at, clashes: [],
 });
 
 const channelName = { airbnb: 'Airbnb', booking_com: 'Booking.com' } as const;
@@ -37,10 +37,9 @@ async function withClashes(stays: StayView[], today: IsoDate): Promise<StayView[
   const blocks = data as BlockRow[];
   return stays.map((s) => {
     if (!open.includes(s)) return s;
-    const stay = { checkIn: s.checkIn as IsoDate, checkOut: s.checkOut as IsoDate };
     const clashes = blocks.filter((b) => b.destination === s.destination && b.source !== 'staff'
-      && overlaps(stay, { checkIn: b.check_in as IsoDate, checkOut: b.check_out as IsoDate }))
-      .map((b) => `${channelName[b.source as keyof typeof channelName]}, ${formatShort(b.check_in as IsoDate)} to ${formatShort(b.check_out as IsoDate)}`);
+      && overlaps(s, { checkIn: b.check_in, checkOut: b.check_out }))
+      .map((b) => `${channelName[b.source as keyof typeof channelName]}, ${formatShort(b.check_in)} to ${formatShort(b.check_out)}`);
     return clashes.length ? { ...s, clashes } : s;
   });
 }
@@ -68,7 +67,7 @@ export type CalendarEntry = {
   checkIn: string; checkOut: string; label: string; removable: boolean;
 };
 
-/** everything that takes a Destination's nights, from 30 days ago to 13 months ahead */
+/** everything that takes a Destination's nights, from 30 days ago on */
 export async function calendarFor(destination: string, now = new Date()): Promise<CalendarEntry[]> {
   const today = manilaToday(now);
   const db = adminClient();

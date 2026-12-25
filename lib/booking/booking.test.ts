@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { manilaToday, parseIsoDate, type IsoDate } from './dates';
 import { emitIcal, parseIcal } from './ical';
 import {
-  effectiveStatus, estimatedTotal, holdUntil, idDeleteAfter, lastCheckOutAfter, nightsList, nightsOf, overlaps, stayProblem,
+  effectiveStatus, estimatedTotal, idDeleteAfter, lastCheckOutAfter, nightsList, nightsOf, overlaps, stayProblem,
 } from './rules';
 
 const d = (s: string) => parseIsoDate(s) as IsoDate;
@@ -51,15 +51,15 @@ describe('what a guest may ask for', () => {
 });
 
 describe('the life of a request', () => {
-  const created = new Date('2026-03-01T10:00:00Z');
-  it('holds its nights for 24 hours, then counts as expired', () => {
-    const r = { status: 'requested' as const, holdUntil: holdUntil(created) };
+  const holdUntil = new Date('2026-03-02T10:00:00Z');
+  it('holds its nights until its hold runs out, then counts as expired', () => {
+    const r = { status: 'requested' as const, holdUntil };
     expect(effectiveStatus(r, new Date('2026-03-02T09:59:00Z'))).toBe('requested');
     expect(effectiveStatus(r, new Date('2026-03-02T10:00:00Z'))).toBe('expired');
     expect(effectiveStatus({ ...r, status: 'paid' }, new Date('2027-01-01'))).toBe('paid');
   });
   it('deletes Proof of identity 30 days after a stay, and a day after a request that ended', () => {
-    const base = { checkOut: d('2026-03-15'), holdUntil: holdUntil(created) };
+    const base = { checkOut: d('2026-03-15'), holdUntil };
     expect(idDeleteAfter({ ...base, status: 'requested', closedAt: null })).toBeNull();
     expect(idDeleteAfter({ ...base, status: 'paid', closedAt: null })?.toISOString()).toBe('2026-04-13T16:00:00.000Z');
     // accepted but not paid yet: the guest may still stay, so the ID is kept as for a stay, never forever

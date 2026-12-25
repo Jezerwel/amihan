@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { SiteShell } from '@/components/SiteShell';
 import { PlaceFinder } from '@/components/PlaceFinder';
-import { destinations, directChannelOn, lowestPrice, peso, placePath, site } from '@/lib/site';
+import { destinations, directChannelOn, lowestPrice, peso, placeData, site } from '@/lib/site';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
@@ -20,15 +20,7 @@ const structuredData = {
       itemListElement: destinations.map((p, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        item: {
-          '@type': p.kind === 'resort' ? 'Resort' : 'LodgingBusiness',
-          name: p.name,
-          address: { '@type': 'PostalAddress', addressLocality: p.city, addressCountry: 'PH' },
-          checkinTime: '14:00',
-          checkoutTime: '11:00',
-          url: `${site.url}${placePath(p)}`,
-          parentOrganization: { '@id': org['@id'] },
-        },
+        item: placeData(p),
       })),
     },
   ],

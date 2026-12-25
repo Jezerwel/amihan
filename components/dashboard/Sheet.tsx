@@ -1,23 +1,11 @@
 'use client';
 
-// A confirm-and-write panel: a centred dialog with a mouse, a bottom sheet you can swipe away on a phone (Vaul),
-// the same pattern as the place details (components/CondoDetails.tsx).
-import { useEffect, useState, type ReactNode } from 'react';
+// A confirm-and-write panel: a centred dialog with a mouse, a bottom sheet you can swipe away on a phone (Vaul).
+import type { ReactNode } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Drawer } from 'vaul';
+import { useMatch } from '@/lib/use-match';
 import { cn } from '@/lib/utils';
-
-function usePhone() {
-  const [phone, setPhone] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 639px)');
-    const set = () => setPhone(mq.matches);
-    set();
-    mq.addEventListener('change', set);
-    return () => mq.removeEventListener('change', set);
-  }, []);
-  return phone;
-}
 
 const overlay = 'dash-overlay fixed inset-0 z-50 bg-ink/50';
 const title = 'text-lg leading-tight font-semibold';
@@ -25,7 +13,7 @@ const title = 'text-lg leading-tight font-semibold';
 export function Sheet({ open, onOpenChange, title: heading, children }: {
   open: boolean; onOpenChange: (open: boolean) => void; title: string; children: ReactNode;
 }) {
-  const phone = usePhone();
+  const phone = useMatch('(max-width: 639px)');
   if (phone) {
     return (
       <Drawer.Root open={open} onOpenChange={onOpenChange} repositionInputs={false}>

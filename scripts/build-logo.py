@@ -78,7 +78,7 @@ def text_path(font_file, text, size, x, y, tracking=0.0):
 CINZEL = FONTS / 'cinzel-600.ttf'
 
 
-def stacked(gold, green, word, sub, name, bg=None):
+def stacked(gold, green, word, sub, name):
     """the full logo: the emblem, AMIHAN, and LUXURY ESTATE COLLECTION between two rules"""
     W = 900
     ex, ey, ew, eh = VB
@@ -95,9 +95,8 @@ def stacked(gold, green, word, sub, name, bg=None):
     parts.append(f'<rect fill="{sub}" x="{(W - w2) / 2 - gap - rule:.1f}" y="{y2 - 13:.1f}" width="{rule}" height="2"/>')
     parts.append(f'<rect fill="{sub}" x="{(W + w2) / 2 + gap:.1f}" y="{y2 - 13:.1f}" width="{rule}" height="2"/>')
     H = y2 + 24
-    back = f'<rect width="{W}" height="{H:.0f}" fill="{bg}"/>' if bg else ''
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H:.0f}" width="{W}" height="{H:.0f}" '
-           f'role="img" aria-label="Amihan Luxury Estate Collection">{GRAD}{back}' + '\n'.join(parts) + '</svg>\n')
+           f'role="img" aria-label="Amihan Luxury Estate Collection">{GRAD}' + '\n'.join(parts) + '</svg>\n')
     (OUT / name).write_text(svg, encoding='utf-8')
 
 

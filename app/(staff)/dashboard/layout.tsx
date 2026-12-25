@@ -16,7 +16,6 @@ export const metadata: Metadata = { title: 'Dashboard | Amihan', robots: { index
 export const viewport: Viewport = { themeColor: '#f3eee5', colorScheme: 'light' };
 
 function Emblem() {
-  // eslint-disable-next-line @next/next/no-img-element
   return <img src="/assets/brand/amihan-emblem.svg" alt="" width={24} height={24} className="size-6" />;
 }
 

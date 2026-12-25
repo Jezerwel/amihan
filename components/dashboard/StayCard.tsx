@@ -67,7 +67,6 @@ export function StayCard({ stay, placeName, defaultPayment, now }: {
             {stay.note && <div className="grid grid-cols-[64px_minmax(0,1fr)] gap-3"><dt className="text-muted-foreground">Note</dt><dd className="break-words whitespace-pre-line">{stay.note}</dd></div>}
           </dl>
         )}
-        {stay.closeReason && <p className="text-muted-foreground text-xs">Reason given: {stay.closeReason}</p>}
       </CardContent>
 
       <CardFooter className="flex-wrap gap-2 border-t px-4 pt-4 [.border-t]:pt-4">
@@ -89,7 +88,6 @@ export function StayCard({ stay, placeName, defaultPayment, now }: {
             </Button>
           </>
         )}
-        {stay.status === 'paid' && <Button variant="ghost" size="sm" onClick={() => open('cancel')}>Cancel stay</Button>}
       </CardFooter>
       {panels}
     </Card>
