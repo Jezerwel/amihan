@@ -92,7 +92,6 @@
 
 @layer base {
   * { @apply border-border outline-ring/50; }
-  .{ font-variant-numeric: tabular-nums; }
 }
 
 /* unlayered element rules stop at the dashboard; react-day-picker keeps its own stylesheet */
