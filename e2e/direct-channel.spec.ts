@@ -210,3 +210,50 @@ test('Staff see every channel on the calendar and block nights, on a phone', asy
   expect(left).toEqual([{ source: 'staff' }]);
   await ctx.close();
 });
+
+test('a failed action keeps what Staff typed, and a stay asked for long ago stays listed once cancelled', async ({ page }) => {
+  const asked = new Date(Date.now() - 40 * 86_400_000).toISOString();
+  const { error } = await db().from('stays').insert({
+    destination: PLACE, check_in: isoIn(60), check_out: isoIn(62), guests: 2, guest_name: 'Ana Cruz', email: 'ana.cruz@guest.test',
+    phone: '+63 917 000 0001', estimated_total: 9000, consent_at: asked, created_at: asked, hold_until: asked, status: 'paid', paid_at: asked,
+  });
+  expect(error).toBeNull();
+  await page.goto('/sign-in');
+  await clearMail();
+  await page.getByLabel('Email').fill(STAFF);
+  await page.getByRole('button', { name: 'Email me a sign-in link' }).click();
+  await page.goto(signInLink(await mailTo(STAFF, 'Sign in')));
+
+  await page.getByRole('row', { name: /Ana Cruz/ }).getByRole('button', { name: 'Cancel stay' }).click();
+  const sheet = page.getByRole('dialog', { name: "Cancel Ana Cruz's stay" });
+  await sheet.getByLabel(/Message to the guest/).fill('The roof needs repairs.');
+  await page.route('**/dashboard', (route) => (route.request().method() === 'POST' ? route.abort() : route.continue()));
+  await sheet.getByRole('button', { name: 'Cancel the stay' }).click();
+  await expect(page.getByText(/Something went wrong/)).toBeVisible();
+  await expect(sheet.getByLabel(/Message to the guest/)).toHaveValue('The roof needs repairs.');
+
+  await page.unroute('**/dashboard');
+  await sheet.getByRole('button', { name: 'Cancel the stay' }).click();
+  await expect(page.getByText(/^Cancelled\./)).toBeVisible();
+  await page.getByText('Closed in the last 30 days').click();
+  await expect(page.getByRole('table', { name: 'Closed in the last 30 days' })).toContainText('Ana Cruz');
+});
+
+test('an expiry warning that did not go out is sent at the next run', async ({ request }) => {
+  const sb = db();
+  const run = () => request.post('/api/jobs/housekeeping', { headers: { authorization: `Bearer ${process.env.CRON_SECRET}` } });
+  const { data: stay } = await sb.from('stays').insert({
+    destination: PLACE, check_in: isoIn(70), check_out: isoIn(72), guests: 2, guest_name: 'Liza Ramos', email: 'liza.ramos@guest.test',
+    phone: '+63 917 000 0002', estimated_total: 9000, consent_at: new Date().toISOString(),
+    created_at: new Date(Date.now() - 21 * 3_600_000).toISOString(), hold_until: new Date(Date.now() + 3 * 3_600_000).toISOString(),
+  }).select('id').single();
+  const warnedAt = async () => (await sb.from('stays').select('expiry_warned_at').eq('id', stay!.id).single()).data!.expiry_warned_at;
+
+  await sb.from('staff').delete().neq('email', ''); // no one to send it to
+  expect((await run()).status()).toBe(200);
+  expect(await warnedAt()).toBeNull();
+  execFileSync('node', ['scripts/add-staff.mjs', STAFF]);
+  expect((await run()).status()).toBe(200);
+  await mailTo(STAFF, 'Expires soon: Liza Ramos');
+  expect(await warnedAt()).not.toBeNull();
+});

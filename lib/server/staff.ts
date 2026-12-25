@@ -21,6 +21,7 @@ export async function requireStaff(): Promise<StaffMember> {
 }
 
 export async function staffEmails(): Promise<string[]> {
-  const { data } = await adminClient().from('staff').select('email');
+  const { data, error } = await adminClient().from('staff').select('email');
+  if (error) console.error('[staff] could not read who to email', error.message);
   return (data ?? []).map((r) => r.email);
 }

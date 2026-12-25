@@ -13,6 +13,8 @@ function smtp() {
     host,
     port: Number(process.env.SMTP_PORT ?? 465),
     secure: process.env.SMTP_SECURE !== 'false',
+    // a server that stops answering fails the email within seconds; the defaults wait up to 10 minutes
+    connectionTimeout: 10_000, greetingTimeout: 10_000, socketTimeout: 10_000,
     auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined,
   });
   return transport;

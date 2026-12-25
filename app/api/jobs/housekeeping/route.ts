@@ -5,5 +5,6 @@ export const maxDuration = 60;
 
 export async function POST(request: Request) {
   if (!isJobCall(request)) return new Response('Not found', { status: 404 });
-  return Response.json(await housekeeping());
+  const result = await housekeeping();
+  return Response.json(result, { status: result.failed.length ? 500 : 200 });
 }
