@@ -6,12 +6,13 @@ import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 import { srcSet, type Photo } from '@/lib/site';
 
 /**
- * A place's photographs. On a wide screen they sit side by side; below 760px they become an Embla carousel to swipe,
- * with previous and next buttons and a counter. Every frame has a fixed shape (site.css), so nothing moves on load.
+ * A place's photographs. Up to three sit side by side on a wide screen; below 760px, and for more than three at any
+ * width, they are an Embla carousel to swipe, with previous and next buttons and a counter. Every frame has a fixed shape (site.css), so nothing moves on load.
  */
 export function Gallery({ photos, label }: { photos: readonly Photo[]; label: string }) {
   const many = photos.length > 1;
-  const [viewport, embla] = useEmblaCarousel({ align: 'start', containScroll: 'trimSnaps', active: many, breakpoints: { '(min-width: 760px)': { active: false } } });
+  const wide = photos.length > 3;
+  const [viewport, embla] = useEmblaCarousel({ align: 'start', containScroll: 'keepSnaps', active: many, breakpoints: { '(min-width: 760px)': { active: wide } } });
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -31,15 +32,15 @@ export function Gallery({ photos, label }: { photos: readonly Photo[]; label: st
 
   // the ends stay focusable (aria-disabled, not disabled), so keyboard focus is never dropped on the last photograph
   return (
-    <div className="gallery" role="group" aria-label={label} data-count={photos.length}>
+    <div className="gallery" role="group" aria-label={label} data-count={photos.length} data-carousel={wide || undefined}>
       <div className="gallery__viewport" ref={viewport}>
         <div className="gallery__track">
           {photos.map((p, i) => (
             <figure key={`${p.id}-${i}`} className="gallery__slide">
               <img src={`/assets/img/photo-${p.id}-960.webp`} srcSet={srcSet(p)}
-                sizes={many ? `(max-width: 759px) calc(100vw - 32px), ${i === 0 ? 800 : 400}px` : '(max-width: 1295px) calc(100vw - 32px), 1200px'}
+                sizes={many ? `(max-width: 759px) calc(100vw - 32px), ${wide ? 720 : i === 0 ? 800 : 400}px` : '(max-width: 1295px) calc(100vw - 32px), 1200px'}
                 width={p.width} height={p.height} alt={p.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async"
-                draggable={false} data-source="stand-in" />
+                draggable={false} data-source={p.own ? undefined : 'stand-in'} />
             </figure>
           ))}
         </div>

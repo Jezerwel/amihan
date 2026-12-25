@@ -1,13 +1,13 @@
 // A place's page: its name and photographs, what it has, and a panel with the price and the way to book. On a phone
 // the price and the button stay at the bottom of the screen instead (BookBar).
-import { IconAirConditioning, IconBeach, IconCoffee, IconDesk, IconParking, IconPool, IconToolsKitchen2, IconWashMachine, IconWifi, type Icon } from '@tabler/icons-react';
+import { IconAirConditioning, IconBarbell, IconBeach, IconCoffee, IconDesk, IconParking, IconPool, IconToolsKitchen2, IconWashMachine, IconWifi, type Icon } from '@tabler/icons-react';
 import { HOLD_HOURS } from '@/lib/booking/rules';
 import { amenityLabel, directChannelOn, mapSearch, peso, photosOf, site, type Amenity, type Property } from '@/lib/site';
 import { factsLine } from '@/components/places';
 import { Gallery } from './Gallery';
 
 const amenityIcon: Record<Amenity, Icon> = {
-  wifi: IconWifi, aircon: IconAirConditioning, kitchen: IconToolsKitchen2, pool: IconPool, parking: IconParking,
+  wifi: IconWifi, aircon: IconAirConditioning, kitchen: IconToolsKitchen2, pool: IconPool, gym: IconBarbell, parking: IconParking,
   workspace: IconDesk, washer: IconWashMachine, beach: IconBeach, breakfast: IconCoffee,
 };
 

@@ -1,6 +1,6 @@
 // Amihan Luxury Estate Collection: the content in one place. The seven destinations and their names come from the
-// client's brand board (the names are not final). Districts, prices, sizes, amenities, summaries and every
-// photograph are stand-ins until the real listings arrive; replace each `airbnbUrl` and `bookingComUrl` (city searches for now) with the listing's own link.
+// client's brand board (the names are not final). Districts, prices, sizes, amenities, summaries and
+// photographs are stand-ins until the real listings arrive, except Boracay's district, summary and photographs; replace each `airbnbUrl` and `bookingComUrl` (city searches for now) with the listing's own link.
 
 export type Photo = {
   id: string;
@@ -10,9 +10,11 @@ export type Photo = {
   /** published widths of /assets/img/photo-<id>-<w>.webp; `full` is /assets/img/photo-<id>.webp */
   widths: readonly number[];
   full?: number;
+  /** the client's own photograph of the place, not a stand-in */
+  own?: true;
 };
 
-export type Amenity = 'wifi' | 'aircon' | 'kitchen' | 'pool' | 'parking' | 'workspace' | 'washer' | 'beach' | 'breakfast';
+export type Amenity = 'wifi' | 'aircon' | 'kitchen' | 'pool' | 'gym' | 'parking' | 'workspace' | 'washer' | 'beach' | 'breakfast';
 
 /** the island group a place is in, north to south */
 export type Island = 'Luzon' | 'Visayas' | 'Mindanao';
@@ -61,9 +63,22 @@ const antiqueBeach: Photo = { id: 'f167857107', alt: "A long pebble beach under 
 const culasiShore: Photo = { id: 'f89903251', alt: 'Outrigger boats on a dark sand shore in Antique, an island on the horizon', width: 960, height: 748, widths: [500, 960] };
 const iloiloPark: Photo = { id: 'f160639492', alt: 'Condominium towers along a street in Iloilo Business Park', width: 960, height: 720, widths: [500, 960] };
 const manilaSunset: Photo = { id: 'f89561115', alt: 'The towers of Bonifacio Global City and Makati at sunset', width: 1280, height: 732, widths: [500, 960], full: 1280 };
-const whiteBeach: Photo = { id: 'f64558458', alt: 'Palm trees on White Beach, Boracay, with sun loungers and the turquoise sea', width: 1280, height: 960, widths: [500, 960], full: 1280 };
-const seaViewBedroom: Photo = { id: 'f194508631', alt: 'A bedroom with a made double bed and a glass wall open to the sea', width: 1920, height: 1440, widths: [500, 960, 1280], full: 1920 };
 const davaoSkyline: Photo = { id: 'f148634125', alt: 'High-rise towers of Davao City against green hills under a clear sky', width: 1280, height: 960, widths: [500, 960], full: 1280 };
+
+// Boracay: the client's own photographs
+const own = (id: string, alt: string, width: number, height: number): Photo =>
+  ({ id, alt, width, height, widths: [500, 960], full: width > 960 ? width : undefined, own: true });
+const boracayBeach: Photo = { id: 'boracaybeach', alt: 'Three tall palms on a wide sand beach in Boracay, a green headland behind', width: 1920, height: 1437, widths: [500, 960], full: 1920, own: true };
+const boracayInside: readonly Photo[] = [
+  own('boracayliving', 'The living room: a long rattan sofa, a round low table and glass doors to the balcony', 1920, 1084),
+  own('boracaybedroom', 'The bedroom: a double bed with blue linen beside a wide window over green hills', 1920, 1280),
+  own('boracayroom', 'The living room seen from the dining table, with a TV and the balcony beyond', 1920, 1084),
+  own('boracaydining', 'A wooden dining table with four chairs by the front door', 1920, 1084),
+  own('boracaykitchen', 'The kitchen: a hob, a rice cooker, a tall fridge and a washing machine', 960, 640),
+  own('boracaybath', 'The bathroom: a stone basin, a wide mirror and a walk-in shower behind glass', 1920, 1084),
+  own('boracaypool', 'The shared pool at Ocean Garden Villas, with white loungers along both sides', 1339, 756),
+  own('boracaygym', 'The shared gym, with dumbbells, exercise bikes and a bench', 1339, 756),
+];
 
 /** every photograph of a place, the main one first */
 export const photosOf = (p: { photo: Photo; gallery?: readonly Photo[] }): readonly Photo[] => [p.photo, ...(p.gallery ?? [])];
@@ -115,14 +130,14 @@ export const destinations: readonly Property[] = [
   },
   {
     slug: 'coastal-coast', name: 'Coastal Coast Residence', kind: 'residence',
-    location: 'Boracay', district: 'Newcoast', city: 'Boracay', island: 'Visayas', mark: 'wave',
+    location: 'Boracay', district: 'Ocean Garden Villas, Newcoast', city: 'Boracay', island: 'Visayas', mark: 'wave',
     pricePerNight: 5200, layout: '1 bedroom', areaM2: 40, guests: 4,
-    summary: 'A one-bedroom in Newcoast with a queen bed, a sofa bed and the pool a floor down.',
-    amenities: ['wifi', 'aircon', 'kitchen', 'pool', 'beach'],
+    summary: 'A one-bedroom in Cluster B of Ocean Garden Villas, Newcoast, with a balcony, a full kitchen and a shared pool and gym.',
+    amenities: ['wifi', 'aircon', 'kitchen', 'washer', 'pool', 'gym', 'beach'],
     airbnbUrl: 'https://www.airbnb.com/s/Boracay--Philippines/homes',
     bookingComUrl: 'https://www.booking.com/searchresults.html?ss=Boracay%2C+Philippines',
-    photo: whiteBeach,
-    gallery: [seaViewBedroom, img('f104842288', 'A double bed with white linen between two lamps and an armchair', 960, 720)],
+    photo: boracayBeach,
+    gallery: boracayInside,
   },
   {
     slug: 'megaworld-naia', name: 'Megaworld Residence', kind: 'residence',
@@ -149,7 +164,7 @@ export const destinations: readonly Property[] = [
 ];
 
 export const amenityLabel: Record<Amenity, string> = {
-  wifi: 'Wi-Fi', aircon: 'Air conditioning', kitchen: 'Kitchen', pool: 'Shared pool', parking: 'Parking',
+  wifi: 'Wi-Fi', aircon: 'Air conditioning', kitchen: 'Kitchen', pool: 'Shared pool', gym: 'Shared gym', parking: 'Parking',
   workspace: 'Desk for work', washer: 'Washer', beach: 'On or near the beach', breakfast: 'Breakfast',
 };
 

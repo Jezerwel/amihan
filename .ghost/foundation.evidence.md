@@ -11,7 +11,8 @@ materials:
 
 Truth over polish. The seven names and locations come from the client's brand
 board and are not final. Every district, price, size, amenity list, summary and
-photograph is a stand-in until the client supplies the real one. Show only
+photograph is a stand-in until the client supplies the real one (Boracay's
+district, summary and photographs have arrived). Show only
 proof the group can back up; an honest gap reads better than an invented
 signal.
 
@@ -19,7 +20,7 @@ signal.
 
 - Stand-in content stays marked in markup (`data-assumed`, and
   `data-source="stand-in"` on photographs) and in `lib/site.ts`.
-- Every photograph is credited in `public/credits.html` and
+- Every stand-in photograph is credited in `public/credits.html` and
   `public/assets/img/credits.json`, and the footer links to the credits.
 - Content comes from `lib/site.ts`; components do not hard-code place facts.
 - Structured data carries only facts the client has given (names, cities,

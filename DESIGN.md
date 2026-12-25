@@ -51,7 +51,7 @@ The live values are in `app/(site)/site.css` (public pages) and `components/dash
 
 Nothing may move after it appears, on load or after input.
 
-- Every image has a width and height or a fixed aspect ratio (3:2 for cards, list rows and the phone gallery; 5:2 for the photographs across a wide place page).
+- Every image has a width and height or a fixed aspect ratio (3:2 for cards, list rows and the phone gallery; 5:2 for the photographs across a wide place page, side by side up to three and a carousel beyond that).
 - Widths never depend on the web font: use px measures, not `ch`.
 - Server and client render the same thing. The book calendar renders two months on the server and hides the second below 760 px with CSS.
 - Calendars use `fixedWeeks`, so a month is always six rows.

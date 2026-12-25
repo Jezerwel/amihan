@@ -59,7 +59,7 @@ Until `NEXT_PUBLIC_SUPABASE_URL` is set, the site runs as before: Airbnb is the 
 
 ## Still to supply
 
-- The real listings. The seven names and locations come from the client's brand board and are not final. Every district, price, size, amenity, summary and photograph is a stand-in.
+- The real listings. The seven names and locations come from the client's brand board and are not final. Every district, price, size, amenity, summary and photograph is a stand-in, except Boracay's district, summary and photographs. Boracay's price, size, guests and Wi-Fi are still to confirm.
 - Each place's own Airbnb listing URL (the links open an Airbnb search for the city until then), and the Booking.com URL of each place listed there.
 - The payment details in Dashboard > Settings > Payment message, and a legal review of the privacy notice and the cancellation terms.
 - The client's confirmation of the draft cancellation terms, house rules and About page (each shows a draft note and is hidden from search engines), with an urgent phone number, who runs Amihan and its business registration.

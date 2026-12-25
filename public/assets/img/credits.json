@@ -1,21 +1,6 @@
 {
   "photos": [
     {
-      "file": "photo-f104842288.webp",
-      "files": [
-        "photo-f104842288-500.webp",
-        "photo-f104842288-960.webp",
-        "photo-f104842288.webp"
-      ],
-      "id": "f104842288",
-      "alt": "Bed in hotel room 2",
-      "by": "Kurt Kaiser",
-      "licence": "CC0",
-      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "page": "https://commons.wikimedia.org/wiki/File:Bed_in_hotel_room_2.jpg",
-      "source": "Wikimedia Commons"
-    },
-    {
       "file": "photo-f160639492-960.webp",
       "files": [
         "photo-f160639492-500.webp",
@@ -105,22 +90,6 @@
       "source": "Wikimedia Commons"
     },
     {
-      "file": "photo-f194508631.webp",
-      "files": [
-        "photo-f194508631-500.webp",
-        "photo-f194508631-960.webp",
-        "photo-f194508631-1280.webp",
-        "photo-f194508631.webp"
-      ],
-      "id": "f194508631",
-      "alt": "Bedroom in Roxy Beach Apartment",
-      "by": "Cerevisae",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "page": "https://commons.wikimedia.org/wiki/File:Bedroom_in_Roxy_Beach_Apartment.jpg",
-      "source": "Wikimedia Commons"
-    },
-    {
       "file": "photo-f148634125.webp",
       "files": [
         "photo-f148634125-500.webp",
@@ -133,21 +102,6 @@
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "page": "https://commons.wikimedia.org/wiki/File:Davao_Bajada_skyline_(Davao_City;_04-22-2024).jpg",
-      "source": "Wikimedia Commons"
-    },
-    {
-      "file": "photo-f64558458.webp",
-      "files": [
-        "photo-f64558458-500.webp",
-        "photo-f64558458-960.webp",
-        "photo-f64558458.webp"
-      ],
-      "id": "f64558458",
-      "alt": "\"White Beach\" Boracay, Philippinen",
-      "by": "Grunderfam",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "page": "https://commons.wikimedia.org/wiki/File:%22White_Beach%22_Boracay,_Philippinen.jpg",
       "source": "Wikimedia Commons"
     },
     {
