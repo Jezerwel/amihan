@@ -50,7 +50,7 @@ export function PlaceNav({ places, first }: { places: { slug: string; name: stri
             here ? 'bg-sidebar-accent text-sidebar-accent-foreground font-medium' : 'text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
           )}>
             <span className={cn('size-2 shrink-0 rounded-full', here ? 'bg-primary' : 'bg-border')} aria-hidden />
-            <span className="truncate">{p.name}</span>
+            <span className="truncate" title={p.name}>{p.name}</span>
           </Link>
         );
       })}

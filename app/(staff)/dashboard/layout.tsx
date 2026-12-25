@@ -9,6 +9,7 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Crumb, PlaceNav, SideNav, TabBar } from '@/components/dashboard/DashboardNav';
 import { dashFaces } from '@/components/dashboard/fonts';
+import { whereOf } from '@/components/places';
 import { signOutAction } from './actions';
 import '@/components/dashboard/tailwind.css';
 
@@ -22,7 +23,7 @@ function Emblem() {
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
   if (!directChannelOn) notFound();
   const staff = await requireStaff();
-  const places = destinations.map((p) => ({ slug: p.slug, name: p.name }));
+  const places = destinations.map((p) => ({ slug: p.slug, name: `${p.name}, ${whereOf(p)}` })); // two pairs share a name
   const signOut = (
     <form action={signOutAction}>
       <Button type="submit" variant="ghost" size="icon" className="size-8" aria-label="Sign out" title="Sign out"><IconLogout /></Button>

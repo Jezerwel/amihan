@@ -82,6 +82,7 @@ export function CalendarBoard({ places, place, entries, today }: {
               numberOfMonths={2}
               fixedWeeks
               weekStartsOn={1}
+              today={toLocalDate(today)}
               defaultMonth={toLocalDate(today)}
               startMonth={toLocalDate(addDays(today, -31))}
               selected={from ? { from: toLocalDate(from), to: to ? toLocalDate(to) : undefined } : undefined}

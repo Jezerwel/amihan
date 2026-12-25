@@ -94,12 +94,12 @@ body:has(.dash-ui) { background: var(--background); color: var(--foreground); fo
 .dash-cal .rdp-caption_label { font-weight: 500; }
 .dash-cal .rdp-weekday { color: var(--muted-foreground); font-size: 14px; font-weight: 500; }
 .dash-cal .rdp-today:not(.rdp-outside) { color: var(--primary); font-weight: 600; }
-/* who has a night, in the five colours: Direct is the action colour, a request its tint, Airbnb ink, Booking.com an ink
-   tint, a staff block a dashed outline (no gradients) */
+/* who has a night, in the five colours: Direct is the action colour, a request its tint, Airbnb ink, Booking.com a
+   mid grey well apart from the request's tint, a staff block a dashed outline (no gradients) */
 .dash-cal .cal-direct .rdp-day_button, .cal-swatch--direct { background: var(--action); color: var(--ground); }
 .dash-cal .cal-requested .rdp-day_button, .cal-swatch--requested { background: color-mix(in oklab, var(--action) 18%, var(--ground)); color: var(--action); }
 .dash-cal .cal-airbnb .rdp-day_button, .cal-swatch--airbnb { background: var(--ink); color: var(--ground); }
-.dash-cal .cal-booking_com .rdp-day_button, .cal-swatch--booking_com { background: color-mix(in oklab, var(--ink) 18%, var(--ground)); color: var(--ink); }
+.dash-cal .cal-booking_com .rdp-day_button, .cal-swatch--booking_com { background: color-mix(in oklab, var(--ink) 40%, var(--ground)); color: var(--ink); }
 .dash-cal .cal-staff .rdp-day_button, .cal-swatch--staff { background: transparent; color: var(--ink); border: 1px dashed var(--ink); }
 .dash-cal .rdp-disabled:is(.cal-direct, .cal-requested, .cal-airbnb, .cal-booking_com, .cal-staff) { opacity: 1; }
 /* nights being chosen to block: an outline, so they never look like a Direct stay */

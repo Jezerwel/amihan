@@ -1,6 +1,7 @@
 'use client';
 
-// Paid stays coming up, and stays closed in the last 30 days: one row each, a table with a mouse, a list on a phone.
+// Paid stays coming up, and stays closed in the last 30 days: one row each, a table where all its
+// columns fit, a list on anything narrower.
 import { IconId, IconMail, IconPhone } from '@tabler/icons-react';
 import { daysBetween, formatShort, type IsoDate } from '@/lib/booking/dates';
 import { peso } from '@/lib/site';
@@ -36,7 +37,7 @@ function Reach({ stay }: { stay: StayView }) {
 function Guest({ stay }: { stay: StayView }) {
   return (
     <div className="flex min-w-0 flex-col">
-      <span className="truncate text-sm font-medium">{stay.guestName}</span>
+      <span className="text-sm font-medium break-words">{stay.guestName}</span>
       <span className="text-muted-foreground text-xs tabular-nums">{stay.ref}</span>
     </div>
   );
@@ -55,14 +56,14 @@ function WideRow(row: Row) {
   const d = dates(stay);
   return (
     <TableRow>
-      <TableCell className="py-3 pl-4"><Guest stay={stay} /></TableCell>
-      <TableCell className="max-w-56 truncate">{placeName}</TableCell>
-      <TableCell><span className="text-xs tabular-nums">{d.range}</span><span className="text-muted-foreground text-xs"> · {d.nights}</span></TableCell>
+      <TableCell className="max-w-48 py-3 pl-4 whitespace-normal"><Guest stay={stay} /></TableCell>
+      <TableCell className="max-w-48 whitespace-normal">{placeName}</TableCell>
+      <TableCell className="text-xs"><span className="block tabular-nums">{d.range}</span><span className="text-muted-foreground">{d.nights}</span></TableCell>
       <TableCell className="text-right tabular-nums">{peso(stay.estimatedTotal)}</TableCell>
       <TableCell>
         <div className="flex flex-col items-start gap-1">
           <StatusBadge status={stay.status} />
-          {stay.clashes.length > 0 && <span className="text-destructive text-xs">Shares nights with another channel</span>}
+          {stay.clashes.length > 0 && <span className="text-destructive max-w-36 text-xs whitespace-normal">Shares nights with another channel</span>}
           {stay.closeReason && <span className="text-muted-foreground max-w-48 truncate text-xs" title={stay.closeReason}>{stay.closeReason}</span>}
         </div>
       </TableCell>
@@ -97,7 +98,7 @@ function NarrowRow(row: Row) {
 export function StayTable({ rows, label }: { rows: Row[]; label: string }) {
   return (
     <>
-      <div className="hidden md:block">
+      <div className="hidden xl:block">
         <Table aria-label={label}>
           <TableHeader>
             <TableRow className="hover:bg-transparent">
@@ -108,7 +109,7 @@ export function StayTable({ rows, label }: { rows: Row[]; label: string }) {
           <TableBody>{rows.map((r) => <WideRow key={r.stay.id} {...r} />)}</TableBody>
         </Table>
       </div>
-      <ul className="divide-y md:hidden" aria-label={label}>{rows.map((r) => <NarrowRow key={r.stay.id} {...r} />)}</ul>
+      <ul className="divide-y xl:hidden" aria-label={label}>{rows.map((r) => <NarrowRow key={r.stay.id} {...r} />)}</ul>
     </>
   );
 }
