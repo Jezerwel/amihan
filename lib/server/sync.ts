@@ -14,12 +14,27 @@ async function fetchFeed(url: string): Promise<string> {
   return text;
 }
 
+type FeedLinks = { destination: string; airbnb_ical_url: string | null; booking_com_ical_url: string | null };
+
+/** frees the nights that were read from a calendar link which is no longer there. A failure is only logged: the next
+ *  sync tries again. */
+export async function freeUnlinkedNights(rows: FeedLinks[]) {
+  const unlinked = rows.flatMap((r) => [
+    ...(r.airbnb_ical_url ? [] : [`and(destination.eq.${r.destination},source.eq.airbnb)`]),
+    ...(r.booking_com_ical_url ? [] : [`and(destination.eq.${r.destination},source.eq.booking_com)`]),
+  ]);
+  if (!unlinked.length) return;
+  const { error } = await adminClient().from('blocks').delete().or(unlinked.join(','));
+  if (error) console.error('[sync] could not free unlinked nights', error.message);
+}
+
 /** reads every configured channel feed and replaces that channel's blocks. A feed that fails keeps its old blocks:
  *  an outage must never free nights that are taken. */
 export async function syncCalendars(now = new Date()): Promise<SyncResult[]> {
   const db = adminClient();
   const { data, error } = await db.from('destination_settings').select('destination, airbnb_ical_url, booking_com_ical_url');
   if (error) throw error;
+  await freeUnlinkedNights(data);
   const today = manilaToday(now);
   const jobs = data.flatMap((row) =>
     ([['airbnb', row.airbnb_ical_url], ['booking_com', row.booking_com_ical_url]] as const)
@@ -31,12 +46,17 @@ export async function syncCalendars(now = new Date()): Promise<SyncResult[]> {
           if (e) throw new Error(e.message);
           return { destination: row.destination, source, ok: true, events: events.length };
         } catch (e) {
-          const message = e instanceof Error ? e.message : String(e);
-          await db.from('destination_settings').update({ last_sync_error: `${source === 'airbnb' ? 'Airbnb' : 'Booking.com'}: ${message}` })
-            .eq('destination', row.destination);
-          return { destination: row.destination, source, ok: false, error: message };
+          return { destination: row.destination, source, ok: false, error: e instanceof Error ? e.message : String(e) };
         }
       }),
   );
-  return Promise.all(jobs);
+  const results = await Promise.all(jobs);
+  // written once every channel is read: a channel that worked clears the place's error, also the other channel's
+  await Promise.all(data.map(async ({ destination }) => {
+    const failed = results.filter((r) => r.destination === destination && !r.ok);
+    if (!failed.length) return;
+    const last_sync_error = failed.map((r) => `${r.source === 'airbnb' ? 'Airbnb' : 'Booking.com'}: ${r.error}`).join('. ');
+    await db.from('destination_settings').update({ last_sync_error }).eq('destination', destination);
+  }));
+  return results;
 }

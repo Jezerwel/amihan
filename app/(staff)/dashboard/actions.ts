@@ -11,7 +11,7 @@ import { sendMail, siteUrl } from '@/lib/server/mail';
 import { deleteProofOfIdentity } from '@/lib/server/housekeeping';
 import { requireStaff } from '@/lib/server/staff';
 import { summaryOf, type StayRow } from '@/lib/server/stays';
-import { syncCalendars } from '@/lib/server/sync';
+import { freeUnlinkedNights, syncCalendars } from '@/lib/server/sync';
 import { adminClient, sessionClient } from '@/lib/server/supabase';
 
 export type ActionResult = { ok: boolean; message: string };
@@ -119,9 +119,10 @@ export async function saveFeeds(destination: string, airbnb: string, bookingCom:
   if (!destinationBySlug(destination)) return no('Unknown place.');
   const a = icalUrl.safeParse(airbnb.trim()), b = icalUrl.safeParse(bookingCom.trim());
   if (!a.success || !b.success) return no('Use the https:// calendar links that Airbnb and Booking.com give you.');
-  const { error } = await adminClient().from('destination_settings')
-    .update({ airbnb_ical_url: a.data || null, booking_com_ical_url: b.data || null, last_sync_error: null }).eq('destination', destination);
+  const links = { airbnb_ical_url: a.data || null, booking_com_ical_url: b.data || null };
+  const { error } = await adminClient().from('destination_settings').update({ ...links, last_sync_error: null }).eq('destination', destination);
   if (error) return no('Could not save the links.');
+  await freeUnlinkedNights([{ destination, ...links }]);
   revalidatePath('/dashboard', 'layout');
   return ok('Saved. Sync now to read them.');
 }
