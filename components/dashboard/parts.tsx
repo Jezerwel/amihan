@@ -1,6 +1,5 @@
 // Small pieces the dashboard screens share: a stay's state, the time left on a request, a section head, an empty list.
 import type { ReactNode } from 'react';
-import { IconClock } from '@tabler/icons-react';
 import { cn } from '@/lib/utils';
 import { statusLabel } from '@/lib/booking/rules';
 import type { StayView } from '@/lib/server/dashboard';
@@ -28,12 +27,12 @@ export function StatusBadge({ status, className }: { status: StayView['status'];
   );
 }
 
-/** the time left to answer a request; in the error colour under 4 hours */
-export function HoldTimer({ stay, now, className }: { stay: StayView; now: number; className?: string }) {
+/** the time left to answer a request; in the error colour under 4 hours. A wide list has a "Time left" column head. */
+export function HoldTimer({ stay, now }: { stay: StayView; now: number }) {
   const urgent = new Date(stay.holdUntil).getTime() - now < 4 * 3_600_000;
   return (
-    <span className={cn('flex items-center gap-1 text-xs whitespace-nowrap tabular-nums', urgent ? 'text-destructive' : 'text-muted-foreground', className)}>
-      <IconClock className="size-4" aria-hidden />Expires in {timeLeft(stay.holdUntil, now)}
+    <span className={cn('whitespace-nowrap tabular-nums', urgent ? 'text-destructive font-medium' : 'text-muted-foreground')}>
+      {timeLeft(stay.holdUntil, now)}<span className="xl:sr-only"> left</span>
     </span>
   );
 }

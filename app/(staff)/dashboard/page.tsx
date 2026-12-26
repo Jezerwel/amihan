@@ -6,7 +6,7 @@ import { whereOf } from '@/components/places';
 import { requireStaff } from '@/lib/server/staff';
 import { Card } from '@/components/ui/card';
 import { Empty, PageHead, SectionHead } from '@/components/dashboard/parts';
-import { StayCard } from '@/components/dashboard/StayCard';
+import { StayRows } from '@/components/dashboard/StayRow';
 import { StayTable } from '@/components/dashboard/StayTable';
 
 const placeName = (slug: string) => {
@@ -14,20 +14,17 @@ const placeName = (slug: string) => {
   return p ? `${p.name}, ${whereOf(p)}` : slug;
 };
 
-function Cards({ id, title, note, empty, stays, payment, now }: { id: string; title: string; note: string; empty: string; stays: StayView[]; payment: string; now: number }) {
+const rows = (stays: StayView[], payment: string) => stays.map((s) => ({ stay: s, placeName: placeName(s.destination), defaultPayment: payment }));
+
+function ToAnswer({ id, title, note, empty, stays, payment, now }: { id: string; title: string; note: string; empty: string; stays: StayView[]; payment: string; now: number }) {
   return (
     <section className="flex flex-col gap-3" aria-labelledby={id}>
       <SectionHead id={id} title={title} note={stays.length ? note : undefined} />
-      {stays.length ? (
-        <div className="grid items-start gap-3 xl:grid-cols-2">
-          {stays.map((s) => <StayCard key={s.id} stay={s} placeName={placeName(s.destination)} defaultPayment={payment} now={now} />)}
-        </div>
-      ) : <Empty>{empty}</Empty>}
+      {stays.length ? <StayRows rows={rows(stays, payment)} label={title} now={now} /> : <Empty>{empty}</Empty>}
     </section>
   );
 }
 
-const rows = (stays: StayView[], payment: string) => stays.map((s) => ({ stay: s, placeName: placeName(s.destination), defaultPayment: payment }));
 /** "28 stays, ₱350,600": how many, and the money they add up to */
 const countAndSum = (stays: StayView[]) => `${stays.length} ${stays.length === 1 ? 'stay' : 'stays'}, ${peso(stays.reduce((t, s) => t + s.estimatedTotal, 0))}`;
 
@@ -44,8 +41,8 @@ export default async function RequestsPage() {
     <div className="flex flex-col gap-8">
       <PageHead title="Requests" />
 
-      <Cards id="h-waiting" title="Waiting for you" note={String(waiting.length)} empty="No requests are waiting." stays={waiting} payment={payment} now={t} />
-      <Cards id="h-awaiting" title="Awaiting payment" note={countAndSum(awaiting)} empty="No accepted stays are waiting for payment." stays={awaiting} payment={payment} now={t} />
+      <ToAnswer id="h-waiting" title="Waiting for you" note={String(waiting.length)} empty="No requests are waiting." stays={waiting} payment={payment} now={t} />
+      <ToAnswer id="h-awaiting" title="Awaiting payment" note={countAndSum(awaiting)} empty="No accepted stays are waiting for payment." stays={awaiting} payment={payment} now={t} />
 
       <section className="flex flex-col gap-3" aria-labelledby="h-upcoming">
         <SectionHead id="h-upcoming" title="Coming up" note={upcoming.length ? countAndSum(upcoming) : undefined} />

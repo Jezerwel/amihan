@@ -1,6 +1,6 @@
 'use client';
 
-// What Staff can do to a direct stay: accept, decline, mark paid, cancel. The cards and the table rows share it.
+// What Staff can do to a direct stay: accept, decline, mark paid, cancel. The rows to answer and the tables share it.
 import { useState } from 'react';
 import { IconAlertTriangle } from '@tabler/icons-react';
 import { acceptRequest, cancelStay, declineRequest, markPaid } from '@/app/(staff)/dashboard/actions';

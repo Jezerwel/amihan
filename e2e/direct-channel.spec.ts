@@ -146,7 +146,9 @@ test('Staff sign in by email link, accept, mark paid and decline', async ({ page
   await expect(page).toHaveURL(/\/dashboard$/);
 
   const card = page.locator('.stay', { hasText: 'Maria Santos' });
-  await expect(card).toContainText('Expires in');
+  await expect(card).toContainText(/\d+ h \d+ min left/);
+  // one line until it is opened: then the ways to reach the guest, their ID and the answers
+  await card.locator('summary').click();
   await expect(card.getByRole('link', { name: 'View ID' })).toBeVisible();
   await page.screenshot({ path: `${SHOTS}/desktop-1-requests.png`, fullPage: true });
 
@@ -160,6 +162,7 @@ test('Staff sign in by email link, accept, mark paid and decline', async ({ page
   expect(accepted.Text).toContain('GCash');
 
   const owed = page.locator('section', { has: page.getByRole('heading', { name: /Awaiting payment/ }) }).locator('.stay', { hasText: 'Maria Santos' });
+  await owed.locator('summary').click();
   await owed.getByRole('button', { name: 'Mark paid' }).click();
   await expect(page.locator('section', { has: page.getByRole('heading', { name: /Coming up/ }) })).toContainText('Maria Santos');
 
@@ -177,7 +180,9 @@ test('Staff sign in by email link, accept, mark paid and decline', async ({ page
     p_estimated_total: 9000, p_id_path: idPath,
   });
   await page.reload();
-  await page.locator('.stay', { hasText: 'Jose Reyes' }).getByRole('button', { name: 'Decline' }).click();
+  const jose = page.locator('.stay', { hasText: 'Jose Reyes' });
+  await jose.locator('summary').click();
+  await jose.getByRole('button', { name: 'Decline' }).click();
   await page.getByRole('dialog', { name: 'Decline Jose Reyes' }).getByRole('button', { name: 'Decline' }).click();
   await expect(page.getByText(/Declined\. We told Jose Reyes/)).toBeVisible();
   const { data: declined } = await sb.from('stays').select('id_path, id_deleted_at').eq('id', other!.id).single();

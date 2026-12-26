@@ -3,7 +3,7 @@ for: 'Staff-only screens behind sign-in: the Dashboard''s requests, calendar and
 materials:
   - app/(staff)/dashboard/layout.tsx
   - components/dashboard/tailwind.css
-  - components/dashboard/StayCard.tsx
+  - components/dashboard/StayRow.tsx
   - components/dashboard/CalendarBoard.tsx
 ---
 
@@ -14,14 +14,17 @@ comes from its stylesheet and is provisional until the client confirms it.
 
 ## Usage
 
-What bends here: each booking request or reservation is a card (a hairline edge), because Staff act on many at once; and each card may carry its
-own filled action. What does not bend: the colour and error
-rules in `DESIGN.md`.
+What bends here: each booking request or accepted stay is one row that opens in
+place, because Staff scan many and act on one at a time; and each open row may
+carry its own filled action. What does not bend: the colour and error rules in
+`DESIGN.md`.
 
 ## Rules
 
 - Cards are one surface level; nothing nests inside a card as another card.
-- One filled action per card (accept); the other actions step down to outline
+- A closed row says who, where, when, how much and the time left, and any
+  double booking. The rest waits until it is opened.
+- One filled action per open row (accept); the other actions step down to outline
   or ghost buttons.
 - The expiry clock is muted and turns to the error colour when urgent; its
   words say the time left, never colour alone.
