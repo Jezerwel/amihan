@@ -1,13 +1,13 @@
 'use client';
 
 // One place's nights across every Channel, and Staff blocks. Pick nights on the calendar to block them.
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { DayPicker } from 'react-day-picker';
 import 'react-day-picker/style.css';
 import { IconChevronDown } from '@tabler/icons-react';
 import { addBlock, removeBlock } from '@/app/(staff)/dashboard/actions';
-import { addDays, daysBetween, formatShort, fromLocalDate, toLocalDate, type IsoDate } from '@/lib/booking/dates';
+import { addDays, daysBetween, formatDate, formatShort, fromLocalDate, toLocalDate, type IsoDate } from '@/lib/booking/dates';
 import type { CalendarEntry } from '@/lib/server/dashboard';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -15,7 +15,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { SectionHead } from './parts';
+import { Empty, SectionHead } from './parts';
+import { useShowAll } from './show-all';
 import { useAction } from './use-action';
 
 const KINDS: { kind: CalendarEntry['kind']; label: string }[] = [
@@ -27,7 +28,7 @@ const KINDS: { kind: CalendarEntry['kind']; label: string }[] = [
 ];
 const kindLabel = Object.fromEntries(KINDS.map(({ kind, label }) => [kind, label])) as Record<CalendarEntry['kind'], string>;
 
-const Swatch = ({ kind }: { kind: CalendarEntry['kind'] }) => <i className={cn('inline-block size-3 shrink-0 rounded-[3px]', `cal-swatch--${kind}`)} aria-hidden />;
+const Swatch = ({ kind }: { kind: CalendarEntry['kind'] }) => <i className={cn('inline-block size-3 shrink-0 rounded-sm', `cal-swatch--${kind}`)} aria-hidden />;
 
 export function CalendarBoard({ places, place, entries, today }: {
   places: { slug: string; label: string }[]; place: string; entries: CalendarEntry[]; today: IsoDate;
@@ -37,6 +38,9 @@ export function CalendarBoard({ places, place, entries, today }: {
   const [to, setTo] = useState<IsoDate>();
   const [note, setNote] = useState('');
   const { pending, run } = useAction();
+  // the field shows the chosen place at once, while its calendar loads
+  const [chosen, setChosen] = useState(place);
+  const [loading, load] = useTransition();
   const clear = () => { setFrom(undefined); setTo(undefined); };
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
@@ -51,7 +55,8 @@ export function CalendarBoard({ places, place, entries, today }: {
     KINDS.map(({ kind }) => [kind, (date: Date) => byNight.get(fromLocalDate(date))?.kind === kind]),
   );
 
-  const upcoming = entries.filter((e) => e.checkOut > today);
+  const list = entries.filter((e) => e.checkOut > today);
+  const { shown, more } = useShowAll(list);
   // a block is chosen by its first and last night; it ends the morning after the last night
   const lastNight = to ?? from;
   const count = from && lastNight ? daysBetween(from, lastNight) + 1 : 0;
@@ -61,11 +66,12 @@ export function CalendarBoard({ places, place, entries, today }: {
       <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
         <Card className="gap-4 py-4">
           <CardHeader className="flex flex-wrap items-center gap-3 px-4">
-            <div className="relative w-full max-w-sm">
+            <div className="relative w-full lg:hidden">
               <label htmlFor="cal-place" className="sr-only">Place</label>
-              <select id="cal-place" value={place} onChange={(e) => router.push(`/dashboard/calendar?place=${e.target.value}`)}
+              <select id="cal-place" value={chosen} aria-busy={loading}
+                onChange={(e) => { const slug = e.target.value; setChosen(slug); load(() => router.push(`/dashboard/calendar?place=${slug}`)); }}
                 className={cn(
-                  'border-input h-9 w-full appearance-none rounded-md border bg-transparent pr-8 pl-3 text-sm font-medium outline-none',
+                  'border-input h-11 w-full appearance-none rounded-md border bg-transparent pr-8 pl-3 text-base font-medium outline-none',
                   'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
                 )}>
                 {places.map((p) => <option key={p.slug} value={p.slug}>{p.label}</option>)}
@@ -94,6 +100,13 @@ export function CalendarBoard({ places, place, entries, today }: {
               }}
               disabled={(date: Date) => byNight.has(fromLocalDate(date)) || fromLocalDate(date) < today}
               modifiers={modifiers}
+              labels={{
+                // the colour says who has a night; a screen reader hears it
+                labelDayButton: (date, m) => {
+                  const e = byNight.get(fromLocalDate(date));
+                  return `${m.today ? 'Today, ' : ''}${formatDate(fromLocalDate(date))}${m.selected ? ', chosen' : ''}${e ? `, ${kindLabel[e.kind]}` : ''}`;
+                },
+              }}
               modifiersClassNames={Object.fromEntries(KINDS.map(({ kind }) => [kind, `cal-${kind}`]))}
             />
           </CardContent>
@@ -105,7 +118,7 @@ export function CalendarBoard({ places, place, entries, today }: {
             <CardDescription className="text-xs">
               {lastNight
                 ? <><span className="text-foreground font-medium">{count} {count === 1 ? 'night' : 'nights'}</span>: {formatShort(from!)}{lastNight !== from ? ` to ${formatShort(lastNight)}` : ''}</>
-                : 'Tap the first and last free night.'}
+                : 'Choose the first and the last night on the calendar.'}
             </CardDescription>
           </CardHeader>
           {/* the form is always there and waits for nights, so choosing them moves nothing on the page */}
@@ -129,8 +142,8 @@ export function CalendarBoard({ places, place, entries, today }: {
       </div>
 
       <section className="flex flex-col gap-3" aria-labelledby="h-from-today">
-        <SectionHead id="h-from-today" title="From today" count={upcoming.length} />
-        {upcoming.length ? (
+        <SectionHead id="h-from-today" title="From today" note={list.length || undefined} />
+        {list.length ? (
           <Card className="gap-0 py-0">
             <Table>
               <TableHeader>
@@ -140,8 +153,8 @@ export function CalendarBoard({ places, place, entries, today }: {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {upcoming.map((e) => (
-                  <TableRow key={`${e.kind}-${e.id}`}>
+                {shown.map((e) => (
+                  <TableRow key={`${e.kind}-${e.id}`} className="h-12">
                     <TableCell className="pl-4 text-xs whitespace-nowrap tabular-nums">{formatShort(e.checkIn as IsoDate)} – {formatShort(e.checkOut as IsoDate)}</TableCell>
                     <TableCell>
                       <span className="inline-flex items-center gap-2 text-sm"><Swatch kind={e.kind} />{kindLabel[e.kind]}</span>
@@ -155,8 +168,9 @@ export function CalendarBoard({ places, place, entries, today }: {
                 ))}
               </TableBody>
             </Table>
+            {more}
           </Card>
-        ) : <p className="text-muted-foreground rounded-xl border border-dashed px-4 py-6 text-center text-sm">Every night is free.</p>}
+        ) : <Empty>Every night is free.</Empty>}
       </section>
     </div>
   );

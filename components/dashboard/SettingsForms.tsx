@@ -1,12 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { IconCheck, IconCopy, IconRefresh } from '@tabler/icons-react';
+import { IconCheck, IconChevronRight, IconCopy, IconRefresh } from '@tabler/icons-react';
 import { addStaff, removeStaff, savePaymentMessage, saveFeeds, syncNow } from '@/app/(staff)/dashboard/actions';
 import { cn } from '@/lib/utils';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -25,7 +24,7 @@ function CopyField({ id, value, label }: { id: string; value: string; label: str
   const [copied, setCopied] = useState(false);
   return (
     <div className="flex gap-2">
-      <Input id={id} readOnly value={value} aria-label={label} onFocus={(e) => e.currentTarget.select()} className="text-muted-foreground text-xs md:text-xs" />
+      <Input id={id} readOnly value={value} aria-label={label} onFocus={(e) => e.currentTarget.select()} className="text-muted-foreground" />
       <Button type="button" variant="outline" size="icon" className="shrink-0" aria-label={copied ? 'Copied' : `Copy ${label}`}
         onClick={async () => { await navigator.clipboard.writeText(value); setCopied(true); setTimeout(() => setCopied(false), 1600); }}>
         {copied ? <IconCheck aria-hidden /> : <IconCopy aria-hidden />}
@@ -41,64 +40,55 @@ export function FeedRow({ slug, label, airbnb, bookingCom, exportUrl, lastSynced
   const [a, setA] = useState(airbnb);
   const [b, setB] = useState(bookingCom);
   const dirty = a !== airbnb || b !== bookingCom;
+  const read = lastSynced && new Date(lastSynced).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Manila' });
   return (
-    <Card className="gap-4 py-4">
-      <form className="contents" onSubmit={(e) => { e.preventDefault(); run(() => saveFeeds(slug, a, b), () => { setA(a.trim()); setB(b.trim()); }); }}>
-        <CardHeader className="px-4">
-          <CardTitle className="text-sm">{label}</CardTitle>
-          <CardDescription className={cn('text-xs', error && 'text-destructive font-medium')}>
-            {error ?? (lastSynced ? `Read ${new Date(lastSynced).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Manila' })}` : 'Not read yet')}
-          </CardDescription>
-          {(error || lastSynced) && (
-            <CardAction>
-              <Badge variant="outline" className="gap-2 font-normal">
-                <span className={cn('size-2 rounded-full', error ? 'bg-destructive' : 'bg-primary')} aria-hidden />{error ? 'Error' : 'Connected'}
-              </Badge>
-            </CardAction>
-          )}
-        </CardHeader>
-        <CardContent className="grid gap-4 px-4">
-          <div className="grid gap-2">
-            <Label htmlFor={`a-${slug}`}>Airbnb calendar link</Label>
-            <Input id={`a-${slug}`} type="url" inputMode="url" placeholder="https://www.airbnb.com/calendar/ical/….ics" value={a} onChange={(e) => setA(e.target.value)} />
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor={`b-${slug}`}>Booking.com calendar link</Label>
-            <Input id={`b-${slug}`} type="url" inputMode="url" placeholder="https://ical.booking.com/v1/export?t=…" value={b} onChange={(e) => setB(e.target.value)} />
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor={`x-${slug}`}>Amihan link, to import on Airbnb and Booking.com</Label>
-            <CopyField id={`x-${slug}`} value={exportUrl} label={`Amihan calendar link for ${label}`} />
-          </div>
-        </CardContent>
-        {dirty && (
-          <CardFooter className="justify-end gap-2 border-t px-4 [.border-t]:pt-4">
-            <Button type="button" variant="ghost" size="sm" onClick={() => { setA(airbnb); setB(bookingCom); }}>Undo</Button>
-            <Button size="sm" disabled={pending}>{pending ? 'Saving…' : 'Save links'}</Button>
-          </CardFooter>
-        )}
+    // the links are set once: a place is one line until it is opened, or until one of its calendars cannot be read
+    <details className="group" open={!!error}>
+      <summary className="hover:bg-muted flex min-h-12 cursor-pointer list-none flex-wrap items-center gap-x-3 px-4 py-2 text-sm [&::-webkit-details-marker]:hidden">
+        <IconChevronRight className="text-muted-foreground size-4 shrink-0 group-open:rotate-90" aria-hidden />
+        <span className="font-medium">{label}</span>
+        <span className={cn('ml-auto', error ? 'text-destructive font-medium' : 'text-muted-foreground')}>
+          {error ?? (read ? `Read ${read}` : airbnb || bookingCom ? 'Not read yet' : 'No links yet')}
+        </span>
+      </summary>
+      <form className="grid gap-4 px-4 pt-2 pb-4 lg:grid-cols-2 lg:pl-11"
+        onSubmit={(e) => { e.preventDefault(); run(() => saveFeeds(slug, a, b), () => { setA(a.trim()); setB(b.trim()); }); }}>
+        <div className="grid content-start gap-2">
+          <Label htmlFor={`a-${slug}`}>Airbnb calendar link</Label>
+          <Input id={`a-${slug}`} type="url" inputMode="url" placeholder="https://www.airbnb.com/calendar/ical/….ics" value={a} onChange={(e) => setA(e.target.value)} />
+        </div>
+        <div className="grid content-start gap-2">
+          <Label htmlFor={`b-${slug}`}>Booking.com calendar link</Label>
+          <Input id={`b-${slug}`} type="url" inputMode="url" placeholder="https://ical.booking.com/v1/export?t=…" value={b} onChange={(e) => setB(e.target.value)} />
+        </div>
+        <div className="grid gap-2 lg:col-span-2">
+          <Label htmlFor={`x-${slug}`}>Amihan link, to import on Airbnb and Booking.com</Label>
+          <CopyField id={`x-${slug}`} value={exportUrl} label={`Amihan calendar link for ${label}`} />
+        </div>
+        <SaveRow className="lg:col-span-2" dirty={dirty} pending={pending} label="Save links" undo={() => { setA(airbnb); setB(bookingCom); }} />
       </form>
-    </Card>
+    </details>
   );
 }
 
-export function PaymentForm({ initial }: { initial: string }) {
+/** the end of a form: always there and waiting for a change, so typing moves nothing */
+function SaveRow({ dirty, pending, label, undo, className }: { dirty: boolean; pending: boolean; label: string; undo: () => void; className?: string }) {
+  return (
+    <div className={cn('flex justify-end gap-2', className)}>
+      <Button type="button" variant="ghost" className={cn(!dirty && 'invisible')} onClick={undo}>Undo</Button>
+      <Button disabled={pending || !dirty}>{pending ? 'Saving…' : label}</Button>
+    </div>
+  );
+}
+
+export function PaymentForm({ initial, labelledBy }: { initial: string; labelledBy: string }) {
   const { pending, run } = useAction();
   const [text, setText] = useState(initial);
   return (
-    <Card className="gap-4 py-4">
-      <form className="contents" onSubmit={(e) => { e.preventDefault(); run(() => savePaymentMessage(text), () => setText(text.trim())); }}>
-        <CardContent className="px-4">
-          <Textarea aria-label="Payment message" rows={10} value={text} onChange={(e) => setText(e.target.value)} className="field-sizing-fixed" />
-        </CardContent>
-        {text !== initial && (
-          <CardFooter className="justify-end gap-2 px-4">
-            <Button type="button" variant="ghost" size="sm" onClick={() => setText(initial)}>Undo</Button>
-            <Button size="sm" disabled={pending}>{pending ? 'Saving…' : 'Save message'}</Button>
-          </CardFooter>
-        )}
-      </form>
-    </Card>
+    <form className="grid max-w-3xl gap-3" onSubmit={(e) => { e.preventDefault(); run(() => savePaymentMessage(text), () => setText(text.trim())); }}>
+      <Textarea aria-labelledby={labelledBy} rows={10} value={text} onChange={(e) => setText(e.target.value)} className="field-sizing-fixed" />
+      <SaveRow dirty={text !== initial} pending={pending} label="Save message" undo={() => setText(initial)} />
+    </form>
   );
 }
 
@@ -106,13 +96,13 @@ export function StaffList({ staff, me }: { staff: { userId: string; email: strin
   const { pending, run } = useAction();
   const [email, setEmail] = useState('');
   return (
-    <Card className="gap-0 py-0">
+    <Card className="max-w-3xl gap-0 py-0">
       <ul className="divide-y">
         {staff.map((s) => (
           <li key={s.userId} className="flex min-h-14 items-center gap-3 px-4 py-2">
             <span className="min-w-0 flex-1 truncate text-sm">{s.email}</span>
             {s.userId === me
-              ? <Badge variant="secondary" className="font-normal">You</Badge>
+              ? <span className="text-muted-foreground px-3 text-sm">You</span>
               : <Button variant="ghost" size="sm" disabled={pending} onClick={() => run(() => removeStaff(s.userId))}>Remove</Button>}
           </li>
         ))}

@@ -1,11 +1,10 @@
-// Small pieces the dashboard screens share: a stay's state, the time left on a request, a figure card, a section head.
+// Small pieces the dashboard screens share: a stay's state, the time left on a request, a section head, an empty list.
 import type { ReactNode } from 'react';
 import { IconClock } from '@tabler/icons-react';
 import { cn } from '@/lib/utils';
 import { statusLabel } from '@/lib/booking/rules';
 import type { StayView } from '@/lib/server/dashboard';
 import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card';
 
 /** "5 h 20 min" until the hold runs out */
 export function timeLeft(until: string, now: number) {
@@ -39,29 +38,22 @@ export function HoldTimer({ stay, now, className }: { stay: StayView; now: numbe
   );
 }
 
-/** a figure and its label */
-export function StatCard({ label, value }: { label: string; value: string }) {
+/** a section's title, what it holds in a few words (a count, a sum) and an optional action on the right */
+export function SectionHead({ id, title, note, action }: { id: string; title: string; note?: ReactNode; action?: ReactNode }) {
   return (
-    <Card className="gap-2 py-4">
-      <CardHeader className="px-4"><CardDescription>{label}</CardDescription></CardHeader>
-      <CardContent className="px-4"><span className="text-2xl font-semibold tabular-nums">{value}</span></CardContent>
-    </Card>
-  );
-}
-
-/** a section's title, its count and an optional action on the right */
-export function SectionHead({ id, title, count, action }: { id: string; title: string; count?: number; action?: ReactNode }) {
-  return (
-    <div className="flex min-h-8 items-center gap-2">
-      <h2 id={id} className="text-sm font-medium">{title}</h2>
-      {count !== undefined && <Badge variant="secondary" className="tabular-nums">{count}</Badge>}
+    <div className="flex min-h-8 flex-wrap items-baseline gap-x-3">
+      <h2 id={id} className="text-lg font-semibold">{title}</h2>
+      {note !== undefined && <span className="text-muted-foreground text-sm tabular-nums">{note}</span>}
       {action && <div className="ml-auto">{action}</div>}
     </div>
   );
 }
 
+/** what a list says when it holds nothing */
+export const Empty = ({ children }: { children: ReactNode }) => <p className="text-muted-foreground text-sm">{children}</p>;
+
 /** a screen's title and its buttons */
-export function PageHead({ title, children }: { title: string; children?: ReactNode }) {
+export function PageHead({ title, children }: { title: ReactNode; children?: ReactNode }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <h1 className="text-2xl font-semibold">{title}</h1>

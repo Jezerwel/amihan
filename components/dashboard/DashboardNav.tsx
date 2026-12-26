@@ -1,7 +1,7 @@
 'use client';
 
-// The Dashboard's three screens: a sidebar with a mouse (with each place's calendar under them), a tab bar at the thumb
-// on a phone, and the screen's name in the header.
+// The Dashboard's three screens: a sidebar on a wide screen, a tab bar at the thumb on a phone.
+import { Fragment } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { IconCalendarEvent, IconInbox, IconSettings } from '@tabler/icons-react';
@@ -15,43 +15,35 @@ const items = [
 
 const isHere = (href: string, path: string) => (href === '/dashboard' ? path === href : path.startsWith(href));
 
-export function SideNav() {
+const row = (here: boolean) => cn(
+  'flex h-9 items-center gap-2 rounded-md px-2 text-sm transition-colors',
+  here ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
+);
+
+/** the three screens, with each place's calendar under Calendar */
+export function SideNav({ places }: { places: { slug: string; where: string }[] }) {
   const path = usePathname();
+  const place = useSearchParams().get('place') ?? places[0].slug;
   return (
-    <nav className="flex flex-col gap-1 px-2 py-2" aria-label="Dashboard">
+    <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-2 py-2" aria-label="Dashboard">
       {items.map(({ href, label, Icon }) => {
         const here = isHere(href, path);
+        const nested = href === '/dashboard/calendar';
         return (
-          <Link key={href} href={href} aria-current={here ? 'page' : undefined} className={cn(
-            'flex h-9 items-center gap-2 rounded-md px-2 text-sm transition-colors',
-            here ? 'bg-sidebar-accent text-sidebar-accent-foreground font-medium' : 'text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
-          )}>
-            <Icon className="size-4" aria-hidden />{label}
-          </Link>
-        );
-      })}
-    </nav>
-  );
-}
-
-/** each place's calendar; the open one is marked */
-export function PlaceNav({ places, first }: { places: { slug: string; name: string }[]; first: string }) {
-  const path = usePathname();
-  const place = useSearchParams().get('place');
-  const open = path.startsWith('/dashboard/calendar') ? (place ?? first) : null;
-  return (
-    <nav className="flex flex-col gap-1 px-2 py-3" aria-labelledby="dash-places">
-      <span id="dash-places" className="text-muted-foreground px-2 pb-1 text-xs font-medium">Calendars</span>
-      {places.map((p) => {
-        const here = open === p.slug;
-        return (
-          <Link key={p.slug} href={`/dashboard/calendar?place=${p.slug}`} aria-current={here ? 'page' : undefined} className={cn(
-            'flex h-8 items-center gap-2 rounded-md px-2 text-sm transition-colors',
-            here ? 'bg-sidebar-accent text-sidebar-accent-foreground font-medium' : 'text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
-          )}>
-            <span className={cn('size-2 shrink-0 rounded-full', here ? 'bg-primary' : 'bg-border')} aria-hidden />
-            <span className="truncate" title={p.name}>{p.name}</span>
-          </Link>
+          <Fragment key={href}>
+            {/* on a calendar the marked row is the place's own */}
+            <Link href={href} aria-current={here && !nested ? 'page' : undefined} className={cn(row(here && !nested), here && 'text-foreground')}>
+              <Icon className="size-4" aria-hidden />{label}
+            </Link>
+            {nested && places.map((p) => {
+              const open = here && place === p.slug;
+              return (
+                <Link key={p.slug} href={`/dashboard/calendar?place=${p.slug}`} aria-current={open ? 'page' : undefined} className={cn(row(open), 'pl-8')}>
+                  {p.where}
+                </Link>
+              );
+            })}
+          </Fragment>
         );
       })}
     </nav>
@@ -62,7 +54,7 @@ export function TabBar() {
   const path = usePathname();
   return (
     <nav aria-label="Dashboard" className={cn(
-      'bg-background/95 supports-[backdrop-filter]:bg-background/80 fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t backdrop-blur lg:hidden',
+      'bg-background fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t lg:hidden',
       'pb-[env(safe-area-inset-bottom,0px)]',
     )}>
       {items.map(({ href, label, Icon }) => {
@@ -77,16 +69,5 @@ export function TabBar() {
         );
       })}
     </nav>
-  );
-}
-
-export function Crumb() {
-  const path = usePathname();
-  const here = items.find(({ href }) => isHere(href, path))?.label ?? 'Dashboard';
-  return (
-    <p className="text-muted-foreground flex items-center gap-2 text-sm">
-      <span className="hidden sm:inline">Dashboard</span><span className="hidden sm:inline" aria-hidden>/</span>
-      <span className="text-foreground font-medium">{here}</span>
-    </p>
   );
 }

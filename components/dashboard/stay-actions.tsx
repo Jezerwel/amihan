@@ -21,7 +21,7 @@ const clashAdvice: Partial<Record<StayView['status'], string>> = {
 
 export function Clashes({ clashes, status }: { clashes: string[]; status: StayView['status'] }) {
   return (
-    <div role="note" className="flex gap-2 rounded-md border-destructive text-destructive border px-3 py-2 text-xs">
+    <div role="note" className="flex gap-2 rounded-md border border-destructive text-destructive px-3 py-2 text-xs">
       <IconAlertTriangle className="mt-px size-3.5 shrink-0" aria-hidden />
       <div className="flex flex-col gap-1">
         <p className="font-medium">Shares nights with {clashes.length === 1 ? 'a booking' : 'bookings'} on another channel. {clashAdvice[status]}</p>
@@ -47,8 +47,8 @@ export function useStayActions(stay: StayView, placeName: string, defaultPayment
       <Sheet open={panel === 'accept'} onOpenChange={close} title={`Accept ${stay.guestName}`}>
         <form className="grid gap-3" onSubmit={(e) => { e.preventDefault(); run(() => acceptRequest(stay.id, text), () => setPanel(null)); }}>
           <p className="text-muted-foreground text-sm">
-            {placeName}, {formatDate(stay.checkIn as IsoDate)} to {formatDate(stay.checkOut as IsoDate)}. The guest gets this message, then the
-            stay&rsquo;s details. They have 48 hours to pay.
+            {placeName}, {formatDate(stay.checkIn as IsoDate)} to {formatDate(stay.checkOut as IsoDate)}. We email the guest this message with
+            the stay&rsquo;s details.
           </p>
           {stay.clashes.length > 0 && <Clashes clashes={stay.clashes} status={stay.status} />}
           <Label htmlFor={`pm-${stay.id}`}>Payment message</Label>

@@ -9,9 +9,12 @@ import type { StayView } from '@/lib/server/dashboard';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { StatusBadge } from './parts';
+import { useShowAll } from './show-all';
 import { Clashes, useStayActions } from './stay-actions';
 
 type Row = { stay: StayView; placeName: string; defaultPayment: string };
+/** a list of paid stays does not say Paid on every row; the closed ones ended in different ways, so they say how */
+type RowProps = Row & { closed: boolean };
 
 const dates = (s: StayView) => {
   const n = daysBetween(s.checkIn as IsoDate, s.checkOut as IsoDate);
@@ -20,7 +23,7 @@ const dates = (s: StayView) => {
 
 /** mail, phone and ID as icon links, so a row stays one line */
 function Reach({ stay }: { stay: StayView }) {
-  const icon = 'text-muted-foreground hover:text-foreground hover:bg-accent inline-flex size-8 items-center justify-center rounded-md';
+  const icon = 'text-muted-foreground hover:text-foreground hover:bg-accent inline-flex size-8 pointer-coarse:size-11 items-center justify-center rounded-md';
   return (
     <span className="inline-flex">
       <a className={icon} href={`mailto:${stay.email}`} title={stay.email} aria-label={`Email ${stay.guestName}`}><IconMail className="size-4" /></a>
@@ -50,30 +53,31 @@ function useRow({ stay, placeName, defaultPayment }: Row) {
   return { cancel, panels };
 }
 
-function WideRow(row: Row) {
-  const { stay, placeName } = row;
+function WideRow(row: RowProps) {
+  const { stay, placeName, closed } = row;
   const { cancel, panels } = useRow(row);
   const d = dates(stay);
   return (
     <TableRow>
-      <TableCell className="max-w-48 py-3 pl-4 whitespace-normal"><Guest stay={stay} /></TableCell>
-      <TableCell className="max-w-48 whitespace-normal">{placeName}</TableCell>
-      <TableCell className="text-xs"><span className="block tabular-nums">{d.range}</span><span className="text-muted-foreground">{d.nights}</span></TableCell>
-      <TableCell className="text-right tabular-nums">{peso(stay.estimatedTotal)}</TableCell>
-      <TableCell>
-        <div className="flex flex-col items-start gap-1">
-          <StatusBadge status={stay.status} />
-          {stay.clashes.length > 0 && <span className="text-destructive max-w-36 text-xs whitespace-normal">Shares nights with another channel</span>}
-          {stay.closeReason && <span className="text-muted-foreground max-w-48 truncate text-xs" title={stay.closeReason}>{stay.closeReason}</span>}
-        </div>
+      <TableCell className="max-w-64 py-3 pl-4 whitespace-normal"><Guest stay={stay} /></TableCell>
+      <TableCell className="whitespace-normal">{placeName}</TableCell>
+      <TableCell className="text-xs"><span className="block tabular-nums">{d.range}</span><span className="text-muted-foreground">{d.nights}</span>
+        {stay.clashes.length > 0 && <span className="text-destructive block font-medium whitespace-normal">Also on {stay.clashes.join('; ')}</span>}
       </TableCell>
+      <TableCell className="text-right tabular-nums">{peso(stay.estimatedTotal)}</TableCell>
+      {closed && (
+        <TableCell className="pl-6 whitespace-normal">
+          <StatusBadge status={stay.status} />
+          {stay.closeReason && <span className="text-muted-foreground block pt-1 text-xs">{stay.closeReason}</span>}
+        </TableCell>
+      )}
       <TableCell className="pr-4"><div className="flex items-center justify-end gap-1"><Reach stay={stay} />{cancel}</div>{panels}</TableCell>
     </TableRow>
   );
 }
 
-function NarrowRow(row: Row) {
-  const { stay, placeName } = row;
+function NarrowRow(row: RowProps) {
+  const { stay, placeName, closed } = row;
   const { cancel, panels } = useRow(row);
   const d = dates(stay);
   return (
@@ -82,10 +86,10 @@ function NarrowRow(row: Row) {
         <div className="min-w-0 flex-1"><Guest stay={stay} /></div>
         <span className="text-sm tabular-nums">{peso(stay.estimatedTotal)}</span>
       </div>
-      <p className="text-muted-foreground truncate text-xs">{placeName}</p>
+      <p className="text-muted-foreground text-xs">{placeName}</p>
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs tabular-nums">{d.range} <span className="text-muted-foreground font-sans">· {d.nights}</span></span>
-        <StatusBadge status={stay.status} />
+        <span className="text-xs tabular-nums">{d.range} <span className="text-muted-foreground">· {d.nights}</span></span>
+        {closed && <StatusBadge status={stay.status} />}
       </div>
       {stay.clashes.length > 0 && <Clashes clashes={stay.clashes} status={stay.status} />}
       {stay.closeReason && <p className="text-muted-foreground text-xs">Reason given: {stay.closeReason}</p>}
@@ -95,7 +99,8 @@ function NarrowRow(row: Row) {
   );
 }
 
-export function StayTable({ rows, label }: { rows: Row[]; label: string }) {
+export function StayTable({ rows, label, closed = false }: { rows: Row[]; label: string; closed?: boolean }) {
+  const { shown, more } = useShowAll(rows);
   return (
     <>
       <div className="hidden xl:block">
@@ -103,13 +108,14 @@ export function StayTable({ rows, label }: { rows: Row[]; label: string }) {
           <TableHeader>
             <TableRow className="hover:bg-transparent">
               <TableHead className="pl-4">Guest</TableHead><TableHead>Place</TableHead><TableHead>Dates</TableHead>
-              <TableHead className="text-right">Total</TableHead><TableHead>Status</TableHead><TableHead className="pr-4 text-right">Contact</TableHead>
+              <TableHead className="text-right">Total</TableHead>{closed && <TableHead className="pl-6">Status</TableHead>}<TableHead className="pr-4 text-right">Contact</TableHead>
             </TableRow>
           </TableHeader>
-          <TableBody>{rows.map((r) => <WideRow key={r.stay.id} {...r} />)}</TableBody>
+          <TableBody>{shown.map((r) => <WideRow key={r.stay.id} {...r} closed={closed} />)}</TableBody>
         </Table>
       </div>
-      <ul className="divide-y xl:hidden" aria-label={label}>{rows.map((r) => <NarrowRow key={r.stay.id} {...r} />)}</ul>
+      <ul className="divide-y xl:hidden" aria-label={label}>{shown.map((r) => <NarrowRow key={r.stay.id} {...r} closed={closed} />)}</ul>
+      {more}
     </>
   );
 }
