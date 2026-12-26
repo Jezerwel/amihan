@@ -89,7 +89,7 @@ body:has(.dash-ui) { background: var(--background); color: var(--foreground); fo
 .dash-cal .rdp-root {
   --rdp-accent-color: var(--primary); --rdp-accent-background-color: color-mix(in oklab, var(--primary) 10%, var(--ground));
   --cell: clamp(40px, (100cqw - 32px) / 14, 48px);
-  --rdp-day-height: var(--cell); --rdp-day-width: var(--cell); --rdp-day_button-height: calc(var(--cell) - 2px); --rdp-day_button-width: calc(var(--cell) - 2px);
+  --rdp-nav-height: 44px; --rdp-nav_button-width: 44px; --rdp-nav_button-height: 44px; --rdp-day-height: var(--cell); --rdp-day-width: var(--cell); --rdp-day_button-height: calc(var(--cell) - 2px); --rdp-day_button-width: calc(var(--cell) - 2px);
   --rdp-day_button-border-radius: 8px; --rdp-months-gap: 2rem; font-size: 14px; font-variant-numeric: tabular-nums;
 }
 @container (max-width: 591px) { .dash-cal .rdp-root { --cell: clamp(40px, 100cqw / 7, 48px); } }

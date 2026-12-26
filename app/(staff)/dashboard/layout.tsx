@@ -52,7 +52,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
         <div className="flex min-w-0 flex-1 flex-col">
           {/* a phone has no sidebar: the same two links sit at the top of the page and scroll away with it */}
           <header className="flex h-[calc(3.5rem+env(safe-area-inset-top,0px))] items-center border-b pt-[env(safe-area-inset-top,0px)] pr-2 pl-4 lg:hidden">
-            <a href="/dashboard" className="flex items-center gap-2" aria-label="Amihan Dashboard"><Emblem /><span className="font-semibold">Amihan</span></a>
+            <a href="/dashboard" className="flex h-11 items-center gap-2" aria-label="Amihan Dashboard"><Emblem /><span className="font-semibold">Amihan</span></a>
             <div className="ml-auto flex">{openSite}{signOut}</div>
           </header>
           <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col p-4 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] lg:px-6 lg:py-8">{children}</main>
