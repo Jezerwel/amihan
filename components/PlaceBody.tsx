@@ -47,8 +47,8 @@ export function PlaceBody({ p }: { p: Property }) {
           <div className="panel__main"><Price p={p} /><BookButton p={p} /></div>
           {directChannelOn ? (
             <>
-              <p>Send a request for your nights. We hold them for {HOLD_HOURS} hours and reply by email. You pay only after we accept.</p>
-              <p>We ask for a photo of a government ID with your request, and delete it on a set schedule.</p>
+              <p>We hold your nights for {HOLD_HOURS} hours and reply by email. You pay only after we accept.</p>
+              <p>Please have a photo of a government ID ready.</p>
               <p>Also on {airbnb}{booking && <> and {booking}</>}.</p>
             </>
           ) : (

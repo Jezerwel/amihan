@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { SiteShell } from '@/components/SiteShell';
+import { whereOf } from '@/components/places';
 import { RequestForm } from '@/components/booking/RequestForm';
-import { destinationBySlug, directChannelOn } from '@/lib/site';
+import { destinationBySlug, directChannelOn, placePath } from '@/lib/site';
 import { manilaToday } from '@/lib/booking/dates';
 import { takenStays } from '@/lib/server/stays';
 
@@ -21,9 +22,9 @@ export default async function BookPage({ params }: Props) {
   const now = new Date();
   const taken = await takenStays(place.slug, now);
   return (
-    <SiteShell>
+    <SiteShell back={{ href: placePath(place), label: 'Back to the place' }}>
       <RequestForm
-        place={{ slug: place.slug, name: place.name, guests: place.guests, pricePerNight: place.pricePerNight, photo: place.photo }}
+        place={{ slug: place.slug, name: `${place.name}, ${whereOf(place)}`, guests: place.guests, pricePerNight: place.pricePerNight, photo: place.photo }}
         taken={taken}
         today={manilaToday(now)}
         turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ''}

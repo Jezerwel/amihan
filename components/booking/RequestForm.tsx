@@ -14,6 +14,7 @@ import { useMatch } from '@/lib/use-match';
 import { peso, srcSet, type Property } from '@/lib/site';
 import { submitRequest, type Field, type RequestResult } from '@/app/(site)/book/[slug]/actions';
 
+/** `name` says where the place is too: two pairs of places share a name */
 type PlaceForRequest = Pick<Property, 'slug' | 'name' | 'guests' | 'pricePerNight' | 'photo'>;
 
 const ARRIVALS = ['14:00 to 16:00', '16:00 to 18:00', '18:00 to 20:00', '20:00 to 22:00', 'After 22:00', 'Not sure yet'];
@@ -177,7 +178,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
 
   return (
     <div className="wrap book">
-      <h1>Request to book {place.name}</h1>
+      <h1>Request to book <span className="book__name">{place.name}</span></h1>
 
       <div className="book__grid">
         <form id="request-form" className="book__form" onSubmit={onSubmit} noValidate aria-busy={pending}>
@@ -185,6 +186,20 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
 
           <section className="book__section" aria-labelledby="h-dates">
             <h2 id="h-dates">Dates</h2>
+            <div className="book__hint" aria-live="polite">
+              {!checkIn && <p>Choose your check-in date.</p>}
+              {choosingOut && <p>Now choose your check-out date, up to {formatShort(limit)}.</p>}
+              {stay && (
+                <p>
+                  <strong>{nights} {nights === 1 ? 'night' : 'nights'}</strong>, {formatShort(stay.checkIn)} to {formatShort(stay.checkOut)}
+                </p>
+              )}
+              {checkIn && (
+                <button type="button" className="book__text-button" onClick={() => { setCheckIn(undefined); setCheckOut(undefined); }}>
+                  Clear dates
+                </button>
+              )}
+            </div>
             <div id="f-dates" tabIndex={-1} className="book__calendar" data-calendar-ready={ready} {...(errors.dates ? { 'aria-describedby': 'e-dates' } : {})}>
               <DayPicker
                 mode="range"
@@ -204,21 +219,12 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
                 }}
                 modifiers={{ taken: (date: Date) => takenNights.has(fromLocalDate(date)) }}
                 modifiersClassNames={{ taken: 'rdp-taken' }}
+                labels={{
+                  // the line through a taken night, in words for a screen reader
+                  labelDayButton: (date, m) =>
+                    `${m.today ? 'Today, ' : ''}${formatDate(fromLocalDate(date))}${m.selected ? ', chosen' : ''}${m.taken ? ', taken' : ''}`,
+                }}
               />
-            </div>
-            <div className="book__hint" aria-live="polite">
-              {!checkIn && <p>Choose your check-in date.</p>}
-              {choosingOut && <p>Now choose your check-out date, up to {formatShort(limit)}.</p>}
-              {stay && (
-                <p>
-                  <strong>{nights} {nights === 1 ? 'night' : 'nights'}</strong>, {formatShort(stay.checkIn)} to {formatShort(stay.checkOut)}
-                </p>
-              )}
-              {checkIn && (
-                <button type="button" className="book__text-button" onClick={() => { setCheckIn(undefined); setCheckOut(undefined); }}>
-                  Clear dates
-                </button>
-              )}
             </div>
             {errorText('dates')}
           </section>

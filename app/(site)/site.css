@@ -242,11 +242,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ------------------------------------------------------------------ the request page */
 .book { padding-block: var(--s6) calc(var(--s9) + env(safe-area-inset-bottom, 0px)); }
 @media (min-width: 1024px) { .book { padding-block-end: 0; } }
-.book h1 { max-width: 720px; }
+/* a narrow screen breaks the heading before the place's name, not inside it */
+.book__name { display: inline-block; }
 .book__grid { display: grid; gap: var(--s7); margin-top: var(--s6); }
 @media (min-width: 1024px) { .book__grid { grid-template-columns: minmax(0, 1fr) 360px; gap: var(--s8); align-items: start; } }
 .book__form { display: grid; min-width: 0; }
-.book__section { display: grid; gap: var(--s3); padding: var(--s6) 0; border-top: 1px solid var(--line); }
+/* less below than above: a section ends with its reserved error line */
+.book__section { display: grid; gap: var(--s3); padding: var(--s6) 0 var(--s2); border-top: 1px solid var(--line); }
 .book__section h2 { font-size: var(--t3); }
 .book__help { color: var(--muted); font-size: var(--t1); }
 /* every message has its line reserved, so an error never pushes the form down */
@@ -348,6 +350,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* a measure in px, not ch: ch is the width of the font's "0", so a ch measure changes when the web font arrives */
 .prose { padding-top: var(--s7); max-width: calc(720px + 2 * var(--gutter)); }
+/* an unexpected error */
+.sorry { padding-block: var(--s8); display: grid; gap: var(--s4); justify-items: start; }
 .prose h1 { margin-bottom: var(--s5); }
 .prose h2 { font-size: var(--t3); margin: var(--s6) 0 var(--s3); }
 .prose p + p, .prose ul + p, .prose p + ul { margin-top: var(--s3); }
