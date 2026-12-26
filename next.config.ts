@@ -5,9 +5,9 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   images: { unoptimized: true },
   turbopack: { root: __dirname },
-  // the photo credits are a plain file in public/; keep their clean URL
-  async rewrites() {
-    return [{ source: '/credits', destination: '/credits.html' }];
+  // the credits used to be a plain file at this address
+  async redirects() {
+    return [{ source: '/credits.html', destination: '/credits', permanent: true }];
   },
   experimental: {
     // a Booking request carries its Proof of identity: a photo (downscaled in the browser) or a PDF of up to 4 MB.

@@ -41,7 +41,7 @@ npm run e2e     # the whole Direct channel in Chrome (Playwright), against the l
 - `components/`: the public pages' parts, the request form (`booking/`) and the Dashboard (`dashboard/`).
 - `supabase/`: the database (`migrations/`), local settings (`config.jsonc`) and local seed.
 - `public/assets/`: the photographs (and each place's share image, built by `scripts/build-share-images.py`), the logos and icons. The public site's stylesheet is `app/(site)/site.css`.
-- `public/credits.html`: photo credits (Wikimedia Commons), served at `/credits`.
+- `public/assets/img/credits.json`: photo credits (Wikimedia Commons), shown at `/credits`.
 
 ## Production setup
 

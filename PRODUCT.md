@@ -47,7 +47,7 @@ Open decision (not confirmed by the client). What the repository shows: one grou
 ## Evidence on Hand
 
 - Seven destinations with names and locations from the brand board.
-- **Stand-ins, to be replaced:** every district, price, size, amenity list, summary and photograph, except Boracay's district (Ocean Garden Villas, Newcoast), summary and photographs, which are the client's. The other photographs are Wikimedia Commons stand-ins, credited in `public/credits.html` and `public/assets/img/credits.json`.
+- **Stand-ins, to be replaced:** every district, price, size, amenity list, summary and photograph, except Boracay's district (Ocean Garden Villas, Newcoast), summary and photographs, which are the client's. The other photographs are Wikimedia Commons stand-ins, credited in `public/assets/img/credits.json` and listed at `/credits`.
 - **Absent, never fabricate:** guest reviews, ratings, review counts, testimonials, guest numbers, awards, press and Superhost or other Airbnb badges. Add them only when real and, for quotes, with the guest's consent.
 
 ## Product Principles

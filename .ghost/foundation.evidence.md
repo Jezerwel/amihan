@@ -20,8 +20,8 @@ signal.
 
 - Stand-in content stays marked in markup (`data-assumed`, and
   `data-source="stand-in"` on photographs) and in `lib/site.ts`.
-- Every stand-in photograph is credited in `public/credits.html` and
-  `public/assets/img/credits.json`, and the footer links to the credits.
+- Every stand-in photograph is credited in `public/assets/img/credits.json`, which
+  `/credits` lists, and the footer links to the credits.
 - Content comes from `lib/site.ts`; components do not hard-code place facts.
 - Structured data carries only facts the client has given (names, cities,
   check-in times), never stand-in prices or photographs.
