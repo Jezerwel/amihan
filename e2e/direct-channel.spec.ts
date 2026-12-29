@@ -120,7 +120,9 @@ test('a refused request can be corrected and sent again', async ({ page }) => {
   // the connection drops: the first try after it returns goes through
   await page.context().setOffline(true);
   await send.click();
-  await expect(page.locator('.book__alert')).toContainText('We could not reach our server', { timeout: 20_000 });
+  await expect(page.locator('.book__alert')).toContainText('Check your email for a message from us', { timeout: 20_000 });
+  await expect(page.locator('.book__alert')).toBeFocused();
+  await expect(page.locator('.book__alert')).toBeInViewport();
   await page.context().setOffline(false);
   await send.click();
   await expect(page.getByRole('heading', { name: 'We have your request' })).toBeVisible({ timeout: 20_000 });

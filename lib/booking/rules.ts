@@ -63,6 +63,12 @@ export function lastCheckOutAfter(checkIn: IsoDate, taken: readonly Stay[], last
   return limit;
 }
 
+/** the nights that none of these places has free, each as a stay of one night */
+export function fullNights(takenByPlace: readonly (readonly Stay[])[]): Stay[] {
+  const [first = [], ...rest] = takenByPlace.map((stays) => stays.flatMap(nightsList));
+  return first.filter((d) => rest.every((nights) => nights.includes(d))).map((d) => ({ checkIn: d, checkOut: addDays(d, 1) }));
+}
+
 // --------------------------------------------------------------------------- the life of a direct stay
 
 /** what the database stores (GLOSSARY: Booking request, Expired, Reservation, Awaiting payment) */

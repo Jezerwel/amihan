@@ -29,6 +29,11 @@ export const isoIn = (days: number) => addDays(manilaToday(new Date()), days);
 export async function dayButton(page: Page, iso: string) {
   // a click before hydration lands on a calendar React has not wired yet: the calendar says when it is ready
   await expect(page.locator('[data-calendar-ready]').first()).toHaveAttribute('data-calendar-ready', 'true');
+  return pageToDay(page, iso);
+}
+
+/** pages an open calendar forward to a date's button */
+export async function pageToDay(page: Page, iso: string) {
   const button = page.locator(`.rdp-root [data-day="${iso}"] button`);
   for (let i = 0; i < 13 && !(await button.first().isVisible()); i++) {
     await page.getByRole('button', { name: /next month/i }).click();

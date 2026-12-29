@@ -1,12 +1,13 @@
 // The frame of every public page: the logo, the links, the page, and the footer.
 import type { ReactNode } from 'react';
+import { CarrySearch, SearchLink } from '@/components/SearchLink';
 import { directChannelOn, site } from '@/lib/site';
 
 export function SiteShell({ children, home = false, back = { href: '/', label: 'All places' } }: {
   children: ReactNode; home?: boolean; back?: { href: string; label: string };
 }) {
   return (
-    <div className="page">
+    <div className={home ? 'page page--home' : 'page'}>
       <a className="skip" href="#top">Skip to content</a>
       <header className="top">
         <div className="wrap top__bar">
@@ -14,7 +15,7 @@ export function SiteShell({ children, home = false, back = { href: '/', label: '
             <img src="/assets/brand/amihan-lockup.svg" alt="" width={170} height={52} />
           </a>
           <nav aria-label="Main" className="top__nav">
-            {home ? <><a href="#places">Places</a><a href="#booking">How to book</a></> : <a href={back.href}>{back.label}</a>}
+            {home ? <><a href="#places">Places</a><a href="#booking">How to book</a></> : <SearchLink href={back.href}>{back.label}</SearchLink>}
           </nav>
         </div>
       </header>
@@ -36,6 +37,7 @@ export function SiteShell({ children, home = false, back = { href: '/', label: '
           <p>&copy; 2026 {site.name}</p>
         </div>
       </footer>
+      {!home && <CarrySearch />}
     </div>
   );
 }

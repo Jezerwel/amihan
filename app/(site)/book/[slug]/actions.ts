@@ -65,7 +65,7 @@ export async function submitRequest(form: FormData): Promise<RequestResult> {
       const key = String(issue.path[0]) as Field;
       if (!fields[key]) fields[key] = issue.message;
     }
-    return fail('A few details need a look before we can send your request.', fields);
+    return fail('Your request is not sent yet. Please check the details marked below.', fields);
   }
   const v = parsed.data;
   const place = destinationBySlug(v.slug);
@@ -85,7 +85,7 @@ export async function submitRequest(form: FormData): Promise<RequestResult> {
   const since = new Date(Date.now() - 3_600_000).toISOString();
   const { count } = await db.from('request_attempts').select('*', { count: 'exact', head: true }).eq('ip_hash', ipHash).gte('at', since);
   if ((count ?? 0) >= REQUESTS_PER_HOUR) {
-    return fail('We have had too many requests from this connection. Please try again in an hour, or email us and we will help.');
+    return fail('Your request is not sent: too many came from this connection. Please try again in an hour, or email us and we will help.');
   }
   await db.from('request_attempts').insert({ ip_hash: ipHash });
 
@@ -105,7 +105,7 @@ export async function submitRequest(form: FormData): Promise<RequestResult> {
   const upload = await db.storage.from('proof-of-identity').upload(idPath, bytes, { contentType: kind.type, upsert: false });
   if (upload.error) {
     console.error('[request] upload failed', upload.error.message);
-    return fail('We could not save your ID. Please try again in a moment.');
+    return fail('We could not save your ID, so your request is not sent. Please try again in a moment.');
   }
 
   const { data, error } = await db.rpc('create_booking_request', {

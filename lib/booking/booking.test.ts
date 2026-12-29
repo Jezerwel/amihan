@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { fromLocalDate, manilaToday, parseIsoDate, toLocalDate, type IsoDate } from './dates';
 import { emitIcal, parseIcal } from './ical';
 import {
-  effectiveStatus, estimatedTotal, HOLD_HOURS, idDeleteAfter, lastCheckOutAfter, needsExpiryWarning, nightsList, nightsOf, overlaps,
-  stayProblem,
+  effectiveStatus, estimatedTotal, fullNights, HOLD_HOURS, idDeleteAfter, lastCheckOutAfter, needsExpiryWarning, nightsList, nightsOf,
+  overlaps, stayProblem,
 } from './rules';
+import { askedGuests, askedStay, searchFrom, searchQuery } from './search';
 
 const d = (s: string) => parseIsoDate(s) as IsoDate;
 const stay = (a: string, b: string) => ({ checkIn: d(a), checkOut: d(b) });
@@ -62,6 +63,39 @@ describe('what a guest may ask for', () => {
     expect(lastCheckOutAfter(d('2026-03-05'), ctx.taken, d('2027-03-01'))).toBe('2026-03-12');
     expect(lastCheckOutAfter(d('2026-03-12'), ctx.taken, d('2027-03-01'))).toBe('2026-03-12'); // a taken night: no stay fits
     expect(lastCheckOutAfter(d('2026-03-15'), ctx.taken, d('2027-03-01'))).toBe('2027-03-01');
+  });
+});
+
+describe('a search in the address', () => {
+  const today = d('2026-03-01');
+  const ctx = { today, taken: [stay('2026-03-12', '2026-03-15')] };
+  it('gives a request page only nights a guest can ask for', () => {
+    expect(askedStay({ in: '2026-03-15', out: '2026-03-18' }, ctx)).toEqual(stay('2026-03-15', '2026-03-18'));
+    for (const [checkIn, checkOut] of [
+      ['2026-03-14', '2026-03-16'], ['2026-02-20', '2026-02-22'], ['2026-03-01', '2026-03-03'], ['2026-03-18', '2026-03-15'],
+      ['2026-02-30', '2026-03-05'], ['2027-02-27', '2027-03-02'], ['soon', 'later'], ['', ''],
+    ]) expect(askedStay({ in: checkIn, out: checkOut }, ctx)).toBeUndefined();
+    expect(askedStay({}, ctx)).toBeUndefined();
+    expect(askedStay({ in: ['2026-03-15', '2026-03-16'], out: '2026-03-18' }, ctx)).toBeUndefined();
+  });
+  it('gives only a number of guests the place takes', () => {
+    expect(askedGuests({ guests: '4' }, 4)).toBe(4);
+    for (const guests of ['5', '0', '-1', '1.5', 'two', '', undefined]) expect(askedGuests({ guests }, 4)).toBeUndefined();
+  });
+  it('comes back as it was written, and without dates when the free nights are unknown', () => {
+    const s = { where: 'Visayas', ...stay('2026-03-15', '2026-03-18'), guests: 3 };
+    expect(searchQuery(s)).toBe('?in=2026-03-15&out=2026-03-18&guests=3&where=Visayas');
+    const q = Object.fromEntries(new URLSearchParams(searchQuery(s)));
+    expect(searchFrom(q, today)).toEqual(s);
+    expect(searchFrom(q)).toEqual({ where: 'Visayas', guests: 3 });
+    expect(searchFrom({ where: 'nowhere', guests: '99' }, today)).toEqual({ where: '', guests: 1 });
+    expect(searchQuery({ where: '', guests: 1 })).toBe('');
+  });
+  it('a night is full only when no place has it free', () => {
+    const [a, b] = [[stay('2026-03-10', '2026-03-13')], [stay('2026-03-12', '2026-03-15')]];
+    expect(fullNights([a, b])).toEqual([stay('2026-03-12', '2026-03-13')]);
+    expect(fullNights([a, b, []])).toEqual([]);
+    expect(fullNights([])).toEqual([]);
   });
 });
 

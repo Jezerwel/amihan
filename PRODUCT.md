@@ -9,7 +9,7 @@ web
 
 Travelers looking for a place to stay in the Philippines. Most guests are on a trip, but anyone can book: there is no single segment to design for, so a page must work for a holiday family, a work trip and an airport stopover alike.
 
-The guest's job on the site: see what each place is, where it is and what it costs a night, then send Amihan a booking request for their nights, or go to the place's Airbnb (or Booking.com) listing to book there.
+The guest's job on the site: find the places that fit where, when and how many are going, see what each place is and what it costs, then send Amihan a booking request for their nights, or go to the place's Airbnb (or Booking.com) listing to book there.
 
 ## Product Purpose
 
@@ -29,7 +29,7 @@ Open decision (not confirmed by the client). What the repository shows: one grou
 
 ## Capabilities and Constraints
 
-- **Server and database.** Next.js 16 on Vercel with Supabase (Postgres, Auth, private Storage) for the Direct channel and the Dashboard (docs/adr/0001). The home page and the privacy notice are still static.
+- **Server and database.** Next.js 16 on Vercel with Supabase (Postgres, Auth, private Storage) for the Direct channel and the Dashboard (docs/adr/0001). The home page reads the free nights on each visit while the Direct channel is on; while it is off it only reads the search in the address; the places' pages and the privacy notice are static.
 - **Content lives in `lib/site.ts`.** One resort (Amihan Sol del Mar Resort, Antique) and six residences: Saint Dominique (Iloilo City), SMDC Residence (Pampanga), SMDC Residence (Quezon City), Coastal Coast Residence (Boracay), Megaworld Residence (NAIA, Metro Manila), Megaworld Residence (Davao City).
 - **Proof of identity is sensitive personal information** (Data Privacy Act of 2012): collected with consent, kept private, deleted on a schedule (docs/adr/0004). The privacy notice (`/privacy`) is a draft that needs legal review.
 - **Place details** open in a dialog on desktop and a drawer on phones, and each place has its own page at `/places/<slug>` to share and to be found by search engines.

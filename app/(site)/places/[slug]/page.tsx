@@ -32,7 +32,7 @@ export default async function PlacePage({ params }: Props) {
   if (!p) notFound();
   const structuredData = { '@context': 'https://schema.org', ...placeData(p) };
   return (
-    <SiteShell back={{ href: `/#${p.island.toLowerCase()}`, label: 'All places' }}>
+    <SiteShell>
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
       <article className="wrap place">

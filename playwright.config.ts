@@ -16,5 +16,10 @@ export default defineConfig({
   workers: 1,
   reporter: [['list']],
   use: { baseURL: 'http://localhost:3000', channel: 'chrome', trace: 'retain-on-failure' },
-  webServer: { command: 'npm run dev', url: 'http://localhost:3000', reuseExistingServer: true, timeout: 120_000 },
+  webServer: [
+    { command: 'npm run dev', url: 'http://localhost:3000', reuseExistingServer: true, timeout: 120_000 },
+    // the site as it is before Supabase is set up: a build with no address for it (e2e/search.spec.ts)
+    { command: 'npm run build && npm run start -- -p 3101', url: 'http://localhost:3101', reuseExistingServer: false, timeout: 240_000,
+      env: { NEXT_PUBLIC_SUPABASE_URL: '' } },
+  ],
 });

@@ -1,7 +1,14 @@
 import type { Metadata } from 'next';
+import { connection } from 'next/server';
 import { SiteShell } from '@/components/SiteShell';
-import { PlaceFinder } from '@/components/PlaceFinder';
-import { destinationBySlug, destinations, directChannelOn, lowestPrice, peso, placeData, site, srcSet } from '@/lib/site';
+import { StaySearch, type Availability } from '@/components/StaySearch';
+import { manilaToday } from '@/lib/booking/dates';
+import { HOLD_HOURS } from '@/lib/booking/rules';
+import { searchFrom } from '@/lib/booking/search';
+import { takenStays } from '@/lib/server/stays';
+import { destinations, directChannelOn, lowestPrice, peso, placeData, site } from '@/lib/site';
+
+type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
@@ -26,34 +33,49 @@ const structuredData = {
   ],
 };
 
-// the client's own photograph of the beach in Boracay: the page opens on its sky
-const beach = destinationBySlug('coastal-coast')!.photo;
+/** how long the page waits for the database before it opens without dates */
+const DATABASE_WAIT_MS = 4000;
 
-// a sky, the finder and the seven places from north to south, and the two times every guest needs
-export default function Home() {
+/** which nights are taken, read on each visit; null when this site cannot know */
+async function availability(): Promise<Availability> {
+  await connection();
+  const now = new Date();
+  const signal = AbortSignal.timeout(DATABASE_WAIT_MS);
+  try {
+    const taken = await Promise.all(destinations.map(async (p) => [p.slug, await takenStays(p.slug, now, signal)] as const));
+    return { today: manilaToday(now), taken: Object.fromEntries(taken) };
+  } catch (e) {
+    // the places still show when the database cannot be reached; only the search by date is missing
+    console.error('home: could not read the taken nights', e);
+    return null;
+  }
+}
+
+// the search bar and the places it finds, and the two times every guest needs
+export default async function Home({ searchParams }: Props) {
+  // read on the server, so a search in the address opens on its own results and nothing moves
+  const known = directChannelOn ? await availability() : null;
+  const start = searchFrom(await searchParams, known?.today);
   return (
     <SiteShell home>
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
-      <div className="sky">
-        <img className="sky__photo" src={`/assets/img/photo-${beach.id}-960.webp`} srcSet={srcSet(beach)} sizes="(max-width: 799px) 240vw, 100vw"
-          width={beach.width} height={beach.height} alt={beach.alt} fetchPriority="high" />
-        <div className="wrap sky__text">
+      <StaySearch known={known} start={start} intro={
+        <>
           <h1>{site.tagline}</h1>
           <p>
             Seven places to stay in the Philippines: a beach resort and six condo residences, from Pampanga in the
             north to Davao in the south, from <span data-assumed="" className="num">{peso(lowestPrice)}</span> a night.
           </p>
-        </div>
-      </div>
-      <PlaceFinder />
+        </>
+      } />
       <section className="band" id="booking" aria-labelledby="booking-h">
         <div className="wrap band__grid">
           <h2 id="booking-h">{directChannelOn ? 'Book with us, or on Airbnb' : 'Book your stay on Airbnb'}</h2>
           <div className="band__text">
             <p>
               {directChannelOn
-                ? 'Choose your nights on a place\u2019s page and send us a request. We hold the nights for 24 hours and reply by email. You pay nothing until we accept.'
+                ? `Choose your nights and send us a request. We hold them for ${HOLD_HOURS} hours and reply by email. You pay only after we accept.`
                 : 'Every Amihan place is listed on Airbnb. You book, pay and message us there.'}
             </p>
             <dl className="band__times">

@@ -25,12 +25,12 @@ Sign in at `/sign-in`; the sign-in email lands in the mail catcher.
 ```
 npm run check   # types, the booking rules, the CSS and the project's own rules (tsc and Vitest, about 3 seconds)
 node scripts/planted-bugs.mjs   # after a change to lib/booking: plants small bugs in a copy and lists any the tests miss (about 15 seconds)
-npm run e2e     # the whole Direct channel in Chrome (Playwright), against the local Supabase and dev server
+npm run e2e     # the search and the whole Direct channel in Chrome (Playwright), against the local Supabase and dev server
 ```
 
 `npm ci` turns on the git hooks in `.githooks/`: a commit needs a scoped message with no credit to Claude, and a push to `main` runs `npm run check` first. The Vercel build runs the same tests, so a push that fails them does not go live.
 
-`npm run e2e` adds staff@amihan.test as Staff, resets the Coastal Coast Residence's stays and blocks, clears every place's calendar links, all request attempts and all caught mail in the local stack, and writes screenshots to `shots/direct-channel/`.
+`npm run e2e` adds staff@amihan.test as Staff, resets the Coastal Coast Residence's stays and blocks, clears every place's calendar links, all request attempts and all caught mail in the local stack, and writes screenshots to `shots/direct-channel/`. It also builds the site without Supabase and serves it on port 3101, to test the search as it is before the Direct channel is on.
 
 ## Where things are
 
@@ -38,7 +38,7 @@ npm run e2e     # the whole Direct channel in Chrome (Playwright), against the l
 - `.ghost/`: the voice, content and context guidance as a ghost package, with review checks. The look itself is in `DESIGN.md`. Before changing the UI, run `npx ghost gather "<the task>"`, then `npx ghost pull <ids>`; after it, `npx ghost review`. The skill that teaches agents this loop is in `.claude/skills/ghost/`.
 - `GLOSSARY.md` and `docs/adr/`: the booking words (Channel, Booking request, Reservation, Blocked dates, Proof of identity) and why it works this way.
 - `lib/site.ts`: the content. The seven destinations, each with its name, location, price, layout, size, guests, amenities, photo, Airbnb link and, where it has one, Booking.com link (`bookingComUrl`); the check-in times and the contact address.
-- `lib/booking/`: the booking rules as pure functions (nights, holds, expiry, ID deletion, iCal, the emails' text), with their tests.
+- `lib/booking/`: the booking rules as pure functions (nights, holds, expiry, ID deletion, iCal, the emails' text, the search in the address), with their tests.
 - `lib/server/`: the server side: Supabase clients, the staff check, mail, calendar sync and housekeeping.
 - `app/`: the home page, a place's page (`places/[slug]`), its request page (`book/[slug]`), the privacy notice, the cancellation terms, house rules and About pages, staff sign-in, the Dashboard (`dashboard/`: requests, calendar, settings), the calendar feeds (`api/ical`) and the timed jobs (`api/jobs`).
 - `components/`: the public pages' parts, the request form (`booking/`) and the Dashboard (`dashboard/`).

@@ -3,6 +3,7 @@ for: 'The request page at /book/[slug] and anything a guest fills in to send a b
 materials:
   - app/(site)/book/[slug]/page.tsx
   - components/booking/RequestForm.tsx
+  - components/booking/StayCalendar.tsx
   - app/(site)/site.css
   - docs/adr/0002-direct-channel-takes-requests-not-payments.md
   - docs/adr/0004-collect-proof-of-identity-with-the-request.md

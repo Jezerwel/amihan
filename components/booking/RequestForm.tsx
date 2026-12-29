@@ -2,14 +2,13 @@
 
 // The Direct channel's request form (GLOSSARY: Booking request). The calendar only offers nights that are free; the
 // server checks everything again (app/(site)/book/[slug]/actions.ts).
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { DayPicker } from 'react-day-picker';
-import 'react-day-picker/style.css';
 import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 import { IconFileText, IconMinus, IconPlus, IconUpload, IconX } from '@tabler/icons-react';
-import { formatDate, formatShort, fromLocalDate, toLocalDate, type IsoDate } from '@/lib/booking/dates';
-import { HOLD_HOURS, bookingWindow, lastCheckOutAfter, nightsList, nightsOf, type Stay } from '@/lib/booking/rules';
+import { CalendarKey, StayCalendar } from '@/components/booking/StayCalendar';
+import { formatDate, formatShort, type IsoDate } from '@/lib/booking/dates';
+import { HOLD_HOURS, bookingWindow, lastCheckOutAfter, nightsOf, type Stay } from '@/lib/booking/rules';
 import { useMatch } from '@/lib/use-match';
 import { peso, srcSet, type Property } from '@/lib/site';
 import { submitRequest, type Field, type RequestResult } from '@/app/(site)/book/[slug]/actions';
@@ -36,16 +35,15 @@ async function shrinkPhoto(file: File): Promise<File> {
   return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' });
 }
 
-export function RequestForm({ place, taken, today, turnstileSiteKey }: {
+export function RequestForm({ place, taken, today, turnstileSiteKey, asked, askedGuests }: {
   place: PlaceForRequest; taken: Stay[]; today: IsoDate; turnstileSiteKey: string;
+  /** the nights and guests of a search on the home page, already checked */
+  asked?: Stay; askedGuests?: number;
 }) {
   const router = useRouter();
-  const { firstCheckIn, lastCheckOut } = bookingWindow(today);
-  const [checkIn, setCheckIn] = useState<IsoDate>();
-  const [checkOut, setCheckOut] = useState<IsoDate>();
-  /** the date under the pointer or the focus: while a guest chooses a check-out, the nights up to it show */
-  const [over, setOver] = useState<IsoDate>();
-  const [guests, setGuests] = useState(Math.min(2, place.guests));
+  const [checkIn, setCheckIn] = useState<IsoDate | undefined>(asked?.checkIn);
+  const [checkOut, setCheckOut] = useState<IsoDate | undefined>(asked?.checkOut);
+  const [guests, setGuests] = useState(askedGuests ?? Math.min(2, place.guests));
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [reading, setReading] = useState(false);
@@ -58,12 +56,20 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
   const renewOnNextTry = useRef(false);
   /** the person check usually finishes while the guest types; if not, wait for it rather than fail */
   const waitForToken = async () => {
+    // offline, the check's own script fails and is never asked for again
+    const script = document.querySelector<HTMLScriptElement>('script[src*="challenges.cloudflare.com/turnstile"]');
+    if (renewOnNextTry.current && script && !window.turnstile) {
+      script.replaceWith(Object.assign(document.createElement('script'), { id: script.id, src: script.src, async: true }));
+    }
     if (renewOnNextTry.current) { renewOnNextTry.current = false; renewToken(); }
     for (let i = 0; i < 50 && turnstileSiteKey && !tokenRef.current; i++) await new Promise((r) => setTimeout(r, 200));
     return tokenRef.current;
   };
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [message, setMessage] = useState('');
+  const alert = useRef<HTMLParagraphElement>(null);
+  // the message is at the top of a long form: a guest who pressed the button at its end is taken to it, unless a field needs them
+  useEffect(() => { if (message && !Object.values(errors).some(Boolean)) alert.current?.focus(); }, [message]);
   const [pending, setPending] = useState(false);
   const [sent, setSent] = useState<Extract<RequestResult, { ok: true }> | null>(null);
   // the server draws two months and a phone hides the second with CSS, so switching to one month here moves nothing
@@ -71,26 +77,11 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
 
-  const takenNights = useMemo(() => new Set(taken.flatMap(nightsList)), [taken]);
-  const canCheckIn = (d: IsoDate) => d >= firstCheckIn && d < lastCheckOut && !takenNights.has(d);
   const choosingOut = !!checkIn && !checkOut;
-  const limit = checkIn ? lastCheckOutAfter(checkIn, taken, lastCheckOut) : lastCheckOut;
   const stay = checkIn && checkOut ? { checkIn, checkOut } : null;
   const nights = stay ? nightsOf(stay) : 0;
-  /** a taken night is unavailable, except as the check-out day of the stay being chosen: the guest leaves that morning */
-  const isTaken = (d: IsoDate) => takenNights.has(d) && !(choosingOut && d === limit) && d !== checkOut;
 
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
-
-  const pick = (date: Date) => {
-    const d = fromLocalDate(date);
-    if (!checkIn || checkOut || d <= checkIn) {
-      if (canCheckIn(d)) { setCheckIn(d); setCheckOut(undefined); }
-    } else if (d <= limit) {
-      setCheckOut(d);
-    }
-    setErrors((e) => ({ ...e, dates: undefined }));
-  };
 
   const chooseFile = async (f: File | undefined) => {
     setErrors((e) => ({ ...e, id: undefined }));
@@ -129,7 +120,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
       }
     }
     if (Object.keys(local).length) {
-      setErrors(local); setMessage('A few details need a look before we can send your request.'); focusFirstError(local); return;
+      setErrors(local); setMessage('Your request is not sent yet. Please check the details marked below.'); focusFirstError(local); return;
     }
     const data = new FormData(form);
     data.set('slug', place.slug);
@@ -147,7 +138,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
       if (res.fields.dates) { setCheckIn(undefined); setCheckOut(undefined); router.refresh(); }
     } catch {
       renewOnNextTry.current = true;
-      setMessage('We could not reach our server. Please check your connection and try again.');
+      setMessage('We could not confirm your request. Check your email for a message from us, and try again if there is none.');
     } finally {
       setPending(false);
     }
@@ -186,13 +177,13 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
 
       <div className="book__grid">
         <form id="request-form" className="book__form" onSubmit={onSubmit} noValidate aria-busy={pending}>
-          <p className="book__alert" role="alert">{message}</p>
+          <p className="book__alert" role="alert" ref={alert} tabIndex={-1}>{message}</p>
 
           <section className="book__section" aria-labelledby="h-dates">
             <h2 id="h-dates">Dates</h2>
             <div className="book__hint" aria-live="polite">
               {!checkIn && <p>Choose your check-in date.</p>}
-              {choosingOut && <p>Now choose your check-out date, up to {formatShort(limit)}.</p>}
+              {choosingOut && <p>Now choose your check-out date, up to {formatShort(lastCheckOutAfter(checkIn, taken, bookingWindow(today).lastCheckOut))}.</p>}
               {stay && (
                 <p>
                   <strong>{nights} {nights === 1 ? 'night' : 'nights'}</strong>, {formatShort(stay.checkIn)} to {formatShort(stay.checkOut)}
@@ -204,46 +195,10 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
                 </button>
               )}
             </div>
-            <div id="f-dates" tabIndex={-1} className="book__calendar" data-calendar-ready={ready} {...(errors.dates ? { 'aria-describedby': 'e-dates' } : {})}>
-              <ul className="book__key">
-                <li><span className="book__swatch book__swatch--taken" aria-hidden="true">8</span> Unavailable</li>
-                <li><span className="book__swatch book__swatch--chosen" aria-hidden="true">8</span> Your stay</li>
-              </ul>
-              <DayPicker
-                mode="range"
-                numberOfMonths={oneMonth ? 1 : 2}
-                pagedNavigation
-                fixedWeeks
-                weekStartsOn={1}
-                today={toLocalDate(today)}
-                startMonth={toLocalDate(firstCheckIn)}
-                endMonth={toLocalDate(lastCheckOut)}
-                selected={checkIn ? { from: toLocalDate(checkIn), to: checkOut ? toLocalDate(checkOut) : undefined } : undefined}
-                onSelect={(_, trigger) => pick(trigger)}
-                disabled={(date: Date) => {
-                  const d = fromLocalDate(date);
-                  if (choosingOut && d > checkIn!) return d > limit;
-                  return !canCheckIn(d);
-                }}
-                onDayMouseEnter={(date) => setOver(fromLocalDate(date))}
-                onDayMouseLeave={() => setOver(undefined)}
-                onDayFocus={(date) => setOver(fromLocalDate(date))}
-                onDayBlur={() => setOver(undefined)}
-                modifiers={{
-                  start: (date: Date) => choosingOut && fromLocalDate(date) === checkIn,
-                  taken: (date: Date) => isTaken(fromLocalDate(date)),
-                  preview: (date: Date) => {
-                    const d = fromLocalDate(date);
-                    return choosingOut && !!over && over <= limit && d > checkIn! && d <= over;
-                  },
-                }}
-                modifiersClassNames={{ taken: 'rdp-taken', preview: 'rdp-preview', start: 'rdp-start' }}
-                labels={{
-                  // the red of a taken night, in words for a screen reader
-                  labelDayButton: (date, m) =>
-                    `${m.today ? 'Today, ' : ''}${formatDate(fromLocalDate(date))}${m.selected ? ', chosen' : ''}${m.taken ? ', unavailable' : ''}`,
-                }}
-              />
+            <div id="f-dates" tabIndex={-1} className="book__calendar cal" data-calendar-ready={ready} {...(errors.dates ? { 'aria-describedby': 'e-dates' } : {})}>
+              <CalendarKey />
+              <StayCalendar today={today} taken={taken} checkIn={checkIn} checkOut={checkOut} months={oneMonth ? 1 : 2}
+                onChange={(from, to) => { setCheckIn(from); setCheckOut(to); setErrors((e) => ({ ...e, dates: undefined })); }} />
             </div>
             {errorText('dates')}
           </section>
@@ -251,11 +206,11 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
           <section className="book__section" aria-labelledby="h-guests">
             <h2 id="h-guests">Guests</h2>
             <div className="book__stepper" id="f-guests" tabIndex={-1}>
-              <button type="button" aria-label="One guest fewer" disabled={guests <= 1} onClick={() => setGuests((g) => g - 1)}>
+              <button type="button" aria-label="One guest fewer" aria-disabled={guests <= 1} onClick={() => setGuests((g) => Math.max(1, g - 1))}>
                 <IconMinus size={20} stroke={1.75} aria-hidden />
               </button>
               <output aria-live="polite">{guests} {guests === 1 ? 'guest' : 'guests'}</output>
-              <button type="button" aria-label="One guest more" disabled={guests >= place.guests} onClick={() => setGuests((g) => g + 1)}>
+              <button type="button" aria-label="One guest more" aria-disabled={guests >= place.guests} onClick={() => setGuests((g) => Math.min(place.guests, g + 1))}>
                 <IconPlus size={20} stroke={1.75} aria-hidden />
               </button>
             </div>

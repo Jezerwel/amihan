@@ -5,6 +5,8 @@ import { HOLD_HOURS } from '@/lib/booking/rules';
 import { amenityLabel, directChannelOn, mapSearch, peso, photosOf, site, type Amenity, type Property } from '@/lib/site';
 import { factsLine } from '@/components/places';
 import { Gallery } from './Gallery';
+import { PhotoGrid } from './PhotoGrid';
+import { SearchLink } from './SearchLink';
 
 const amenityIcon: Record<Amenity, Icon> = {
   wifi: IconWifi, aircon: IconAirConditioning, kitchen: IconToolsKitchen2, pool: IconPool, gym: IconBarbell, parking: IconParking,
@@ -15,7 +17,7 @@ const Price = ({ p }: { p: Property }) => (
   <p className="price"><span data-assumed="" className="num">{peso(p.pricePerNight)}</span> a night</p>
 );
 const BookButton = ({ p }: { p: Property }) => directChannelOn
-  ? <a className="btn" href={`/book/${p.slug}`}>Request to book</a>
+  ? <SearchLink className="btn" href={`/book/${p.slug}`}>Request to book</SearchLink>
   : <a className="btn" href={p.airbnbUrl} target="_blank" rel="noopener">Book on Airbnb</a>;
 
 export function PlaceBody({ p }: { p: Property }) {
@@ -30,6 +32,7 @@ export function PlaceBody({ p }: { p: Property }) {
           <a className="link" href={mapSearch(p)} target="_blank" rel="noopener" data-assumed="">See on Google Maps</a>
         </p>
       </header>
+      <PhotoGrid photos={photosOf(p)} name={p.name} />
       <Gallery photos={photosOf(p)} label={`Photographs of ${p.name}`} />
       <div className="place__grid">
         <div>
@@ -50,7 +53,7 @@ export function PlaceBody({ p }: { p: Property }) {
           {directChannelOn ? (
             <>
               <p>We hold your nights for {HOLD_HOURS} hours and reply by email. You pay only after we accept.</p>
-              <p>Please have a photo of a government ID ready.</p>
+              <p>Have a photo or PDF of your government ID ready.</p>
               <p>Also on {airbnb}{booking && <> and {booking}</>}.</p>
             </>
           ) : (

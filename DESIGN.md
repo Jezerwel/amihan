@@ -1,6 +1,6 @@
 ---
 name: Amihan Stays and Resorts
-description: Seven places to stay in the Philippines. A beach photograph under the tagline, then the places as cards of one size, each with a photo, the facts and the price, and a request-to-book form.
+description: Seven places to stay in the Philippines. A search bar for where, when and how many guests, then the places as cards of one size, each with its photographs, the facts, the price and a booking button, and a request-to-book form.
 colors:
   ground: "#ffffff"
   ivory: "#f3e9df"
@@ -22,11 +22,12 @@ typography:
   t4: "28px, Noto Serif Display"
   t5: "40px, Noto Serif Display"
   t6: "56px, Noto Serif Display (page headings)"
-  t7: "84px, Noto Serif Display (home heading, wide screens)"
 spacing: [4, 8, 12, 16, 24, 32, 48, 64, 96]
 rounded:
   controls: "8px"
   photographs and panels: "16px"
+  photographs on a card: "20px"
+  search bar and its panels: "fully round, 32px"
 ---
 
 # Design System: Amihan Stays and Resorts
@@ -37,34 +38,37 @@ The live values are in `app/(site)/site.css` (public pages) and `components/dash
 
 - **The brand kit's five colours** (December 2026): Warm Ivory `ivory`, Charcoal `ink`, Blue Green `action`, Navy Blue `navy`, and Avocado, which the public pages do not use now. The page is white, as in the kit's logos. Muted text, lines and tints are mixes of two of them; `error` is the one addition. Do not add colours. Ask the client before changing a brand value.
 - **The photographs carry the colour.** The page is white and quiet around them. Solid colour is kept for two blocks at the end of the home page: the booking band (Blue Green) and the footer (Navy Blue). Warm Ivory is for the panel a guest books from.
-- **One colour, one meaning.** Blue Green means booking: buttons, links, the chosen nights, the booking band. Navy Blue is Amihan itself: the logo, headings, what is chosen in the finder, the footer.
+- **One colour, one meaning.** Blue Green means booking: buttons, links, the chosen nights, the booking band. Navy Blue is Amihan itself: the logo, headings, the place chosen in the search, the footer.
 - **Type.** The kit names TT Ramillas and Proxima Nova, which need a paid web licence. Noto Serif Display and Figtree stand in for them until there is one (`components/fonts.ts`).
-- **No gradients, no shadows, no decorative motion.** Only short colour changes on hover and focus.
+- **No gradients, no shadows, no decorative motion.** Only short colour changes on hover and focus, the press of a button, and the short search fading into the header. A panel over the page has a 1 px `line-strong` edge instead of a shadow. Photographs glide when a button steps through them, and jump with reduced motion.
 - **Spacing scale:** 4 8 12 16 24 32 48 64 96 px. Page gutter 16 / 24 / 64 px at 0 / 640 / 1024 px; the page is 1312 px wide at most.
-- **Type scale:** 14 16 20 28 40 56 px, and up to 84 px for the home heading on a wide screen only. Noto Serif Display (500) at 20 px and up, Figtree below. Sentence case. No italics.
+- **Type scale:** 14 16 20 28 40 56 px. The home heading is 28 to 40 px, so the places start on the first screen. Noto Serif Display (500) at 20 px and up, Figtree below, and for a card's title at any size. Sentence case. No italics.
 - **Numbers that change are tabular** (`font-variant-numeric: tabular-nums`): prices, totals, counts, dates, timers.
 - **The tagline** ("Places that feel like home") is the home heading and sits under the footer logo, nowhere else.
-- **No helper text or secondary labels.** A label names the field. If a screen needs an explanation to make sense, fix the layout.
-- **The guest calendar** shows unavailable nights in the error red, on a red tint and with a line through them, so colour is never the only sign; nights in the past are only pale. The chosen stay is one Blue Green band. A key above the months names the two.
+- **No helper text or secondary labels.** A label names the field. In the search, a second line may only name the place or count places and guests. If a screen needs an explanation to make sense, fix the layout.
+- **The guest calendar** shows unavailable nights in the error red, on a red tint and with a line through them, so colour is never the only sign; nights in the past are only pale. The chosen stay is one Blue Green band. A key beside the months names the two. The search and the request form use the same calendar (`components/booking/StayCalendar.tsx`); in the search a night is unavailable when no place that fits has it free.
 - **Contrast.** Text is at least 4.5:1 on its ground, the edge of a field at least 3:1 (`line-field`).
-- **Controls.** Buttons and fields on the public pages are at least 44 px tall. Focus is a 2 px outline in the action colour.
+- **Controls.** Buttons, fields and a card's title link on the public pages are at least 44 px tall. A button at the end of its range stays in the Tab order (`aria-disabled`), so focus is never dropped. Focus is a 2 px outline in the action colour.
 - **Errors** sit beside the field that caused them, in words, never by colour alone, and say what to do next.
 - **Channel names and marks.** Never recolour the Airbnb icon or use it as Amihan's mark; it is Airbnb's trademark.
 - **One main action per screen.** On a place page that is "Request to book".
 
 ## Pages
 
-- **Home** opens with the tagline in the sky of the Boracay beach photograph. The words stay in the sky at every width, where Navy Blue is at least 6:1; check that again if the photograph changes. Below it, guests narrow the places by where and by how many guests. Places are grouped by island, north to south.
-- **Every place card is the same size**, with a 3:2 photograph, whatever the shape of the original: one column, two from 640 px, three from 1024 px. Never make one place larger than another. The whole card opens the place; the booking button, as wide as the card, sits above it.
-- **A place** opens with its name, then its photographs in one strip at one height, each in its own shape, running on to the edge of the screen. Below, what it has sits beside a panel with the price and the button. On a phone the price and button stay at the bottom of the screen.
+- **Home** opens with the search, then the tagline as its heading, one line about the seven places, and the places from north to south.
+- **The search** asks Where, When and Guests, in that order. From 950 px it is one bar with a panel under the open question, and once it scrolls away the header shows a short copy of it. Below 950 px it is one button that opens a full-screen sheet, one question at a time.
+- **When** shows only while this site knows which nights are free. With the Direct channel off, or the database out of reach, the search asks Where and Guests, and no words there mention dates.
+- **The search travels in the address** (`?in=&out=&guests=&where=`), from the places to a place, to its request form and back. A page ignores any part it cannot use.
+- **Every place card is the same size**, with near-square (20:19) photographs, whatever the shape of the original: one column, two from 550 px, three from 950 px, four from 1128 px (three at the end of a place's page). Never make one place larger than another. The photographs, to swipe or step through, and the title open the place. The booking button is as wide as the card. With dates chosen, the price is the total for the stay.
+- **A place** opens with its name, then its photographs: from 744 px one large and four small, or two side by side, with a button that shows them all; on a smaller screen one strip at one height, each in its own shape, running on to the edge of the screen. Below, what it has sits beside a panel with the price and the button. On a phone the price and button stay at the bottom of the screen.
 
 ## Layout shifts
 
 Nothing may move after it appears, on load or after input.
 
-- Every image has a width and height or a fixed aspect ratio (3:2 for cards; the photographs of a place have a fixed height and take their width from the picture).
+- Every image has a width and height or a fixed aspect ratio (20:19 for cards; the grid on a place's page has a fixed height; the photographs of a place have a fixed height and take their width from the picture).
 - Widths never depend on the web font: use px measures, not `ch`.
-- Server and client render the same thing. The book calendar renders two months on the server and hides the second below 760 px with CSS.
+- Server and client render the same thing. The request form's calendar renders two months on the server and hides the second below 760 px with CSS.
 - Calendars use `fixedWeeks`, so a month is always six rows.
 - Button labels that change ("Send request" / "Sending…") are stacked in one grid cell, so the button keeps the width of the longest label.
 - Error lines and status messages are always rendered with a reserved height, so text appears without pushing content down.
