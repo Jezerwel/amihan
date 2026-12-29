@@ -108,6 +108,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .sky { height: min(88svh, 860px); min-height: 600px; }
   .sky__photo { object-position: 60% 34%; }
   .sky__text { padding-top: clamp(104px, 13vh, 136px); }
+  .sky__text p { max-width: clamp(320px, 34vw, 460px); } /* ends before the palms */
   .sky__text h1 { max-width: 640px; font-size: clamp(var(--t6), 5.8vw, var(--t7)); line-height: 1.02; }
 }
 
