@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
-import { SiteShell } from '@/components/SiteShell';
-import { PlaceFinder } from '@/components/PlaceFinder';
-import { destinationBySlug, destinations, directChannelOn, lowestPrice, peso, placeData, site, srcSet } from '@/lib/site';
+import { connection } from 'next/server';
+import { HomeView } from '@/components/HomeView';
+import type { Availability } from '@/components/StaySearch';
+import { manilaToday } from '@/lib/booking/dates';
+import { destinations, directChannelOn, placeData, site } from '@/lib/site';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
@@ -26,43 +28,22 @@ const structuredData = {
   ],
 };
 
-// the client's own photograph of the beach in Boracay: the page opens on its sky
-const beach = destinationBySlug('coastal-coast')!.photo;
+/** which nights are taken, read on each visit; null while the Direct channel is off, when the page is built ahead */
+async function availability(): Promise<Availability> {
+  if (!directChannelOn) return null;
+  await connection();
+  const now = new Date();
+  const { takenStays } = await import('@/lib/server/stays');
+  const taken = await Promise.all(destinations.map(async (p) => [p.slug, await takenStays(p.slug, now)] as const));
+  return { today: manilaToday(now), taken: Object.fromEntries(taken) };
+}
 
-// a sky, the finder and the seven places from north to south, and the two times every guest needs
-export default function Home() {
+export default async function Home() {
   return (
-    <SiteShell home>
+    <>
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
-      <div className="sky">
-        <img className="sky__photo" src={`/assets/img/photo-${beach.id}-960.webp`} srcSet={srcSet(beach)} sizes="(max-width: 799px) 240vw, 100vw"
-          width={beach.width} height={beach.height} alt={beach.alt} fetchPriority="high" />
-        <div className="wrap sky__text">
-          <h1>{site.tagline}</h1>
-          <p>
-            Seven places to stay in the Philippines: a beach resort and six condo residences, from Pampanga in the
-            north to Davao in the south, from <span data-assumed="" className="num">{peso(lowestPrice)}</span> a night.
-          </p>
-        </div>
-      </div>
-      <PlaceFinder />
-      <section className="band" id="booking" aria-labelledby="booking-h">
-        <div className="wrap band__grid">
-          <h2 id="booking-h">{directChannelOn ? 'Book with us, or on Airbnb' : 'Book your stay on Airbnb'}</h2>
-          <div className="band__text">
-            <p>
-              {directChannelOn
-                ? 'Choose your nights on a place\u2019s page and send us a request. We hold the nights for 24 hours and reply by email. You pay nothing until we accept.'
-                : 'Every Amihan place is listed on Airbnb. You book, pay and message us there.'}
-            </p>
-            <dl className="band__times">
-              <div><dt>Check-in from</dt><dd>{site.checkInTime}</dd><dd className="band__note">Self check-in</dd></div>
-              <div><dt>Check-out by</dt><dd>{site.checkOutTime}</dd></div>
-            </dl>
-          </div>
-        </div>
-      </section>
-    </SiteShell>
+      <HomeView known={await availability()} />
+    </>
   );
 }

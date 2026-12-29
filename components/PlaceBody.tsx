@@ -5,6 +5,7 @@ import { HOLD_HOURS } from '@/lib/booking/rules';
 import { amenityLabel, directChannelOn, mapSearch, peso, photosOf, site, type Amenity, type Property } from '@/lib/site';
 import { factsLine } from '@/components/places';
 import { Gallery } from './Gallery';
+import { PhotoGrid } from './PhotoGrid';
 
 const amenityIcon: Record<Amenity, Icon> = {
   wifi: IconWifi, aircon: IconAirConditioning, kitchen: IconToolsKitchen2, pool: IconPool, gym: IconBarbell, parking: IconParking,
@@ -30,6 +31,7 @@ export function PlaceBody({ p }: { p: Property }) {
           <a className="link" href={mapSearch(p)} target="_blank" rel="noopener" data-assumed="">See on Google Maps</a>
         </p>
       </header>
+      <PhotoGrid photos={photosOf(p)} name={p.name} />
       <Gallery photos={photosOf(p)} label={`Photographs of ${p.name}`} />
       <div className="place__grid">
         <div>

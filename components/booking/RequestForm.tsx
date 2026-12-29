@@ -36,16 +36,18 @@ async function shrinkPhoto(file: File): Promise<File> {
   return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' });
 }
 
-export function RequestForm({ place, taken, today, turnstileSiteKey }: {
+export function RequestForm({ place, taken, today, turnstileSiteKey, asked }: {
   place: PlaceForRequest; taken: Stay[]; today: IsoDate; turnstileSiteKey: string;
+  /** the nights and guests of a search on the home page, already checked */
+  asked?: Stay & { guests: number };
 }) {
   const router = useRouter();
   const { firstCheckIn, lastCheckOut } = bookingWindow(today);
-  const [checkIn, setCheckIn] = useState<IsoDate>();
-  const [checkOut, setCheckOut] = useState<IsoDate>();
+  const [checkIn, setCheckIn] = useState<IsoDate | undefined>(asked?.checkIn);
+  const [checkOut, setCheckOut] = useState<IsoDate | undefined>(asked?.checkOut);
   /** the date under the pointer or the focus: while a guest chooses a check-out, the nights up to it show */
   const [over, setOver] = useState<IsoDate>();
-  const [guests, setGuests] = useState(Math.min(2, place.guests));
+  const [guests, setGuests] = useState(asked?.guests ?? Math.min(2, place.guests));
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [reading, setReading] = useState(false);
@@ -204,7 +206,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
                 </button>
               )}
             </div>
-            <div id="f-dates" tabIndex={-1} className="book__calendar" data-calendar-ready={ready} {...(errors.dates ? { 'aria-describedby': 'e-dates' } : {})}>
+            <div id="f-dates" tabIndex={-1} className="book__calendar cal" data-calendar-ready={ready} {...(errors.dates ? { 'aria-describedby': 'e-dates' } : {})}>
               <ul className="book__key">
                 <li><span className="book__swatch book__swatch--taken" aria-hidden="true">8</span> Unavailable</li>
                 <li><span className="book__swatch book__swatch--chosen" aria-hidden="true">8</span> Your stay</li>
@@ -216,6 +218,7 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
                 fixedWeeks
                 weekStartsOn={1}
                 today={toLocalDate(today)}
+                defaultMonth={toLocalDate(checkIn ?? firstCheckIn)}
                 startMonth={toLocalDate(firstCheckIn)}
                 endMonth={toLocalDate(lastCheckOut)}
                 selected={checkIn ? { from: toLocalDate(checkIn), to: checkOut ? toLocalDate(checkOut) : undefined } : undefined}

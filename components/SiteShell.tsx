@@ -6,7 +6,7 @@ export function SiteShell({ children, home = false, back = { href: '/', label: '
   children: ReactNode; home?: boolean; back?: { href: string; label: string };
 }) {
   return (
-    <div className="page">
+    <div className={home ? 'page page--home' : 'page'}>
       <a className="skip" href="#top">Skip to content</a>
       <header className="top">
         <div className="wrap top__bar">
