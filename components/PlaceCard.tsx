@@ -1,5 +1,5 @@
 // A place as a card: its photograph, where it is, its price, name and facts. The whole card opens the place's page, and
-// one link books it. Every card is the same size.
+// its button books it. Every card is the same size.
 import { directChannelOn, peso, placePath, type Property } from '@/lib/site';
 import { PlacePhoto, factsLine, whereOf } from '@/components/places';
 
@@ -13,8 +13,8 @@ export function PlaceCard({ p }: { p: Property }) {
       <p className="card__name">{p.name}</p>
       <p className="card__facts" data-assumed="">{factsLine(p)}</p>
       {directChannelOn
-        ? <a className="link card__book" href={`/book/${p.slug}`} aria-label={`Request to book ${p.name}, ${where}`}>Request to book</a>
-        : <a className="link card__book" href={p.airbnbUrl} target="_blank" rel="noopener" aria-label={`Book on Airbnb: ${p.name}, ${where}`}>Book on Airbnb</a>}
+        ? <a className="btn card__book" href={`/book/${p.slug}`} aria-label={`Request to book ${p.name}, ${where}`}>Request to book</a>
+        : <a className="btn card__book" href={p.airbnbUrl} target="_blank" rel="noopener" aria-label={`Book on Airbnb: ${p.name}, ${where}`}>Book on Airbnb</a>}
     </li>
   );
 }

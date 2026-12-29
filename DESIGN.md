@@ -54,7 +54,7 @@ The live values are in `app/(site)/site.css` (public pages) and `components/dash
 ## Pages
 
 - **Home** opens with the tagline in the sky of the Boracay beach photograph. The words stay in the sky at every width, where Navy Blue is at least 6:1; check that again if the photograph changes. Below it, guests narrow the places by where and by how many guests. Places are grouped by island, north to south.
-- **Every place card is the same size**, with a 3:2 photograph, whatever the shape of the original: one column, two from 640 px, three from 1024 px. Never make one place larger than another. The whole card opens the place; the booking link sits above it.
+- **Every place card is the same size**, with a 3:2 photograph, whatever the shape of the original: one column, two from 640 px, three from 1024 px. Never make one place larger than another. The whole card opens the place; the booking button, as wide as the card, sits above it.
 - **A place** opens with its name, then its photographs in one strip at one height, each in its own shape, running on to the edge of the screen. Below, what it has sits beside a panel with the price and the button. On a phone the price and button stay at the bottom of the screen.
 
 ## Layout shifts

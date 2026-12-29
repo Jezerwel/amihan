@@ -136,19 +136,20 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .cards { display: grid; gap: var(--s7) var(--s5); }
 @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s4); align-items: baseline; align-content: start; scroll-margin-top: var(--s5); }
+.card { position: relative; display: grid; grid-template-rows: repeat(4, auto) 1fr; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s4); align-items: baseline; align-content: start; scroll-margin-top: var(--s5); }
 .card__photo { grid-column: 1 / -1; aspect-ratio: 3 / 2; margin-bottom: var(--s4); overflow: hidden; border-radius: var(--radius-large); background: var(--line); }
 .card__photo img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .card__where { font-size: var(--t4); }
 .card__where a { text-decoration: none; }
-/* the whole card opens the place; the booking link sits above it */
+/* the whole card opens the place; the booking button sits above it */
 .card__where a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-large); }
 .card__where a:focus-visible { outline: none; }
 .card__where a:focus-visible::after { outline: 2px solid var(--action); outline-offset: 4px; }
 .card__price { white-space: nowrap; }
 .card__price .num { font-size: var(--t3); font-weight: 600; }
 .card__name, .card__facts { grid-column: 1 / -1; }
-.card__book { position: relative; justify-self: start; display: inline-flex; align-items: center; min-height: 44px; }
+/* the booking button: the full width of the card, at the same height across a row */
+.card__book { position: relative; grid-column: 1 / -1; align-self: end; margin-top: var(--s4); }
 @media (hover: hover) and (pointer: fine) { .card__where a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; } }
 
 /* a hairline inside every photograph, so a pale sky or wall still has an edge */
