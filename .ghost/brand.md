@@ -3,8 +3,9 @@ for: Any task that should express Amihan Stays and Resorts.
 ---
 
 Amihan is one group's seven places to stay in the Philippines: a beach resort
-and six condo residences. The page lists the places beside a map, on a Warm
-Ivory ground with Noto Serif Display headings and the brand kit's colours, facts before mood. We speak as a host welcoming a guest: warm,
+and six condo residences. The home page opens with a beach photograph,
+then shows the places as cards of one size on white, with Noto Serif Display
+headings and the brand kit's colours, facts before mood. We speak as a host welcoming a guest: warm,
 plain, never selling. Tagline: "Places that feel like home".
 
 A guest compares these places with other Airbnb listings, so the facts they

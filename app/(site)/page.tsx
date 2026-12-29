@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { SiteShell } from '@/components/SiteShell';
 import { PlaceFinder } from '@/components/PlaceFinder';
-import { destinations, directChannelOn, lowestPrice, peso, placeData, site } from '@/lib/site';
+import { destinationBySlug, destinations, directChannelOn, lowestPrice, peso, placeData, site, srcSet } from '@/lib/site';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
@@ -26,24 +26,27 @@ const structuredData = {
   ],
 };
 
-// the seven places, north to south beside a map, and the two times every guest needs
+// the client's own photograph of the beach in Boracay: the page opens on its sky
+const beach = destinationBySlug('coastal-coast')!.photo;
+
+// a sky, the finder and the seven places from north to south, and the two times every guest needs
 export default function Home() {
   return (
     <SiteShell home>
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
-      <div className="wrap">
-        <PlaceFinder>
-          <div className="intro opens">
-            <h1>{site.tagline}</h1>
-            <p>
-              Seven places to stay in the Philippines: a beach resort and six condo residences, from Pampanga in the
-              north to Davao in the south,
-              from <span data-assumed="" className="num">{peso(lowestPrice)}</span> a night.
-            </p>
-          </div>
-        </PlaceFinder>
+      <div className="sky">
+        <img className="sky__photo" src={`/assets/img/photo-${beach.id}-960.webp`} srcSet={srcSet(beach)} sizes="(max-width: 799px) 240vw, 100vw"
+          width={beach.width} height={beach.height} alt={beach.alt} fetchPriority="high" />
+        <div className="wrap sky__text">
+          <h1>{site.tagline}</h1>
+          <p>
+            Seven places to stay in the Philippines: a beach resort and six condo residences, from Pampanga in the
+            north to Davao in the south, from <span data-assumed="" className="num">{peso(lowestPrice)}</span> a night.
+          </p>
+        </div>
       </div>
+      <PlaceFinder />
       <section className="band" id="booking" aria-labelledby="booking-h">
         <div className="wrap band__grid">
           <h2 id="booking-h">{directChannelOn ? 'Book with us, or on Airbnb' : 'Book your stay on Airbnb'}</h2>

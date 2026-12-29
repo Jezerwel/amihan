@@ -14,9 +14,7 @@ export function MorePlaces({ p }: { p: Property }) {
     <section className="section" aria-labelledby="place-more-h">
       <h2 id="place-more-h">More places to stay</h2>
       <ul className="cards">
-        {nearestPlaces(p).map((o) => (
-          <li key={o.slug}><PlaceCard p={o} sizes="(max-width: 639px) 224px, 384px" /></li>
-        ))}
+        {nearestPlaces(p).map((o) => <PlaceCard key={o.slug} p={o} />)}
       </ul>
     </section>
   );

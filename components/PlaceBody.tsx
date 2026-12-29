@@ -23,7 +23,7 @@ export function PlaceBody({ p }: { p: Property }) {
   const booking = p.bookingComUrl && <a href={p.bookingComUrl} target="_blank" rel="noopener" aria-label={`${p.name} on Booking.com`}>Booking.com</a>;
   return (
     <>
-      <header className="place__head opens">
+      <header className="place__head">
         <h1>{p.name}</h1>
         <p className="place__where">
           <span>{p.location}</span>
