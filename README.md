@@ -24,6 +24,7 @@ Sign in at `/sign-in`; the sign-in email lands in the mail catcher.
 
 ```
 npm run check   # types, the booking rules, the CSS and the project's own rules (tsc and Vitest, about 3 seconds)
+node scripts/planted-bugs.mjs   # after a change to lib/booking: plants small bugs in a copy and lists any the tests miss (about 15 seconds)
 npm run e2e     # the whole Direct channel in Chrome (Playwright), against the local Supabase and dev server
 ```
 

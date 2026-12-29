@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { manilaToday, parseIsoDate, type IsoDate } from './dates';
+import { fromLocalDate, manilaToday, parseIsoDate, toLocalDate, type IsoDate } from './dates';
 import { emitIcal, parseIcal } from './ical';
 import {
-  effectiveStatus, estimatedTotal, idDeleteAfter, lastCheckOutAfter, nightsList, nightsOf, overlaps, stayProblem,
+  effectiveStatus, estimatedTotal, HOLD_HOURS, idDeleteAfter, lastCheckOutAfter, needsExpiryWarning, nightsList, nightsOf, overlaps,
+  stayProblem,
 } from './rules';
 
 const d = (s: string) => parseIsoDate(s) as IsoDate;
@@ -29,6 +30,11 @@ describe('nights', () => {
     expect(parseIsoDate('2026-02-30')).toBeNull();
     expect(parseIsoDate('12/03/2026')).toBeNull();
   });
+  it('a date picked in the calendar is the same date everywhere', () => {
+    const picked = toLocalDate(d('2026-03-12'));
+    expect([picked.getFullYear(), picked.getMonth(), picked.getDate()]).toEqual([2026, 2, 12]);
+    expect(fromLocalDate(picked)).toBe('2026-03-12');
+  });
 });
 
 describe('what a guest may ask for', () => {
@@ -44,8 +50,17 @@ describe('what a guest may ask for', () => {
     expect(stayProblem(stay('2026-03-02', '2026-03-05'), { ...ctx, guests: 5 })).toBe('guests');
     expect(stayProblem(stay('2026-03-10', '2026-03-13'), ctx)).toBe('taken');
   });
+  it('allows the last day of the window, and one guest up to as many as the place takes', () => {
+    const last = stay('2027-02-26', '2027-03-01');
+    expect(stayProblem(last, ctx)).toBeNull();
+    expect(stayProblem(last, { ...ctx, guests: 1 })).toBeNull();
+    expect(stayProblem(last, { ...ctx, guests: 4 })).toBeNull();
+    expect(stayProblem(last, { ...ctx, guests: 0 })).toBe('guests');
+    expect(stayProblem(last, { ...ctx, guests: 1.5 })).toBe('guests');
+  });
   it('the last check-out after a check-in is the next taken night, which can be a check-out day', () => {
     expect(lastCheckOutAfter(d('2026-03-05'), ctx.taken, d('2027-03-01'))).toBe('2026-03-12');
+    expect(lastCheckOutAfter(d('2026-03-12'), ctx.taken, d('2027-03-01'))).toBe('2026-03-12'); // a taken night: no stay fits
     expect(lastCheckOutAfter(d('2026-03-15'), ctx.taken, d('2027-03-01'))).toBe('2027-03-01');
   });
 });
@@ -58,6 +73,12 @@ describe('the life of a request', () => {
     expect(effectiveStatus(r, new Date('2026-03-02T10:00:00Z'))).toBe('expired');
     expect(effectiveStatus({ ...r, status: 'paid' }, new Date('2027-01-01'))).toBe('paid');
   });
+  it('Staff have 24 hours to answer and are warned after 20', () => {
+    expect(HOLD_HOURS).toBe(24);
+    const asked = new Date('2026-03-01T10:00:00Z');
+    expect(needsExpiryWarning(asked, new Date('2026-03-02T05:59:59Z'))).toBe(false);
+    expect(needsExpiryWarning(asked, new Date('2026-03-02T06:00:00Z'))).toBe(true);
+  });
   it('deletes Proof of identity 30 days after a stay, and a day after a request that ended', () => {
     const base = { checkOut: d('2026-03-15'), holdUntil };
     expect(idDeleteAfter({ ...base, status: 'requested', closedAt: null })).toBeNull();
@@ -66,6 +87,8 @@ describe('the life of a request', () => {
     expect(idDeleteAfter({ ...base, status: 'awaiting_payment', closedAt: null })?.toISOString()).toBe('2026-04-13T16:00:00.000Z');
     expect(idDeleteAfter({ ...base, status: 'declined', closedAt: new Date('2026-03-01T12:00:00Z') })?.toISOString())
       .toBe('2026-03-02T12:00:00.000Z');
+    // expired with no job having recorded it yet: a day after the hold ran out
+    expect(idDeleteAfter({ ...base, status: 'expired', closedAt: null })?.toISOString()).toBe('2026-03-03T10:00:00.000Z');
   });
 });
 
@@ -85,6 +108,11 @@ describe('iCal', () => {
       { uid: 'x@booking.com', checkIn: '2026-03-20', checkOut: '2026-03-22', summary: 'CLOSED - Not available' },
       { uid: 'one-night', checkIn: '2026-04-01', checkOut: '2026-04-02', summary: '' },
     ]);
+  });
+  it('skips an event with no start, and reads one that ends when it starts as one night', () => {
+    const feed = ['BEGIN:VEVENT', 'UID:no-start', 'DTEND;VALUE=DATE:20260315', 'END:VEVENT',
+      'BEGIN:VEVENT', 'UID:same-day', 'DTSTART;VALUE=DATE:20260320', 'DTEND;VALUE=DATE:20260320', 'END:VEVENT'].join('\r\n');
+    expect(parseIcal(feed)).toEqual([{ uid: 'same-day', checkIn: '2026-03-20', checkOut: '2026-03-21', summary: '' }]);
   });
   it('writes a feed that reads back the same', () => {
     const events = [{ uid: 'stay-1@amihan', checkIn: d('2026-03-12'), checkOut: d('2026-03-15'), summary: 'Direct, Amihan; reserved' }];
