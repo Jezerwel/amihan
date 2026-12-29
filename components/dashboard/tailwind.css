@@ -11,7 +11,7 @@
 
   --background: var(--ground);
   --foreground: var(--ink);
-  --card: var(--ground);
+  --card: #ffffff;
   --card-foreground: var(--ink);
   --primary: var(--action);
   --primary-foreground: var(--ground);
@@ -25,11 +25,14 @@
   --border: color-mix(in oklab, var(--ink) 14%, var(--ground));
   --input: color-mix(in oklab, var(--ink) 50%, var(--ground)); /* the edge of a field: at least 3:1 on the ground */
   --ring: var(--action);
-  --sidebar: var(--ground);
-  --sidebar-foreground: var(--ink);
-  --sidebar-accent: color-mix(in oklab, var(--ink) 6%, var(--ground));
-  --sidebar-accent-foreground: var(--ink);
+  --navy: #013160;
+  --sidebar: var(--navy);
+  --sidebar-foreground: var(--ground);
+  --sidebar-accent: color-mix(in oklab, var(--ground) 18%, var(--navy));
+  --sidebar-accent-foreground: var(--ground);
 }
+/* on Navy Blue (the sidebar, a phone's top bar) lines and focus rings turn ivory */
+.dash-ui .bg-sidebar { --border: color-mix(in oklab, var(--ground) 24%, var(--navy)); --ring: var(--ground); }
 
 @theme inline {
   --font-sans: var(--dash-sans), ui-sans-serif, system-ui, sans-serif;

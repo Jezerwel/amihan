@@ -75,7 +75,8 @@ lower, lw, lh = trace('wordmark-lower')
 full = f'{NAME} {LINE.title().replace("And", "and")}'
 
 # the brand mark alone
-save('amihan-emblem.svg', mw, mh, put(mark, 0, 0), NAVY, NAME)
+for name, fill in (('amihan-emblem.svg', NAVY), ('amihan-emblem-white.svg', WHITE)):
+    save(name, mw, mh, put(mark, 0, 0), fill, NAME)
 
 # the primary logo: the mark above the name, the line between two rules
 W = uw
@@ -96,7 +97,8 @@ d, cap = line(lw, 0.05)
 x = mw * s + 10
 h = lh + 13 + cap
 y = (132 - h) / 2 + 8
-save('amihan-lockup.svg', x + lw, 132, put(mark, 0, 0, s) + put(lower, x, y) + put(d, x, y + h), NAVY, full)
+for name, fill in (('amihan-lockup.svg', NAVY), ('amihan-lockup-white.svg', WHITE)):
+    save(name, x + lw, 132, put(mark, 0, 0, s) + put(lower, x, y) + put(d, x, y + h), fill, full)
 
 # the favicon: the mark in white on a navy rounded square
 s = 52 / mw

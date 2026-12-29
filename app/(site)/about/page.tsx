@@ -15,8 +15,8 @@ export default function AboutPage() {
   return (
     <SiteShell back={{ href: '/', label: 'Home' }}>
       <article className="wrap prose">
-        <p className="prose__draft">Draft: the story of who runs Amihan and how it began, and its business registration, are still to be added.</p>
         <h1>About Amihan</h1>
+        <p className="prose__draft">Draft: the story of who runs Amihan and how it began, and its business registration, are still to be added.</p>
         <p>
           {site.name} runs seven places to stay in the Philippines: a beach resort in Antique and six condo residences in
           Pampanga, Quezon City, Metro Manila near NAIA, Iloilo City, Boracay and Davao City.

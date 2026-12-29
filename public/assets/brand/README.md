@@ -7,8 +7,8 @@ python scripts/build-logo.py <static Noto Serif SemiBold .ttf>
 npx svgo --precision 2 public/assets/brand/*.svg
 ```
 
-- `amihan-emblem.svg`: the brand mark alone. Used in the Dashboard.
-- `amihan-lockup.svg`: the secondary logo, the mark beside "amihan". Used in the header.
+- `amihan-emblem.svg`: the brand mark alone. `amihan-emblem-white.svg` is used in the Dashboard.
+- `amihan-lockup.svg`: the secondary logo, the mark beside "amihan". `amihan-lockup-white.svg` is used in the header.
 - `amihan-logo.svg`: the primary logo, the mark above "AMIHAN", for light grounds.
 - `amihan-logo-white.svg`: the primary logo in white. Used in the footer.
 - `amihan-favicon.svg`: the mark in white on Navy Blue. `amihan-favicon-32.png`, `/favicon.ico` and `/apple-touch-icon.png` are drawn from it.

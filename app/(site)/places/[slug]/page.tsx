@@ -35,7 +35,7 @@ export default async function PlacePage({ params }: Props) {
     <SiteShell back={{ href: `/#${p.island.toLowerCase()}`, label: 'All places' }}>
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
-      <article className="wrap place">
+      <article className="wrap place" data-island={p.island}>
         <PlaceBody p={p} />
         <MorePlaces p={p} />
       </article>

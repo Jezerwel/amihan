@@ -23,11 +23,13 @@ export function PlaceBody({ p }: { p: Property }) {
   const booking = p.bookingComUrl && <a href={p.bookingComUrl} target="_blank" rel="noopener" aria-label={`${p.name} on Booking.com`}>Booking.com</a>;
   return (
     <>
-      <h1>{p.name}</h1>
-      <p className="place__where">
-        <span>{p.location}</span>
-        <a className="link" href={mapSearch(p)} target="_blank" rel="noopener" data-assumed="">See on Google Maps</a>
-      </p>
+      <header className="place__head opens">
+        <h1>{p.name}</h1>
+        <p className="place__where">
+          <span>{p.location}</span>
+          <a className="link" href={mapSearch(p)} target="_blank" rel="noopener" data-assumed="">See on Google Maps</a>
+        </p>
+      </header>
       <Gallery photos={photosOf(p)} label={`Photographs of ${p.name}`} />
       <div className="place__grid">
         <div>

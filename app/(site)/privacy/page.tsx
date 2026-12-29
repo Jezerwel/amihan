@@ -14,8 +14,8 @@ export default function PrivacyPage() {
   return (
     <SiteShell back={{ href: '/', label: 'Home' }}>
       <article className="wrap prose">
-        <p className="prose__draft">Draft: this notice needs legal review before the site takes real requests.</p>
         <h1>Privacy notice</h1>
+        <p className="prose__draft">Draft: this notice needs legal review before the site takes real requests.</p>
         <p>
           This notice covers the booking requests you send on this website. Bookings made on Airbnb or Booking.com follow
           their own privacy notices.

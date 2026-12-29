@@ -11,7 +11,7 @@ export function SiteShell({ children, home = false, back = { href: '/', label: '
       <header className="top">
         <div className="wrap top__bar">
           <a href="/" className="top__logo" aria-label={`${site.name}, home`}>
-            <img src="/assets/brand/amihan-lockup.svg" alt="" width={170} height={52} />
+            <img src="/assets/brand/amihan-lockup-white.svg" alt="" width={170} height={52} />
           </a>
           <nav aria-label="Main" className="top__nav">
             {home ? <a href="#places">Places</a> : <a href={back.href}>{back.label}</a>}

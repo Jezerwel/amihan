@@ -16,8 +16,8 @@ export default function CancellationPage() {
   return (
     <SiteShell back={{ href: '/', label: 'Home' }}>
       <article className="wrap prose">
-        <p className="prose__draft">Draft: these terms are proposals and are not in force yet. They need Amihan&rsquo;s confirmation and a legal review.</p>
         <h1>Cancellation terms</h1>
+        <p className="prose__draft">Draft: these terms are proposals and are not in force yet. They need Amihan&rsquo;s confirmation and a legal review.</p>
         <p>
           These terms cover stays you request on this website. If you booked on Airbnb or Booking.com, the terms shown there
           apply, so please cancel there.

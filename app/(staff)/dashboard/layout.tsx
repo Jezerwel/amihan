@@ -13,10 +13,10 @@ import { signOutAction } from './actions';
 import '@/components/dashboard/tailwind.css';
 
 export const metadata: Metadata = { title: 'Dashboard | Amihan', robots: { index: false, follow: false } };
-export const viewport: Viewport = { themeColor: '#f3e9df', colorScheme: 'light' };
+export const viewport: Viewport = { themeColor: '#013160', colorScheme: 'light' };
 
 function Emblem() {
-  return <img src="/assets/brand/amihan-emblem.svg" alt="" width={24} height={24} className="size-6 object-contain" />;
+  return <img src="/assets/brand/amihan-emblem-white.svg" alt="" width={24} height={24} className="size-6 object-contain" />;
 }
 
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
@@ -44,14 +44,14 @@ export default async function DashboardLayout({ children }: { children: ReactNod
           </a>
           <Suspense><SideNav places={places} /></Suspense>
           <div className="flex items-center border-t py-2 pr-2 pl-4">
-            <span className="text-muted-foreground min-w-0 truncate text-sm" title={staff.email}>{staff.email}</span>
+            <span className="min-w-0 truncate text-sm" title={staff.email}>{staff.email}</span>
             <div className="ml-auto flex">{openSite}{signOut}</div>
           </div>
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
           {/* a phone has no sidebar: the same two links sit at the top of the page and scroll away with it */}
-          <header className="flex h-[calc(3.5rem+env(safe-area-inset-top,0px))] items-center border-b pt-[env(safe-area-inset-top,0px)] pr-2 pl-4 lg:hidden">
+          <header className="bg-sidebar text-sidebar-foreground flex h-[calc(3.5rem+env(safe-area-inset-top,0px))] items-center border-b pt-[env(safe-area-inset-top,0px)] pr-2 pl-4 lg:hidden">
             <a href="/dashboard" className="flex h-11 items-center gap-2" aria-label="Amihan Dashboard"><Emblem /><span className="font-semibold">Amihan</span></a>
             <div className="ml-auto flex">{openSite}{signOut}</div>
           </header>

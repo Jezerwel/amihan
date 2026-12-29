@@ -7,6 +7,7 @@ colors:
   action: "#076d6f"
   navy: "#013160"
   leaf: "#5c6828"
+  paper: "#ffffff"
   muted: "color-mix(in oklab, #1e1c1c 74%, #f3e9df)"
   error: "#8c1d18"
   line: "color-mix(in oklab, #1e1c1c 14%, #f3e9df)"
@@ -32,7 +33,8 @@ The live values are in `app/(site)/site.css` (public pages) and `components/dash
 ## Rules
 
 - **The brand kit's five colours** (December 2026): Warm Ivory `ground`, Charcoal `ink`, Blue Green `action`, Navy Blue `navy`, Avocado `leaf`. Muted text, lines and tints are mixes of two of them; `error` is the one addition. Do not add colours. Ask the client before changing a brand value.
-- **Where they go.** Blue Green: links, buttons, the chosen nights, the booking band. Navy Blue: the logo, the map panel, the footer. Avocado: small marks such as the amenity icons.
+- **Solid blocks, as in the kit.** Colour comes in large flat blocks with ivory text and a white logo, with Warm Ivory between them. White (`paper`) is for fields and the panel a guest books from.
+- **One colour, one meaning.** Blue Green means booking: buttons, links, the chosen nights, the booking band. Navy Blue is Amihan itself: the header, the block that opens a page, headings, the footer. Each island group has a block colour (`data-island`): Luzon Navy Blue, Visayas Avocado, Mindanao Charcoal, on the home rows, the cards and the place's page. The island or city is always written too, so colour never says it alone.
 - **Type.** The kit names TT Ramillas and Proxima Nova, which need a paid web licence. Noto Serif Display and Figtree stand in for them until there is one (`components/fonts.ts`).
 - **No gradients, no shadows, no decorative motion.** Only short colour changes on hover and focus.
 - **Spacing scale:** 4 8 12 16 24 32 48 64 96 px. Page gutter 16 / 24 / 48 px at 0 / 640 / 1024 px.
@@ -48,8 +50,8 @@ The live values are in `app/(site)/site.css` (public pages) and `components/dash
 
 ## Pages
 
-- **Home** is a list beside a map. Places run north to south, headed by where they are, because two pairs share a name. Layout, guests and price sit in the same spot on every row, so places compare down the page. The map sits on the page's Navy Blue panel, beside the heading; it stays in view on a wide screen and comes before the list on a phone. Photographs are large: 400 px wide beside the facts, the full width on a phone. Beach places lead with the beach.
-- **A place** opens with its name and photographs, then what it has beside a panel with the price and the button. On a phone the price and button stay at the bottom of the screen.
+- **Home** is a list beside a map. Places run north to south, headed by where they are, because two pairs share a name. Layout, guests and price sit in the same spot on every row, so places compare down the page. The heading and the map share one Navy Blue block under the header; the map stays in view as a panel on a wide screen and comes before the list on a phone. Photographs are large: 400 px wide against the facts on their island's colour, the full width on a phone. Beach places lead with the beach.
+- **A place** opens with its name on its island's colour, with the photographs overlapping it, then what it has beside a panel with the price and the button. On a phone the price and button stay at the bottom of the screen.
 
 ## Layout shifts
 

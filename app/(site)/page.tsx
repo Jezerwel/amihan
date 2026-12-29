@@ -34,7 +34,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
       <div className="wrap">
         <PlaceFinder>
-          <div className="intro">
+          <div className="intro opens">
             <h1>{site.tagline}</h1>
             <p>
               Seven places to stay in the Philippines: a beach resort and six condo residences, from Pampanga in the

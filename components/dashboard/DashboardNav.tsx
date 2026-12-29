@@ -17,7 +17,7 @@ const isHere = (href: string, path: string) => (href === '/dashboard' ? path ===
 
 const row = (here: boolean) => cn(
   'flex h-9 items-center gap-2 rounded-md px-2 text-sm transition-colors',
-  here ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
+  here ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
 );
 
 /** the three screens, with each place's calendar under Calendar */
@@ -32,7 +32,7 @@ export function SideNav({ places }: { places: { slug: string; where: string }[] 
         return (
           <Fragment key={href}>
             {/* on a calendar the marked row is the place's own */}
-            <Link href={href} aria-current={here && !nested ? 'page' : undefined} className={cn(row(here && !nested), here && 'text-foreground')}>
+            <Link href={href} aria-current={here && !nested ? 'page' : undefined} className={cn(row(here && !nested), here && 'font-medium')}>
               <Icon className="size-4" aria-hidden />{label}
             </Link>
             {nested && places.map((p) => {

@@ -14,8 +14,8 @@ export default function HouseRulesPage() {
   return (
     <SiteShell back={{ href: '/', label: 'Home' }}>
       <article className="wrap prose">
-        <p className="prose__draft">Draft: these rules are proposals for Amihan to confirm. A phone number for urgent help is still to be added.</p>
         <h1>House rules</h1>
+        <p className="prose__draft">Draft: these rules are proposals for Amihan to confirm. A phone number for urgent help is still to be added.</p>
         <p>Thank you for staying with us. These few rules keep each place comfortable for you, your neighbours and the next guest.</p>
 
         <h2>Arriving and leaving</h2>

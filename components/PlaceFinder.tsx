@@ -51,7 +51,7 @@ export function PlaceFinder({ children }: { children: ReactNode }) {
         {islands.map((island, g) => {
           const places = byNorthToSouth.filter((p) => p.island === island);
           return (
-            <section key={island} className="group" aria-labelledby={`g-${island}`} id={island.toLowerCase()}>
+            <section key={island} className="group" data-island={island} aria-labelledby={`g-${island}`} id={island.toLowerCase()}>
               <h2 className="group__name" id={`g-${island}`}>
                 {island}<span className="vh">, </span><span className="group__count">{countLabel(places.length)}</span>
               </h2>

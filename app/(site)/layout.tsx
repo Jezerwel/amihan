@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   viewportFit: 'cover',
-  themeColor: '#f3e9df',
+  themeColor: '#013160',
 };
 
 export default function SiteLayout({ children }: { children: ReactNode }) {

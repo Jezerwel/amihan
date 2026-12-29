@@ -4,7 +4,7 @@ import { PlacePhoto, factsLine, whereOf } from '@/components/places';
 
 export function PlaceCard({ p, sizes }: { p: Property; sizes: string }) {
   return (
-    <a href={placePath(p)} className="card">
+    <a href={placePath(p)} className="card" data-island={p.island}>
       <span className="card__photo"><PlacePhoto photo={p.photo} sizes={sizes} /></span>
       <span className="card__text">
         <h3 className="card__where">{whereOf(p)}</h3>
