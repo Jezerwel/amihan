@@ -11,10 +11,11 @@
   --navy: #013160;   /* Navy Blue: the logo, headings, what is chosen, the footer */
   --paper: #ffffff;  /* fields, and the bar at the bottom of a phone */
   --muted: color-mix(in oklab, var(--ink) 74%, var(--ground)); /* secondary text */
-  --error: #8c1d18;  /* errors only */
+  --error: #8c1d18;  /* errors, and nights a guest cannot book */
   --line: color-mix(in oklab, var(--ink) 14%, var(--ground));
   --line-strong: color-mix(in oklab, var(--ink) 32%, var(--ground));
   --line-field: color-mix(in oklab, var(--ink) 56%, var(--ground)); /* the edge of a field: at least 3:1 needed, on white and on ivory */
+  --taken: color-mix(in oklab, var(--error) 14%, var(--ground)); /* behind an unavailable night */
   --tint: color-mix(in oklab, var(--action) 10%, var(--ground));
   --quiet: color-mix(in oklab, var(--navy) 7%, var(--ground)); /* a choice not taken, a quiet button */
   --quiet-hover: color-mix(in oklab, var(--navy) 14%, var(--ground));
@@ -248,21 +249,42 @@ button, input, select, textarea { font: inherit; color: inherit; }
   --rdp-accent-color: var(--action);
   --rdp-accent-background-color: var(--tint);
   --rdp-day-width: min(48px, calc((100vw - 2 * var(--gutter)) / 7));
-  --rdp-day_button-width: 40px;
-  --rdp-day_button-height: 40px;
+  --rdp-day-height: 48px;
+  --rdp-day_button-width: 100%;
+  --rdp-day_button-height: 44px;
+  --rdp-day_button-border: 0;
+  --rdp-selected-border: 0;
+  --rdp-range_start-date-background-color: transparent;
+  --rdp-range_end-date-background-color: transparent;
   --rdp-day_button-border-radius: var(--radius);
   --rdp-disabled-opacity: 0.35;
-  --rdp-months-gap: var(--s7);
+  --rdp-months-gap: var(--s6);
   font-family: var(--text); font-variant-numeric: tabular-nums; margin: 0;
 }
 .book .rdp-caption_label { font: 500 var(--t3) var(--display); }
 .book .rdp-weekday { font-size: var(--t1); color: var(--muted); font-weight: 600; opacity: 1; }
 .book .rdp-day_button { font-size: var(--t2); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-.book .rdp-range_start .rdp-day_button, .book .rdp-range_end .rdp-day_button { background: var(--action); color: var(--ground); border-color: var(--action); }
-.book .rdp-range_middle .rdp-day_button { border-color: transparent; }
-.book .rdp-taken:not(.rdp-selected) .rdp-day_button { text-decoration: line-through; }
-.book .rdp-chevron { fill: var(--action); }
-.book .rdp-button_previous, .book .rdp-button_next { width: 44px; height: 44px; }
+/* free nights are dark and answer the pointer; nights in the past are pale; unavailable nights are red with a line through them */
+.book .rdp-day { padding: 0; }
+.book .rdp-selected { font-size: inherit; font-weight: 600; background: none; } /* the button draws the band */
+.book .rdp-day:not(.rdp-disabled) .rdp-day_button { font-weight: 600; }
+@media (hover: hover) and (pointer: fine) { .book .rdp-day:not(.rdp-disabled, .rdp-selected) .rdp-day_button:hover { background: var(--tint); } }
+.book .rdp-day.rdp-taken { opacity: 1; }
+.book .rdp-taken .rdp-day_button { width: calc(100% - 4px); margin-inline: 2px; background: var(--taken); color: var(--error); font-weight: 600; text-decoration: line-through; cursor: not-allowed; }
+/* the stay is one band from check-in to check-out; the nights up to the pointer show it before the second choice */
+.book :is(.rdp-range_middle, .rdp-preview) .rdp-day_button { background: var(--tint); border-radius: 0; }
+.book :is(.rdp-range_start, .rdp-range_end, .rdp-start) .rdp-day_button, .book .rdp-day.rdp-start .rdp-day_button:hover { background: var(--action); color: var(--ground); }
+.book .rdp-range_start:not(.rdp-range_end) .rdp-day_button { border-radius: var(--radius) 0 0 var(--radius); }
+.book .rdp-range_end:not(.rdp-range_start) .rdp-day_button { border-radius: 0 var(--radius) var(--radius) 0; }
+.book__key { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin-bottom: var(--s4); font-size: var(--t1); }
+.book__key li { display: inline-flex; align-items: center; gap: var(--s2); }
+.book__swatch { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--s1); font-weight: 600; }
+.book__swatch--taken { background: var(--taken); color: var(--error); text-decoration: line-through; }
+.book__swatch--chosen { background: var(--action); color: var(--ground); }
+.book .rdp-chevron { fill: var(--navy); }
+.book .rdp-nav { gap: var(--s2); }
+.book .rdp-button_previous, .book .rdp-button_next { width: 44px; height: 44px; border-radius: 50%; background: var(--quiet); }
+@media (hover: hover) and (pointer: fine) { .book :is(.rdp-button_previous, .rdp-button_next):not(:disabled, [aria-disabled="true"]):hover { background: var(--quiet-hover); } }
 /* the server draws two months; a phone shows one, before and after the page runs */
 @media (max-width: 759px) { .book .rdp-month + .rdp-month { display: none; } }
 /* two lines tall: the longest hint wraps to two lines on a phone, so changing hints never move the page */
@@ -308,12 +330,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .book__photo { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); background: var(--line); }
 .book__place { font: 500 var(--t3) var(--display); }
 .book__sum { display: grid; gap: var(--s2); }
-.book__sum div { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: var(--s4); }
+.book__sum div { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: var(--s3); }
 .book__sum dt { color: var(--muted); }
 /* left-aligned at a fixed column: when a date or the price arrives, nothing to its left moves */
 .book__sum dd { white-space: nowrap; font-variant-numeric: tabular-nums; }
 /* a fixed height, so the line does not grow when the heading face arrives or the total appears */
-.book__total { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: var(--s4); align-items: center; height: 56px; padding-top: var(--s3); border-top: 1px solid var(--line); font-weight: 600; }
+.book__total { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: var(--s3); align-items: center; height: 56px; padding-top: var(--s3); border-top: 1px solid var(--line); font-weight: 600; }
 .book__total span:last-child { font: 500 var(--t4)/1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .book__fine { color: var(--muted); font-size: var(--t1); }
 .book__submit { width: 100%; }

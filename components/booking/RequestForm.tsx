@@ -43,6 +43,8 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
   const { firstCheckIn, lastCheckOut } = bookingWindow(today);
   const [checkIn, setCheckIn] = useState<IsoDate>();
   const [checkOut, setCheckOut] = useState<IsoDate>();
+  /** the date under the pointer or the focus: while a guest chooses a check-out, the nights up to it show */
+  const [over, setOver] = useState<IsoDate>();
   const [guests, setGuests] = useState(Math.min(2, place.guests));
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
@@ -75,6 +77,8 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
   const limit = checkIn ? lastCheckOutAfter(checkIn, taken, lastCheckOut) : lastCheckOut;
   const stay = checkIn && checkOut ? { checkIn, checkOut } : null;
   const nights = stay ? nightsOf(stay) : 0;
+  /** a taken night is unavailable, except as the check-out day of the stay being chosen: the guest leaves that morning */
+  const isTaken = (d: IsoDate) => takenNights.has(d) && !(choosingOut && d === limit) && d !== checkOut;
 
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
@@ -201,6 +205,10 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
               )}
             </div>
             <div id="f-dates" tabIndex={-1} className="book__calendar" data-calendar-ready={ready} {...(errors.dates ? { 'aria-describedby': 'e-dates' } : {})}>
+              <ul className="book__key">
+                <li><span className="book__swatch book__swatch--taken" aria-hidden="true">8</span> Unavailable</li>
+                <li><span className="book__swatch book__swatch--chosen" aria-hidden="true">8</span> Your stay</li>
+              </ul>
               <DayPicker
                 mode="range"
                 numberOfMonths={oneMonth ? 1 : 2}
@@ -217,12 +225,23 @@ export function RequestForm({ place, taken, today, turnstileSiteKey }: {
                   if (choosingOut && d > checkIn!) return d > limit;
                   return !canCheckIn(d);
                 }}
-                modifiers={{ taken: (date: Date) => takenNights.has(fromLocalDate(date)) }}
-                modifiersClassNames={{ taken: 'rdp-taken' }}
+                onDayMouseEnter={(date) => setOver(fromLocalDate(date))}
+                onDayMouseLeave={() => setOver(undefined)}
+                onDayFocus={(date) => setOver(fromLocalDate(date))}
+                onDayBlur={() => setOver(undefined)}
+                modifiers={{
+                  start: (date: Date) => choosingOut && fromLocalDate(date) === checkIn,
+                  taken: (date: Date) => isTaken(fromLocalDate(date)),
+                  preview: (date: Date) => {
+                    const d = fromLocalDate(date);
+                    return choosingOut && !!over && over <= limit && d > checkIn! && d <= over;
+                  },
+                }}
+                modifiersClassNames={{ taken: 'rdp-taken', preview: 'rdp-preview', start: 'rdp-start' }}
                 labels={{
-                  // the line through a taken night, in words for a screen reader
+                  // the red of a taken night, in words for a screen reader
                   labelDayButton: (date, m) =>
-                    `${m.today ? 'Today, ' : ''}${formatDate(fromLocalDate(date))}${m.selected ? ', chosen' : ''}${m.taken ? ', taken' : ''}`,
+                    `${m.today ? 'Today, ' : ''}${formatDate(fromLocalDate(date))}${m.selected ? ', chosen' : ''}${m.taken ? ', unavailable' : ''}`,
                 }}
               />
             </div>

@@ -45,6 +45,7 @@ The live values are in `app/(site)/site.css` (public pages) and `components/dash
 - **Numbers that change are tabular** (`font-variant-numeric: tabular-nums`): prices, totals, counts, dates, timers.
 - **The tagline** ("Places that feel like home") is the home heading and sits under the footer logo, nowhere else.
 - **No helper text or secondary labels.** A label names the field. If a screen needs an explanation to make sense, fix the layout.
+- **The guest calendar** shows unavailable nights in the error red, on a red tint and with a line through them, so colour is never the only sign; nights in the past are only pale. The chosen stay is one Blue Green band. A key above the months names the two.
 - **Contrast.** Text is at least 4.5:1 on its ground, the edge of a field at least 3:1 (`line-field`).
 - **Controls.** Buttons and fields on the public pages are at least 44 px tall. Focus is a 2 px outline in the action colour.
 - **Errors** sit beside the field that caused them, in words, never by colour alone, and say what to do next.
