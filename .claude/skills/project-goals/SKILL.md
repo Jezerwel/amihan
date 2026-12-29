@@ -7,7 +7,7 @@ description: What success is for Amihan, in priority order, and how to check eac
 
 **Success** (PRODUCT.md): a guest finds the right place and sends a request Staff can accept, or opens its listing on another channel.
 
-The order below is Claude's guess. The owner has not ranked these. When two compete, the higher one wins.
+The owner confirmed this order on 29 December 2026. When two compete, the higher one wins.
 
 | | Goal | It holds when |
 |---|---|---|
