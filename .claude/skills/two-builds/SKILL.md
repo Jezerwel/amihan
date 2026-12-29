@@ -1,6 +1,6 @@
 ---
 name: two-builds
-description: Build one feature twice with agents that never see each other's work, have two blind reviewers try to break both, and keep the version that passes. Use only when asked for two builds, two builders or blind reviewers. It starts at least four agents.
+description: Build one feature twice with agents that never see each other's work, have two blind reviewers try to break both, and keep the version that passes. Use when asked for it, or for big or risky work such as a redesign or a change to booking, guests' IDs or Staff access. Not for ordinary fixes: it starts at least four agents.
 ---
 
 # Two builds, two blind reviewers
