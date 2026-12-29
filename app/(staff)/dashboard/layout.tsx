@@ -13,10 +13,10 @@ import { signOutAction } from './actions';
 import '@/components/dashboard/tailwind.css';
 
 export const metadata: Metadata = { title: 'Dashboard | Amihan', robots: { index: false, follow: false } };
-export const viewport: Viewport = { themeColor: '#f3eee5', colorScheme: 'light' };
+export const viewport: Viewport = { themeColor: '#f3e9df', colorScheme: 'light' };
 
 function Emblem() {
-  return <img src="/assets/brand/amihan-emblem.svg" alt="" width={24} height={24} className="size-6" />;
+  return <img src="/assets/brand/amihan-emblem.svg" alt="" width={24} height={24} className="size-6 object-contain" />;
 }
 
 export default async function DashboardLayout({ children }: { children: ReactNode }) {

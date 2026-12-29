@@ -13,7 +13,7 @@ The guest's job on the site: see what each place is, where it is and what it cos
 
 ## Product Purpose
 
-The website of Amihan Luxury Estate Collection. It shows the group's seven places to stay, takes booking requests on the Direct channel, and sends guests who prefer them to Airbnb or Booking.com. Staff decide on requests and see every place's calendar in the Dashboard. Success is a guest who finds the right place and sends a request Staff can accept, or opens its listing on another channel.
+The website of Amihan Stays and Resorts. It shows the group's seven places to stay, takes booking requests on the Direct channel, and sends guests who prefer them to Airbnb or Booking.com. Staff decide on requests and see every place's calendar in the Dashboard. Success is a guest who finds the right place and sends a request Staff can accept, or opens its listing on another channel.
 
 ## Positioning
 
@@ -33,15 +33,15 @@ Open decision (not confirmed by the client). What the repository shows: one grou
 - **Content lives in `lib/site.ts`.** One resort (Amihan Sol del Mar Resort, Antique) and six residences: Saint Dominique (Iloilo City), SMDC Residence (Pampanga), SMDC Residence (Quezon City), Coastal Coast Residence (Boracay), Megaworld Residence (NAIA, Metro Manila), Megaworld Residence (Davao City).
 - **Proof of identity is sensitive personal information** (Data Privacy Act of 2012): collected with consent, kept private, deleted on a schedule (docs/adr/0004). The privacy notice (`/privacy`) is a draft that needs legal review.
 - **Place details** open in a dialog on desktop and a drawer on phones, and each place has its own page at `/places/<slug>` to share and to be found by search engines.
-- **Terminology.** The group is "Amihan Luxury Estate Collection" ("Amihan" for short). A "destination" or "place" is any of the seven; a "residence" is a condo unit; "the resort" is Sol del Mar. The main action is "Book a stay"; on a place it is "Request to book". Booking words are defined in GLOSSARY.md.
+- **Terminology.** The group is "Amihan Stays and Resorts" ("Amihan" for short). A "destination" or "place" is any of the seven; a "residence" is a condo unit; "the resort" is Sol del Mar. The main action is "Book a stay"; on a place it is "Request to book". Booking words are defined in GLOSSARY.md.
 - **Not yet supplied:** each place's real Airbnb URL (links open an Airbnb city search until then).
 
 ## Brand Commitments
 
 - **Amihan replaces Alibio.** Alibio and its design system are retired and must not steer new work.
 - **Names come from the client's brand board and are not final.** Each destination also has a brand-board icon (`mark` in `lib/site.ts`).
-- **Logos:** `public/assets/brand/amihan-emblem.svg`, `amihan-lockup.svg`, `amihan-logo.svg`, `amihan-logo-cream.svg`, built by `scripts/build-logo.py` from the brand board.
-- **Tagline:** "Where the Breeze Leads You Home".
+- **Logos:** `public/assets/brand/amihan-emblem.svg`, `amihan-lockup.svg`, `amihan-logo.svg`, `amihan-logo-white.svg`, traced by `scripts/build-logo.py` from the client's brand kit (December 2026).
+- **Tagline:** "Places that feel like home".
 - **Voice (confirmed December 2026): hospitable and welcoming.** Amihan speaks as a host welcoming a guest, "we" to "you": thank and welcome the guest, say what happens next, ask kindly ("Please…"), apologise once when we let them down. Warmth comes from what we do, not from adjectives or exclamation marks; facts the guest compares still come first. Buttons are a verb and an object; sentence case; pesos as ₱2,400; 24-hour times. Staff screens stay plain. Details in `.ghost/foundation.voice.md`.
 
 ## Evidence on Hand

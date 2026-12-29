@@ -1,156 +1,105 @@
-"""Build the Amihan logo files as SVG: the emblem (the A of wind strokes over a sun, an island and the sea) and the
-AMIHAN wordmark in Cinzel outlines. Run from the project root with the two font files beside it:
+"""Build the Amihan logo files as SVG. The brand kit came as one flat picture, so the mark and the two wordmarks are
+traced from the crops of it in scripts/brand/; the line under the name is set in Noto Serif SemiBold. Run from
+the project root (needs potracer, fonttools, pillow, numpy):
 
-    python scripts/build-logo.py <dir with cinzel-500.ttf> public/assets/brand
+    python scripts/build-logo.py <static Noto Serif SemiBold .ttf>
 
-Emblem coordinates are in the 840 x 640 space of the brand image's enlarged crop, traced by eye."""
+To change the line under the name, change LINE and run this again. When the original logo files arrive, use those."""
 import sys
 from pathlib import Path
-from fontTools.ttLib import TTFont
+
+import numpy as np
+import potrace
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
+from fontTools.ttLib import TTFont
+from PIL import Image, ImageDraw, ImageFilter
 
-FONTS, OUT = Path(sys.argv[1]), Path(sys.argv[2])
-OUT.mkdir(parents=True, exist_ok=True)
-
-GOLD = ('#d8b878', '#b38c4f', '#8f6b34')   # light, mid, deep: the brushed gold of the board
-GREEN = '#1e3a2b'
-CREAM = '#f3eee5'
-
-# ---------------------------------------------------------------- the emblem (viewBox 60 40 680 590)
-EMBLEM = {
-    # the A: a thin left leg rising to the apex, a wider right leg falling to the sun
-    'leg_l': 'M64 554 C166 434 294 232 398 42 C405 36 416 38 420 46 C324 240 204 446 100 554 Z',
-    'leg_r': 'M400 48 C406 36 424 34 432 44 L542 334 C528 344 506 348 488 344 Z',
-    # three wind sweeps, the crossbar: each a crescent from the left leg out to a fine tip
-    'wind_1': 'M318 300 C410 262 520 196 604 92 C613 86 618 94 612 101 C548 206 440 284 336 326 Z',
-    'wind_2': 'M302 350 C420 306 556 250 650 142 C659 136 664 144 657 151 C580 266 440 330 318 380 Z',
-    'wind_3': 'M266 388 C368 290 518 246 622 288 C678 310 714 364 718 442 C719 451 709 453 706 444 '
-              'C690 380 652 338 602 320 C510 288 390 324 294 416 Z',
-    # the sun behind the island, cut at the horizon
-    'sun': 'M430 456 A88 88 0 0 1 606 456 Z',
-    # the island
-    'island': 'M292 458 C330 446 368 436 400 426 C428 416 448 400 470 398 C488 397 500 410 520 418 '
-              'C556 430 600 442 652 458 Z',
-    # the water: a horizon and its reflection lines
-    'water': ('M300 468 H784 V474 H300 Z M436 490 H700 V495 H436 Z M466 509 H668 V514 H466 Z '
-              'M492 527 H636 V531 H492 Z M518 544 H602 V548 H518 Z'),
-    # the waves: gold above, deep green below, both tapering to the right
-    'wave_gold': 'M58 556 C184 464 320 442 432 474 C536 504 618 526 726 506 C642 548 540 544 430 506 '
-                 'C322 474 192 490 58 556 Z',
-    'wave_green': 'M80 568 C206 498 330 514 430 554 C524 592 628 586 728 506 C672 606 550 644 426 616 '
-                  'C318 592 218 546 80 568 Z',
-}
-GOLD_PARTS = ['leg_l', 'leg_r', 'wind_1', 'wind_2', 'wind_3', 'sun', 'water', 'wave_gold']
-GREEN_PARTS = ['island', 'wave_green']
-VB = (60, 36, 732, 600)   # x, y, w, h
+FONT = TTFont(sys.argv[1])
+SRC, OUT = Path('scripts/brand'), Path('public/assets/brand')
+NAME, LINE = 'Amihan', 'STAYS AND RESORTS'
+NAVY, WHITE = '#013160', '#ffffff'
+RIDGE = [(139, 144), (149, 138.6), (156, 135.2), (161, 136.2), (166.3, 139.2), (173, 138.8), (178, 142), (183.5, 146), (188, 144.8), (195, 147.8), (206, 152.2)]
+UP = 8  # trace at 8x, so the curves come from the picture's soft edges and not its pixels
 
 
-def emblem_group(gold='url(#amihan-gold)', green=GREEN):
-    g = [f'<path fill="{gold}" d="{EMBLEM[k]}"/>' for k in GOLD_PARTS]
-    g += [f'<path fill="{green}" d="{EMBLEM[k]}"/>' for k in GREEN_PARTS]
-    return '\n'.join(g)
+def trace(name):
+    """a white-on-colour crop as (path d, width, height), cropped to the drawing, in the crop's own pixels"""
+    im = Image.open(SRC / f'{name}.png')
+    im = im.resize((im.width * UP, im.height * UP), Image.LANCZOS).filter(ImageFilter.GaussianBlur(UP * 0.45))
+    lo, hi = np.percentile(np.asarray(im), 5), np.percentile(np.asarray(im), 99)
+    im = im.point(lambda v: 255 if v > (lo + hi) / 2 else 0)
+    if name == 'mark':  # the island's ridge across the sun is thinner than the picture's pixels, so it is drawn here
+        ImageDraw.Draw(im).line([(x * UP, y * UP) for x, y in RIDGE], fill=0, width=round(1.3 * UP), joint='curve')
+    curves = potrace.Bitmap(np.asarray(im) == 0).trace(turdsize=UP * UP * 4, alphamax=1.1, opttolerance=2.5)
+    pts = [p for c in curves for s in c.segments for p in ((s.c, s.end_point) if s.is_corner else (s.c1, s.c2, s.end_point))]
+    x0, y0 = min(p.x for p in pts), min(p.y for p in pts)
+    x1, y1 = max(p.x for p in pts), max(p.y for p in pts)
+    f = lambda p: f'{(p.x - x0) / UP:.2f} {(p.y - y0) / UP:.2f}'
+    d = ''
+    for c in curves:
+        d += f'M{f(c.start_point)}'
+        for s in c.segments:
+            d += f'L{f(s.c)}L{f(s.end_point)}' if s.is_corner else f'C{f(s.c1)} {f(s.c2)} {f(s.end_point)}'
+        d += 'Z'
+    return d, (x1 - x0) / UP, (y1 - y0) / UP
 
 
-GRAD = ('<defs><linearGradient id="amihan-gold" x1="0" y1="0" x2="1" y2="1">'
-        f'<stop offset="0" stop-color="{GOLD[0]}"/><stop offset=".55" stop-color="{GOLD[1]}"/>'
-        f'<stop offset="1" stop-color="{GOLD[2]}"/></linearGradient></defs>')
+def line(width, tracking):
+    """LINE as an outline `width` wide with its baseline at 0; returns (path d, cap height)"""
+    glyphs, cmap, hmtx = FONT.getGlyphSet(), FONT.getBestCmap(), FONT['hmtx']
+    upm = FONT['head'].unitsPerEm
+    advance = sum(hmtx[cmap[ord(c)]][0] for c in LINE) + tracking * upm * (len(LINE) - 1)
+    s, x, pen = width / advance, 0, SVGPathPen(glyphs, ntos=lambda v: f'{v:.2f}')
+    for c in LINE:
+        g = cmap[ord(c)]
+        glyphs[g].draw(TransformPen(pen, (s, 0, 0, -s, x * s, 0)))
+        x += hmtx[g][0] + tracking * upm
+    return pen.getCommands(), FONT['OS/2'].sCapHeight * s
 
 
-# ---------------------------------------------------------------- type as outlines
-def text_path(font_file, text, size, x, y, tracking=0.0):
-    """the outline of `text` with its baseline at y, starting at x; returns (path d, advance width)"""
-    f = TTFont(font_file)
-    gs, cmap, hmtx, upm = f.getGlyphSet(), f.getBestCmap(), f['hmtx'], f['head'].unitsPerEm
-    s = size / upm
-    pen = SVGPathPen(gs)
-    cx = 0.0
-    for ch in text:
-        if ch == ' ':
-            cx += hmtx[cmap[32]][0] * s + tracking * size
-            continue
-        name = cmap[ord(ch)]
-        gs[name].draw(TransformPen(pen, (s, 0, 0, -s, x + cx, y)))
-        cx += hmtx[name][0] * s + tracking * size
-    return pen.getCommands(), cx - tracking * size
+def put(d, x, y, scale=1.0):
+    return f'<path fill-rule="evenodd" transform="translate({x:.2f} {y:.2f}) scale({scale:.4f})" d="{d}"/>'
 
 
-CINZEL = FONTS / 'cinzel-600.ttf'
+def save(name, w, h, body, fill, label):
+    (OUT / name).write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.1f} {h:.1f}" width="{w:.0f}" height="{h:.0f}" '
+        f'role="img" aria-label="{label}"><g fill="{fill}">{body}</g></svg>\n', encoding='utf-8')
+    print(f'{name}  {w:.0f} x {h:.0f}')
 
 
-def stacked(gold, green, word, sub, name):
-    """the full logo: the emblem, AMIHAN, and LUXURY ESTATE COLLECTION between two rules"""
-    W = 900
-    ex, ey, ew, eh = VB
-    scale = 600 / ew
-    tx = (W - ew * scale) / 2
-    parts = [f'<g transform="translate({tx - ex * scale:.1f} {-ey * scale:.1f}) scale({scale:.4f})">{emblem_group(gold, green)}</g>']
-    top = eh * scale + 40
-    d, w = text_path(CINZEL, 'AMIHAN', 150, 0, 0, tracking=0.06)
-    parts.append(f'<path fill="{word}" transform="translate({(W - w) / 2:.1f} {top + 112:.1f})" d="{d}"/>')
-    d2, w2 = text_path(CINZEL, 'LUXURY ESTATE COLLECTION', 34, 0, 0, tracking=0.14)
-    y2 = top + 190
-    parts.append(f'<path fill="{sub}" transform="translate({(W - w2) / 2:.1f} {y2:.1f})" d="{d2}"/>')
-    gap, rule = 22, 70
-    parts.append(f'<rect fill="{sub}" x="{(W - w2) / 2 - gap - rule:.1f}" y="{y2 - 13:.1f}" width="{rule}" height="2"/>')
-    parts.append(f'<rect fill="{sub}" x="{(W + w2) / 2 + gap:.1f}" y="{y2 - 13:.1f}" width="{rule}" height="2"/>')
-    H = y2 + 24
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H:.0f}" width="{W}" height="{H:.0f}" '
-           f'role="img" aria-label="Amihan Luxury Estate Collection">{GRAD}' + '\n'.join(parts) + '</svg>\n')
-    (OUT / name).write_text(svg, encoding='utf-8')
+mark, mw, mh = trace('mark')
+upper, uw, uh = trace('wordmark')
+lower, lw, lh = trace('wordmark-lower')
+full = f'{NAME} {LINE.title().replace("And", "and")}'
 
+# the brand mark alone
+save('amihan-emblem.svg', mw, mh, put(mark, 0, 0), NAVY, NAME)
 
-def lockup(gold, green, word, sub, name):
-    """the nav lockup: the emblem, then AMIHAN over LUXURY ESTATE COLLECTION"""
-    ex, ey, ew, eh = VB
-    H = 200
-    scale = H / eh
-    emb_w = ew * scale
-    parts = [f'<g transform="translate({-ex * scale:.1f} {-ey * scale:.1f}) scale({scale:.4f})">{emblem_group(gold, green)}</g>']
-    x = emb_w + 28
-    d, w = text_path(CINZEL, 'AMIHAN', 108, 0, 0, tracking=0.06)
-    parts.append(f'<path fill="{word}" transform="translate({x:.1f} 128)" d="{d}"/>')
-    d2, w2 = text_path(CINZEL, 'LUXURY ESTATE COLLECTION', 29, 0, 0, tracking=0.12)
-    s2 = w / w2   # the subline spans the wordmark exactly
-    parts.append(f'<path fill="{sub}" transform="translate({x + 2:.1f} 182) scale({s2:.4f} 1)" d="{d2}"/>')
-    W = x + w + 4
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H}" width="{W:.0f}" height="{H}" '
-           f'role="img" aria-label="Amihan Luxury Estate Collection">{GRAD}' + '\n'.join(parts) + '</svg>\n')
-    (OUT / name).write_text(svg, encoding='utf-8')
+# the primary logo: the mark above the name, the line between two rules
+W = uw
+text_w = W * 0.66
+d, cap = line(text_w, 0.06)
+top = mh + 18
+base = top + uh + 11 + cap
+rule = (W - text_w) / 2 - 10
+body = (put(mark, (W - mw) / 2 - 4, 0) + put(upper, 0, top) + put(d, (W - text_w) / 2, base)
+        + ''.join(f'<rect x="{x:.2f}" y="{base - cap / 2 - .5:.2f}" width="{rule:.2f}" height="1"/>' for x in (0, W - rule)))
+save('amihan-logo.svg', W, base + 1, body, NAVY, full)
+save('amihan-logo-white.svg', W, base + 1, body, WHITE, full)
 
+# the secondary logo: the mark beside the name. The line runs the name's full width, without the kit's two rules, so
+# it can still be read at the header's size
+s = 132 / mh
+d, cap = line(lw, 0.05)
+x = mw * s + 10
+h = lh + 13 + cap
+y = (132 - h) / 2 + 8
+save('amihan-lockup.svg', x + lw, 132, put(mark, 0, 0, s) + put(lower, x, y) + put(d, x, y + h), NAVY, full)
 
-def emblem(gold, green, name, pad=0):
-    x, y, w, h = VB
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x - pad} {y - pad} {w + 2 * pad} {h + 2 * pad}" '
-           f'width="{w + 2 * pad}" height="{h + 2 * pad}" role="img" aria-label="Amihan">{GRAD}'
-           f'{emblem_group(gold, green)}</svg>\n')
-    (OUT / name).write_text(svg, encoding='utf-8')
-
-
-emblem('url(#amihan-gold)', GREEN, 'amihan-emblem.svg', pad=20)
-stacked('url(#amihan-gold)', GREEN, GREEN, GOLD[2], 'amihan-logo.svg')
-stacked('url(#amihan-gold)', CREAM, CREAM, GOLD[0], 'amihan-logo-cream.svg')   # on the deep green band
-lockup('url(#amihan-gold)', GREEN, GREEN, GOLD[2], 'amihan-lockup.svg')
-print('wrote', sorted(p.name for p in OUT.glob('amihan-*.svg')))
-
-
-def favicon(name):
-    """the favicon: the emblem in gold and cream on a deep green rounded square, without the fine water lines,
-    so it still reads at 16 to 32 px"""
-    x, y, w, h = VB
-    side = 64
-    pad = 7
-    scale = (side - 2 * pad) / max(w, h)
-    ox = pad + ((side - 2 * pad) - w * scale) / 2 - x * scale
-    oy = pad + ((side - 2 * pad) - h * scale) / 2 - y * scale + 1
-    gold = [k for k in GOLD_PARTS if k != 'water']
-    body = '\n'.join([f'<path fill="url(#amihan-gold)" d="{EMBLEM[k]}"/>' for k in gold] +
-                     [f'<path fill="{CREAM}" d="{EMBLEM[k]}"/>' for k in GREEN_PARTS])
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {side} {side}" width="{side}" height="{side}">{GRAD}'
-           f'<rect width="{side}" height="{side}" rx="14" fill="{GREEN}"/>'
-           f'<g transform="translate({ox:.2f} {oy:.2f}) scale({scale:.5f})">{body}</g></svg>\n')
-    (OUT / name).write_text(svg, encoding='utf-8')
-
-
-favicon('amihan-favicon.svg')
-print('wrote amihan-favicon.svg')
+# the favicon: the mark in white on a navy rounded square
+s = 52 / mw
+(OUT / 'amihan-favicon.svg').write_text(
+    f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" rx="14" '
+    f'fill="{NAVY}"/><g fill="{WHITE}">{put(mark, 6, (64 - mh * s) / 2, s)}</g></svg>\n', encoding='utf-8')

@@ -9,7 +9,7 @@ import { siteIcons } from '@/lib/head';
 // The public pages' root layout: the two faces and the one stylesheet (site.css), both in the page head, so nothing
 // arrives after the first paint. The Dashboard has its own root layout in app/(staff).
 
-const title = 'Amihan Luxury Estate Collection: condos and a resort in the Philippines';
+const title = 'Amihan Stays and Resorts: condos and a resort in the Philippines';
 const howToBook = directChannelOn ? 'Send us a request, or book on Airbnb.' : 'Book on Airbnb.';
 const description =
   `Six condo residences and a beach resort, from Boracay and Antique to Iloilo, Manila and Davao. See each place. ${howToBook}`;
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   viewportFit: 'cover',
-  themeColor: '#f3eee5',
+  themeColor: '#f3e9df',
 };
 
 export default function SiteLayout({ children }: { children: ReactNode }) {

@@ -157,7 +157,7 @@ export async function addStaff(email: string): Promise<ActionResult> {
   if (error) return no('Could not add this person.');
   const told = await sendMail(parsed.data, {
     subject: 'You can now use the Amihan Dashboard',
-    text: `You have been added as Amihan staff.\n\nSign in with this email address at:\n${siteUrl()}/sign-in\n\nAmihan Luxury Estate Collection`,
+    text: `You have been added as Amihan staff.\n\nSign in with this email address at:\n${siteUrl()}/sign-in\n\nAmihan Stays and Resorts`,
   });
   return done(`Added ${parsed.data}. ${told ? 'We emailed them how to sign in.' : `The email to them did not go out: ask them to sign in at ${siteUrl()}/sign-in.`}`);
 }

@@ -41,7 +41,7 @@ welcome is for guests.
   "Send request", "Book on Airbnb".
 - Sentence case everywhere; no exclamation marks.
 - Pesos as ₱2,400; times in 24-hour form (14:00, 11:00).
-- The group is "Amihan Luxury Estate Collection", "Amihan" for short. A place
+- The group is "Amihan Stays and Resorts", "Amihan" for short. A place
   or destination is any of the seven; a residence is a condo unit; "the
   resort" is Sol del Mar.
 - Booking words follow GLOSSARY.md: Booking request, Reservation, Blocked

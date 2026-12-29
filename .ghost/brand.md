@@ -1,11 +1,11 @@
 ---
-for: Any task that should express Amihan Luxury Estate Collection.
+for: Any task that should express Amihan Stays and Resorts.
 ---
 
 Amihan is one group's seven places to stay in the Philippines: a beach resort
-and six condo residences. The page lists the places beside a map, on a warm
-cream ground with Gloock headings and few colours, facts before mood. We speak as a host welcoming a guest: warm,
-plain, never selling. Tagline: "Where the Breeze Leads You Home".
+and six condo residences. The page lists the places beside a map, on a Warm
+Ivory ground with Noto Serif Display headings and the brand kit's colours, facts before mood. We speak as a host welcoming a guest: warm,
+plain, never selling. Tagline: "Places that feel like home".
 
 A guest compares these places with other Airbnb listings, so the facts they
 compare (place, type, guests, size, price a night) come first. A person
@@ -17,7 +17,7 @@ Brand-only refusals:
   numbers, awards, press or Airbnb badges. None exist; truth over polish.
 - Never use the retired Alibio system or the first Amihan design's EB Garamond
   and Jost.
-- Never fill with gold or add a second deep green field.
+- Never use the retired gold, cream and deep green palette or its logo.
 - Never set type in italics, uppercase labels or negative tracking.
 
 PRODUCT.md and DESIGN.md are the long-form sources; read DESIGN.md for colour,

@@ -22,7 +22,7 @@ private and deleted on a schedule.
 ## Rules
 
 - The calendar offers only free nights; blocked nights are struck through.
-  Selected dates use the action green.
+  Selected dates use the action colour.
 - Show the estimated total (price a night × nights) before sending, and say
   Staff confirm the final amount when they accept.
 - Errors sit beside the field that caused them, in words; a form-level alert has

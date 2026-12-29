@@ -1,14 +1,16 @@
 # Logos
 
-The Amihan Luxury Estate Collection logos, traced from the client's brand board and built as SVG by `scripts/build-logo.py` (the emblem as paths, the type as Cinzel outlines). Rebuild them with:
+The Amihan Stays and Resorts logos, one colour each. The client's brand kit (December 2026) came as a flat picture, so `scripts/build-logo.py` traces the mark and the wordmarks from crops of it (`scripts/brand/`) and sets the line under the name in Noto Serif SemiBold. The kit's picture says "Group of Properties" there; the client chose "Stays and Resorts". Replace these with the original logo files when they arrive. To rebuild:
 
 ```
-python scripts/build-logo.py <dir with cinzel-500.ttf> public/assets/brand
+python scripts/build-logo.py <static Noto Serif SemiBold .ttf>
+npx svgo --precision 2 public/assets/brand/*.svg
 ```
 
-- `amihan-emblem.svg`: the emblem alone, the A of wind strokes over a sun, an island and the sea, in brushed gold and deep green. Used as the favicon.
-- `amihan-lockup.svg`: the emblem beside "AMIHAN" over "LUXURY ESTATE COLLECTION". Used in the site's nav at 40px tall (32px on a phone).
-- `amihan-logo.svg`: the full logo, the emblem above "AMIHAN" and "LUXURY ESTATE COLLECTION" between two rules, in green and gold for light grounds.
-- `amihan-logo-cream.svg`: the full logo in cream and gold for the deep green footer band. Used there at 120px tall (96px on a phone).
+- `amihan-emblem.svg`: the brand mark alone. Used in the Dashboard.
+- `amihan-lockup.svg`: the secondary logo, the mark beside "amihan". Used in the header.
+- `amihan-logo.svg`: the primary logo, the mark above "AMIHAN", for light grounds.
+- `amihan-logo-white.svg`: the primary logo in white. Used in the footer.
+- `amihan-favicon.svg`: the mark in white on Navy Blue. `amihan-favicon-32.png`, `/favicon.ico` and `/apple-touch-icon.png` are drawn from it.
 
-Colours: brushed gold `#d8b878` / `#b38c4f` / `#8f6b34` (a gradient), deep green `#1e3a2b`, cream `#f3eee5`. Never stretch or redraw a logo, recolour it outside these colours, or set it on a photograph.
+Colours: Navy Blue `#013160` on light grounds, white on the kit's colours. Never stretch or redraw a logo, or recolour it outside these.

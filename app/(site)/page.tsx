@@ -35,9 +35,10 @@ export default function Home() {
       <div className="wrap">
         <PlaceFinder>
           <div className="intro">
-            <h1>Seven places to stay in the Philippines</h1>
+            <h1>{site.tagline}</h1>
             <p>
-              A beach resort and six condo residences, from Pampanga in the north to Davao in the south,
+              Seven places to stay in the Philippines: a beach resort and six condo residences, from Pampanga in the
+              north to Davao in the south,
               from <span data-assumed="" className="num">{peso(lowestPrice)}</span> a night.
             </p>
           </div>

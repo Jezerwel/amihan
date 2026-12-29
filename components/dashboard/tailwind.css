@@ -2,11 +2,11 @@
 @import 'tailwindcss';
 
 :root:has(.dash-ui) {
-  /* the site's five colours (app/(site)/site.css); every shadcn name below maps to one of them, or a mix of two */
-  --ground: #f3eee5;
-  --ink: #1b2620;
-  --muted-ink: #596059;
-  --action: #2e5741;
+  /* the site's colours (app/(site)/site.css); every shadcn name below maps to one of them, or a mix of two */
+  --ground: #f3e9df;
+  --ink: #1e1c1c;
+  --muted-ink: color-mix(in oklab, var(--ink) 74%, var(--ground));
+  --action: #076d6f;
   --error: #8c1d18;
 
   --background: var(--ground);
@@ -96,7 +96,7 @@ body:has(.dash-ui) { background: var(--background); color: var(--foreground); fo
 .dash-cal .rdp-caption_label { font-weight: 500; }
 .dash-cal .rdp-weekday { opacity: 1; color: var(--muted-foreground); font-size: 14px; font-weight: 500; }
 .dash-cal .rdp-today:not(.rdp-outside) { color: var(--primary); font-weight: 600; }
-/* who has a night, in the five colours: Direct is the action colour, a request its tint, Airbnb ink, Booking.com a
+/* who has a night, in the site's colours: Direct is the action colour, a request its tint, Airbnb ink, Booking.com a
    mid grey well apart from the request's tint, a staff block a dashed outline (no gradients) */
 .dash-cal .cal-direct .rdp-day_button, .cal-swatch--direct { background: var(--action); color: var(--ground); }
 .dash-cal .cal-requested .rdp-day_button, .cal-swatch--requested { background: color-mix(in oklab, var(--action) 18%, var(--ground)); color: var(--action); }

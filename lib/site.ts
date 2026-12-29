@@ -1,4 +1,4 @@
-// Amihan Luxury Estate Collection: the content in one place. The seven destinations and their names come from the
+// Amihan Stays and Resorts: the content in one place. The seven destinations and their names come from the
 // client's brand board (the names are not final). Districts, prices, sizes, amenities, summaries and
 // photographs are stand-ins until the real listings arrive, except Boracay's district, summary and photographs; replace each `airbnbUrl` and `bookingComUrl` (city searches for now) with the listing's own link.
 
@@ -48,9 +48,9 @@ export type Property = {
 };
 
 export const site = {
-  name: 'Amihan Luxury Estate Collection',
+  name: 'Amihan Stays and Resorts',
   url: 'https://www.theamihan.com',
-  tagline: 'Where the Breeze Leads You Home',
+  tagline: 'Places that feel like home',
   email: 'hello@theamihan.com',
   checkInTime: '14:00',
   checkOutTime: '11:00',

@@ -8,7 +8,7 @@ materials:
 ---
 
 In this situation Staff work on a laptop and, often, on a phone between
-check-ins. Crisp and quiet, in the site's five colours, with Albert Sans for
+check-ins. Crisp and quiet, in the site's colours, with Figtree for
 everything, headings too. DESIGN.md names only the Dashboard's cards; the rest
 comes from its stylesheet and is provisional until the client confirms it.
 

@@ -17,7 +17,7 @@ export type StaySummary = {
   estimatedTotal: string;
 };
 
-const sign = '\n\nWarm regards,\nAmihan Luxury Estate Collection';
+const sign = '\n\nWarm regards,\nAmihan Stays and Resorts';
 const lines = (s: StaySummary) =>
   [
     `${s.placeName}, ${s.placeWhere}`,
