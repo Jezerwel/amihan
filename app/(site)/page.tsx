@@ -33,9 +33,15 @@ async function availability(): Promise<Availability> {
   if (!directChannelOn) return null;
   await connection();
   const now = new Date();
-  const { takenStays } = await import('@/lib/server/stays');
-  const taken = await Promise.all(destinations.map(async (p) => [p.slug, await takenStays(p.slug, now)] as const));
-  return { today: manilaToday(now), taken: Object.fromEntries(taken) };
+  try {
+    const { takenStays } = await import('@/lib/server/stays');
+    const taken = await Promise.all(destinations.map(async (p) => [p.slug, await takenStays(p.slug, now)] as const));
+    return { today: manilaToday(now), taken: Object.fromEntries(taken) };
+  } catch (e) {
+    // the places still show when the database cannot be reached; only the search by date is missing
+    console.error('home: could not read the taken nights', e);
+    return null;
+  }
 }
 
 export default async function Home() {
