@@ -1,7 +1,6 @@
 # Amihan
 
-## Git
-
 - Commit and push all finished work directly to `main`, without asking first. No pull request is needed.
-- Use scoped Conventional Commit messages, e.g. `style(color): ...`, `feat(booking): ...`.
-- Leave out files a tool generated on its own, e.g. the `AGENTS.md` that `next dev` writes.
+- Run `npm ci` before you commit: it turns on the git hooks. They, `npm run check` and the Vercel build hold the rules, and each failure says what to fix. Never go around them with `--no-verify`.
+- When a mistake is corrected and a test, a type or a hook could have caught it, add that check in the same change, not a line here. See `lib/project-rules.test.ts`, `lib/css-build.test.ts` and `scripts/git-rules.mjs`.
+- When asked for two builders and blind reviewers, follow `.claude/skills/two-builds/SKILL.md`.

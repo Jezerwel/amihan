@@ -23,9 +23,11 @@ Sign in at `/sign-in`; the sign-in email lands in the mail catcher.
 ## Test it
 
 ```
-npm test        # the booking rules and the CSS build (Vitest)
+npm run check   # types, the booking rules, the CSS and the project's own rules (tsc and Vitest, about 3 seconds)
 npm run e2e     # the whole Direct channel in Chrome (Playwright), against the local Supabase and dev server
 ```
+
+`npm ci` turns on the git hooks in `.githooks/`: a commit needs a scoped message with no credit to Claude, and a push to `main` runs `npm run check` first. The Vercel build runs the same tests, so a push that fails them does not go live.
 
 `npm run e2e` adds staff@amihan.test as Staff, resets the Coastal Coast Residence's stays and blocks, clears every place's calendar links, all request attempts and all caught mail in the local stack, and writes screenshots to `shots/direct-channel/`.
 

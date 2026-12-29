@@ -6,6 +6,8 @@ node_modules/
 .next/
 out/
 next-env.d.ts
+# written by `next dev`; this repository's rules are in CLAUDE.md
+/AGENTS.md
 *.tsbuildinfo
 
 .env*.local
