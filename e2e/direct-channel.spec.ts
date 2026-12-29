@@ -234,7 +234,7 @@ test('Staff see every channel on the calendar and block nights, on a phone', asy
   await page.getByRole('navigation', { name: 'Dashboard' }).getByRole('link', { name: 'Calendar' }).click();
   await page.getByLabel('Place').selectOption(PLACE);
   // today is Manila's, whatever time zone the server and the browser are in
-  await expect(page.locator('.rdp-root [data-today]')).toHaveAttribute('data-day', isoIn(0));
+  await expect(page.locator('.rdp-root [data-today]:not([data-hidden])')).toHaveAttribute('data-day', isoIn(0));
   const fromToday = page.getByRole('region', { name: 'From today' });
   await expect(fromToday).toContainText('Maria Santos, paid');
   await expect(fromToday).toContainText('Reserved');
