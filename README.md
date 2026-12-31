@@ -43,7 +43,7 @@ npm run e2e     # the search and the whole Direct channel in Chrome (Playwright)
 - `app/`: the home page, a place's page (`places/[slug]`), its request page (`book/[slug]`), the privacy notice, the cancellation terms, house rules and About pages, staff sign-in, the Dashboard (`dashboard/`: requests, calendar, settings), the calendar feeds (`api/ical`) and the timed jobs (`api/jobs`).
 - `components/`: the public pages' parts, the request form (`booking/`) and the Dashboard (`dashboard/`).
 - `supabase/`: the database (`migrations/`), local settings (`config.jsonc`) and local seed.
-- `public/assets/`: the photographs (and each place's share image, built by `scripts/build-share-images.py`), the logos and icons. The public site's stylesheet is `app/(site)/site.css`.
+- `public/assets/`: the photographs (and each place's share image, built by `scripts/build-share-images.py`; after adding a photograph, run `scripts/build-blur.py` too), the logos and icons. The public site's stylesheet is `app/(site)/site.css`.
 - `public/assets/img/credits.json`: photo credits (Wikimedia Commons), shown at `/credits`.
 
 ## Production setup

@@ -64,6 +64,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* the heading that opens a page */
 .prose > h1, .lost > h1, .narrow > h1, .sorry > h1, .book > h1 { padding-block: var(--s5) var(--s6); }
 
+/* a photograph lies over a tiny copy of itself, which shows until it has loaded (components/places.tsx) */
+.photo { display: block; overflow: hidden; background: var(--line) center / cover no-repeat; }
+.photo > img { display: block; }
+
 /* links and buttons: one link style, one filled button */
 .link { color: var(--action); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .btn { display: inline-grid; place-items: center; min-height: 48px; padding: 0 var(--s5); border: 0; border-radius: var(--radius);
@@ -197,7 +201,7 @@ html:has(.sheet[open], .photos__dialog[open]) { overflow: hidden; }
 .stay__strip { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .stay__strip::-webkit-scrollbar { display: none; }
 .stay__strip a { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
-.stay__strip img { width: 100%; height: 100%; object-fit: cover; }
+.stay__strip :is(.photo, img) { width: 100%; height: 100%; object-fit: cover; }
 .stay__step { position: absolute; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
 .stay__step::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--paper); }
 .stay__step svg { position: relative; }
@@ -220,15 +224,17 @@ html:has(.sheet[open], .photos__dialog[open]) { overflow: hidden; }
 @media (min-width: 744px) {
   .place > .gallery { display: none; }
   .photos { position: relative; display: grid; gap: var(--s2); height: clamp(320px, 52vh, 480px); overflow: hidden; border-radius: var(--radius-large); }
-  .photos > img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+  .photos > .photo { min-height: 0; }
+  .photos > .photo > img { width: 100%; height: 100%; object-fit: cover; }
   .photos[data-count="2"] { grid-template-columns: 1fr 1fr; }
-  .photos[data-count="5"] { grid-template: 1fr 1fr / 2fr 1fr 1fr; } .photos[data-count="5"] > img:first-child { grid-row: 1 / -1; }
+  .photos[data-count="5"] { grid-template: 1fr 1fr / 2fr 1fr 1fr; } .photos[data-count="5"] > .photo:first-child { grid-row: 1 / -1; }
 }
 .photos__all { position: absolute; right: var(--s5); bottom: var(--s5); display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--ink); border-radius: var(--radius); background: var(--paper); font: 600 var(--t1)/1 var(--text); cursor: pointer; }
 .photos__dialog { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: var(--s5) max(var(--s4), calc((100% - 840px) / 2)); border: 0; background: var(--ground); overflow-y: auto; }
 .photos__dialog[open] { display: grid; gap: var(--s4); align-content: start; }
 .photos__dialog .gallery__btn { position: sticky; top: 0; z-index: 1; }
-.photos__dialog img { width: 100%; height: auto; border-radius: var(--radius-large); }
+.photos__dialog .photo { border-radius: var(--radius-large); }
+.photos__dialog img { width: 100%; height: auto; }
 
 /* a hairline inside every photograph, so a pale sky or wall still has an edge */
 :is(.stay__strip, .gallery__slide, .photos) img { outline: 1px solid rgb(0 0 0 / 0.1); outline-offset: -1px; }
@@ -289,7 +295,7 @@ html:has(.sheet[open], .photos__dialog[open]) { overflow: hidden; }
    The height is fixed and the widths come from the pictures' own, so nothing moves on load. */
 .gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
 .gallery__track { display: flex; touch-action: pan-y pinch-zoom; }
-.gallery__slide { flex: none; margin-right: var(--s3); border-radius: var(--radius-large); background: var(--line); overflow: hidden; }
+.gallery__slide { flex: none; margin-right: var(--s3); border-radius: var(--radius-large); }
 .gallery__slide:last-child { margin-right: 0; }
 .gallery__slide img { width: auto; max-width: min(calc(100vw - 2 * var(--gutter) - var(--s5)), 1000px); height: clamp(280px, 60svh, 560px); object-fit: cover; border-radius: inherit; user-select: none; -webkit-user-drag: none; }
 .gallery[data-count="1"] .gallery__slide { flex: 0 0 100%; }

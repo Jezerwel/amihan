@@ -1,4 +1,5 @@
 // The seven places in order, and the small pieces every page shows them with. Every fact comes from lib/site.ts.
+import { blur } from '@/lib/blur';
 import { destinations, srcSet, type Island, type Photo, type Property } from '@/lib/site';
 
 const northToSouth = ['smdc-pampanga', 'smdc-quezon-city', 'megaworld-naia', 'coastal-coast', 'sol-del-mar', 'saint-dominique', 'megaworld-davao'];
@@ -23,11 +24,24 @@ export const factsLine = (p: Property) =>
 export const PreloadPhoto = ({ photo, sizes, media }: { photo: Photo; sizes: string; media: string }) =>
   <link rel="preload" as="image" imageSrcSet={srcSet(photo)} imageSizes={sizes} media={media} fetchPriority="high" />;
 
+/** the tiny copy of a photograph, behind it until it has loaded */
+export const blurOf = (photo: Photo) => ({ backgroundImage: `url(data:image/webp;base64,${blur[photo.id]})` });
+
+// Fades a photograph in over its tiny copy. It stands in the page itself, ahead of the photographs, because they can
+// arrive before the page's own code. One that the browser already had shows at once, and so does every one without it.
+const fade = `document.addEventListener('load', ({ target: t }) => {
+  if (!t.matches?.('.photo > img') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (performance.getEntriesByName(t.currentSrc).at(-1)?.transferSize) t.animate({ opacity: [0, 1] }, { duration: 200, easing: 'ease-out' });
+}, true)`;
+export const FadePhotos = () => <script dangerouslySetInnerHTML={{ __html: fade }} />;
+
 /** a place's photograph at its published widths; `first` is for the one photograph a page opens on */
 export function PlacePhoto({ photo, sizes, first = false }: { photo: Photo; sizes: string; first?: boolean }) {
   return (
-    <img src={`/assets/img/photo-${photo.id}-960.webp`} srcSet={srcSet(photo)}
-      sizes={sizes} width={photo.width} height={photo.height} alt={photo.alt}
-      loading={first ? 'eager' : 'lazy'} fetchPriority={first ? 'high' : undefined} decoding="async" data-source={photo.own ? undefined : 'stand-in'} />
+    <span className="photo" style={blurOf(photo)}>
+      <img src={`/assets/img/photo-${photo.id}-960.webp`} srcSet={srcSet(photo)}
+        sizes={sizes} width={photo.width} height={photo.height} alt={photo.alt}
+        loading={first ? 'eager' : 'lazy'} fetchPriority={first ? 'high' : undefined} decoding="async" data-source={photo.own ? undefined : 'stand-in'} />
+    </span>
   );
 }

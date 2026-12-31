@@ -1,5 +1,6 @@
 // The frame of every public page: the logo, the links, the page, and the footer.
 import type { ReactNode } from 'react';
+import { FadePhotos } from '@/components/places';
 import { CarrySearch, SearchLink } from '@/components/SearchLink';
 import { directChannelOn, site } from '@/lib/site';
 
@@ -8,6 +9,7 @@ export function SiteShell({ children, home = false, back = { href: '/', label: '
 }) {
   return (
     <div className={home ? 'page page--home' : 'page'}>
+      <FadePhotos />
       <a className="skip" href="#top">Skip to content</a>
       <header className="top">
         <div className="wrap top__bar">

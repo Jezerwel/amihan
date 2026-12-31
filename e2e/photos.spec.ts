@@ -12,7 +12,7 @@ for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto(`${OFF}/places/coastal-coast`, { waitUntil: 'networkidle' });
     expect(files).toHaveLength(1);
-    const shown = page.locator(width < 744 ? '.gallery__slide img' : '.photos > img').first();
+    const shown = page.locator(width < 744 ? '.gallery__slide img' : '.photos > .photo > img').first();
     await expect(shown).toHaveJSProperty('complete', true);
     expect(await shown.evaluate((el: HTMLImageElement) => el.currentSrc)).toBe(files[0]);
   });
@@ -22,5 +22,5 @@ test('the first photograph of a place is as tall as the grid, beside the four sm
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(`${OFF}/places/coastal-coast`);
   const height = (selector: string) => page.locator(selector).first().evaluate((el) => el.getBoundingClientRect().height);
-  expect(await height('.photos img')).toBeCloseTo(await height('.photos'), 0);
+  expect(await height('.photos > .photo > img')).toBeCloseTo(await height('.photos'), 0);
 });

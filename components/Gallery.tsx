@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
-import { PreloadPhoto } from '@/components/places';
+import { PreloadPhoto, blurOf } from '@/components/places';
 import { srcSet, type Photo } from '@/lib/site';
 
 /**
@@ -38,7 +38,7 @@ export function Gallery({ photos, label }: { photos: readonly Photo[]; label: st
       <div className="gallery__viewport" ref={viewport}>
         <div className="gallery__track">
           {photos.map((p, i) => (
-            <figure key={`${p.id}-${i}`} className="gallery__slide">
+            <figure key={`${p.id}-${i}`} className="gallery__slide photo" style={blurOf(p)}>
               <img src={`/assets/img/photo-${p.id}-960.webp`} srcSet={srcSet(p)}
                 sizes={sizes}
                 width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async"
