@@ -9,7 +9,7 @@ import { estimatedTotal, nightsOf } from '@/lib/booking/rules';
 import { ANY, searchQuery, stayOf, type Search } from '@/lib/booking/search';
 import { directChannelOn, peso, photosOf, placePath, type Property } from '@/lib/site';
 
-export function StayCard({ p, search = ANY }: { p: Property; search?: Search }) {
+export function StayCard({ p, search = ANY, first = false }: { p: Property; search?: Search; /** the card a page opens on */ first?: boolean }) {
   const where = whereOf(p);
   const photos = photosOf(p).slice(0, 5);
   const strip = useRef<HTMLDivElement>(null);
@@ -31,7 +31,7 @@ export function StayCard({ p, search = ANY }: { p: Property; search?: Search }) 
         <div className="stay__strip" ref={strip} tabIndex={-1} onScroll={(e) => setAt(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
           {photos.map((photo, i) => (
             <a key={photo.id} href={page} tabIndex={-1} aria-hidden={i !== at}>
-              <PlacePhoto photo={photo} sizes="(max-width: 549px) calc(100vw - 32px), (max-width: 949px) 50vw, 320px" />
+              <PlacePhoto photo={photo} first={first && i === 0} sizes="(max-width: 549px) calc(100vw - 32px), (max-width: 949px) 50vw, 320px" />
             </a>
           ))}
         </div>

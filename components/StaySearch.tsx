@@ -241,7 +241,7 @@ export function StaySearch({ known, start, intro }: {
           </div>
         </div>
         {found.length ? (
-          <ul className="stays__grid">{found.map((p) => <StayCard key={p.slug} p={p} search={asked} />)}</ul>
+          <ul className="stays__grid">{found.map((p, i) => <StayCard key={p.slug} p={p} search={asked} first={i === 0} />)}</ul>
         ) : (
           <div className="stays__none">
             <h2>{fitting.length ? 'Nothing is free for this search' : `Up to ${guestsText(most)} in ${whereText(asked.where)}`}</h2>

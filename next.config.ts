@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: '/credits.html', destination: '/credits', permanent: true }];
   },
+  // Vercel has the browser ask again for every file in public/ on every page. A photograph is kept for a day, and shown
+  // while a newer one is fetched after that.
+  async headers() {
+    return [{ source: '/assets/img/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=2592000' }] }];
+  },
   experimental: {
     // a Booking request carries its Proof of identity: a photo (downscaled in the browser) or a PDF of up to 4 MB.
     // Vercel refuses request bodies over 4.5 MB, so this stays under that.

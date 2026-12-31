@@ -18,11 +18,16 @@ export const layoutLine = (p: Property) => [p.layout, p.areaM2 ? `${p.areaM2} mÂ
 export const factsLine = (p: Property) =>
   `${layoutLine(p)}, up to ${p.guests} guests`;
 
-/** a place's photograph at its published widths */
-export function PlacePhoto({ photo, sizes, eager = false }: { photo: Photo; sizes: string; eager?: boolean }) {
+/** Asks for a photograph on the first screen before the layout is known, only where `media` shows it. A place's page holds
+ *  a grid and a strip and hides one with CSS: a hidden lazy photograph is never downloaded, a hidden eager one is. */
+export const PreloadPhoto = ({ photo, sizes, media }: { photo: Photo; sizes: string; media: string }) =>
+  <link rel="preload" as="image" imageSrcSet={srcSet(photo)} imageSizes={sizes} media={media} fetchPriority="high" />;
+
+/** a place's photograph at its published widths; `first` is for the one photograph a page opens on */
+export function PlacePhoto({ photo, sizes, first = false }: { photo: Photo; sizes: string; first?: boolean }) {
   return (
     <img src={`/assets/img/photo-${photo.id}-960.webp`} srcSet={srcSet(photo)}
       sizes={sizes} width={photo.width} height={photo.height} alt={photo.alt}
-      loading={eager ? 'eager' : 'lazy'} decoding="async" data-source={photo.own ? undefined : 'stand-in'} />
+      loading={first ? 'eager' : 'lazy'} fetchPriority={first ? 'high' : undefined} decoding="async" data-source={photo.own ? undefined : 'stand-in'} />
   );
 }

@@ -1,0 +1,19 @@
+// What a guest's phone downloads before the first screen is there.
+import { expect, test } from '@playwright/test';
+
+/** the same site built without Supabase (playwright.config.ts) */
+const OFF = 'http://localhost:3101';
+
+// a place's page hides its photo grid on a phone and its strip on a wide screen; both used to be downloaded
+for (const width of [390, 1440]) {
+  test(`a place downloads its first photograph once at ${width} px`, async ({ page }) => {
+    const files: string[] = [];
+    page.on('request', (r) => { if (r.url().includes('/photo-boracaybeach')) files.push(r.url()); });
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(`${OFF}/places/coastal-coast`, { waitUntil: 'networkidle' });
+    expect(files).toHaveLength(1);
+    const shown = page.locator(width < 744 ? '.gallery__slide img' : '.photos > img').first();
+    await expect(shown).toHaveJSProperty('complete', true);
+    expect(await shown.evaluate((el: HTMLImageElement) => el.currentSrc)).toBe(files[0]);
+  });
+}

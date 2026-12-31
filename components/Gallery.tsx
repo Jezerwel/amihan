@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
+import { PreloadPhoto } from '@/components/places';
 import { srcSet, type Photo } from '@/lib/site';
 
 /**
@@ -11,6 +12,7 @@ import { srcSet, type Photo } from '@/lib/site';
  */
 export function Gallery({ photos, label }: { photos: readonly Photo[]; label: string }) {
   const many = photos.length > 1;
+  const sizes = many ? '(max-width: 799px) 92vw, 900px' : '(max-width: 1439px) 100vw, 1312px';
   const [viewport, embla] = useEmblaCarousel({ align: 'start', containScroll: 'keepSnaps', active: many });
   const [index, setIndex] = useState(0);
 
@@ -32,13 +34,14 @@ export function Gallery({ photos, label }: { photos: readonly Photo[]; label: st
   // the ends stay focusable (aria-disabled, not disabled), so keyboard focus is never dropped on the last photograph
   return (
     <div className="gallery" role="group" aria-label={label} data-count={photos.length}>
+      <PreloadPhoto photo={photos[0]} sizes={sizes} media="(max-width: 743.98px)" />
       <div className="gallery__viewport" ref={viewport}>
         <div className="gallery__track">
           {photos.map((p, i) => (
             <figure key={`${p.id}-${i}`} className="gallery__slide">
               <img src={`/assets/img/photo-${p.id}-960.webp`} srcSet={srcSet(p)}
-                sizes={many ? '(max-width: 799px) 92vw, 900px' : '(max-width: 1439px) 100vw, 1312px'}
-                width={p.width} height={p.height} alt={p.alt} loading={i < 2 ? 'eager' : 'lazy'} decoding="async"
+                sizes={sizes}
+                width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async"
                 draggable={false} data-source={p.own ? undefined : 'stand-in'} />
             </figure>
           ))}
