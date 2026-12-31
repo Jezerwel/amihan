@@ -17,3 +17,10 @@ for (const width of [390, 1440]) {
     expect(await shown.evaluate((el: HTMLImageElement) => el.currentSrc)).toBe(files[0]);
   });
 }
+
+test('the first photograph of a place is as tall as the grid, beside the four small ones', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(`${OFF}/places/coastal-coast`);
+  const height = (selector: string) => page.locator(selector).first().evaluate((el) => el.getBoundingClientRect().height);
+  expect(await height('.photos img')).toBeCloseTo(await height('.photos'), 0);
+});

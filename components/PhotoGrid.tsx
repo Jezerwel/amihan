@@ -10,8 +10,10 @@ export function PhotoGrid({ photos, name }: { photos: readonly Photo[]; name: st
   const all = useRef<HTMLDialogElement>(null);
   const shown = photos.length >= 5 ? photos.slice(0, 5) : photos.slice(0, 2);
   return (
+    <>
+    {/* outside the grid: inside it, the link would be its first child and take the large photograph's place */}
+    <PreloadPhoto photo={shown[0]} sizes="656px" media="(min-width: 744px)" />
     <div className="photos" data-count={shown.length}>
-      <PreloadPhoto photo={shown[0]} sizes="656px" media="(min-width: 744px)" />
       {shown.map((photo, i) => <PlacePhoto key={photo.id} photo={photo} sizes={i === 0 || shown.length === 2 ? '656px' : '328px'} />)}
       {photos.length > shown.length && (
         <button type="button" className="photos__all" onClick={() => all.current?.showModal()}><IconLayoutGrid size={18} stroke={1.75} aria-hidden /> Show all {photos.length} photos</button>
@@ -21,5 +23,6 @@ export function PhotoGrid({ photos, name }: { photos: readonly Photo[]; name: st
         {photos.map((photo) => <PlacePhoto key={photo.id} photo={photo} sizes="(max-width: 900px) 92vw, 840px" />)}
       </dialog>
     </div>
+    </>
   );
 }
