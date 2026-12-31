@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { SiteShell } from '@/components/SiteShell';
 import { site } from '@/lib/site';
-import { HOLD_HOURS, ID_KEEP_DAYS_AFTER_STAY } from '@/lib/booking/rules';
+import { HOLD_HOURS, ID_KEEP_DAYS_AFTER_STAY, ID_KEEP_HOURS_UNSENT } from '@/lib/booking/rules';
 
 export const metadata: Metadata = {
   title: 'Privacy notice | Amihan',
@@ -39,13 +39,19 @@ export default function PrivacyPage() {
 
         <h2>How long we keep your ID</h2>
         <ul>
+          <li>
+            Your ID is uploaded as soon as you agree on the request form and add it, before you send the request. If you remove
+            it, choose another or untick your agreement, we delete it right away. If your connection is lost at that moment, we
+            delete it when the connection is back, or within {ID_KEEP_HOURS_UNSENT} hours if you have closed the page.
+          </li>
+          <li>If you do not send the request: we delete your ID within {ID_KEEP_HOURS_UNSENT} hours.</li>
           <li>If we decline your request, it expires after {HOLD_HOURS} hours, or it is cancelled: we delete your ID within a day.</li>
           <li>If you stay with us: we delete your ID {ID_KEEP_DAYS_AFTER_STAY} days after check-out.</li>
         </ul>
         <p>We keep the other details of a stay for our records.</p>
 
         <h2>How we protect it</h2>
-        <p>Your ID is kept in private storage. Only Amihan staff who sign in can see it, and only for the requests they handle.</p>
+        <p>Your ID is kept in private storage. Only Amihan staff who sign in can see it, and only once you send the request.</p>
 
         <h2>Your rights</h2>
         <p>

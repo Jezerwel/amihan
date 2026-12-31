@@ -14,6 +14,8 @@ export const MAX_MONTHS_AHEAD = 12;
 export const ID_KEEP_DAYS_AFTER_STAY = 30;
 /** Proof of identity of a request that ended without a stay is deleted within this many hours */
 export const ID_KEEP_HOURS_WITHOUT_STAY = 24;
+/** Proof of identity uploaded on the form, whose request is never sent, is deleted within this many hours */
+export const ID_KEEP_HOURS_UNSENT = 2;
 
 export const nightsOf = (s: Stay) => daysBetween(s.checkIn, s.checkOut);
 

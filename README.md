@@ -30,7 +30,7 @@ npm run e2e     # the search and the whole Direct channel in Chrome (Playwright)
 
 `npm ci` turns on the git hooks in `.githooks/`: a commit needs a scoped message with no credit to Claude, and a push to `main` runs `npm run check` first. The Vercel build runs the same tests, so a push that fails them does not go live.
 
-`npm run e2e` adds staff@amihan.test as Staff, resets the Coastal Coast Residence's stays and blocks, clears every place's calendar links, all request attempts and all caught mail in the local stack, and writes screenshots to `shots/direct-channel/`. It also builds the site without Supabase and serves it on port 3101, to test the search as it is before the Direct channel is on.
+`npm run e2e` adds staff@amihan.test as Staff, resets the Coastal Coast Residence's stays and blocks, clears every place's calendar links, all request attempts and all caught mail in the local stack, adds requests for Megaworld Davao that it deletes again, and writes screenshots to `shots/direct-channel/`. It also builds the site without Supabase and serves it on port 3101, to test the search as it is before the Direct channel is on.
 
 ## Where things are
 
@@ -39,8 +39,8 @@ npm run e2e     # the search and the whole Direct channel in Chrome (Playwright)
 - `GLOSSARY.md` and `docs/adr/`: the booking words (Channel, Booking request, Reservation, Blocked dates, Proof of identity) and why it works this way.
 - `lib/site.ts`: the content. The seven destinations, each with its name, location, price, layout, size, guests, amenities, photo, Airbnb link and, where it has one, Booking.com link (`bookingComUrl`); the check-in times and the contact address.
 - `lib/booking/`: the booking rules as pure functions (nights, holds, expiry, ID deletion, iCal, the emails' text, the search in the address), with their tests.
-- `lib/server/`: the server side: Supabase clients, the staff check, mail, calendar sync and housekeeping.
-- `app/`: the home page, a place's page (`places/[slug]`), its request page (`book/[slug]`), the privacy notice, the cancellation terms, house rules and About pages, staff sign-in, the Dashboard (`dashboard/`: requests, calendar, settings), the calendar feeds (`api/ical`) and the timed jobs (`api/jobs`).
+- `lib/server/`: the server side: Supabase clients, the staff check, mail, calendar sync, the upload of guests' IDs (`waitingIds.ts`) and housekeeping.
+- `app/`: the home page, a place's page (`places/[slug]`), its request page (`book/[slug]`, which sends to `book/[slug]/send`), the privacy notice, the cancellation terms, house rules and About pages, staff sign-in, the Dashboard (`dashboard/`: requests, calendar, settings), the calendar feeds (`api/ical`), the upload of a guest's ID (`api/id`) and the timed jobs (`api/jobs`).
 - `components/`: the public pages' parts, the request form (`booking/`) and the Dashboard (`dashboard/`).
 - `supabase/`: the database (`migrations/`), local settings (`config.jsonc`) and local seed.
 - `public/assets/`: the photographs (and each place's share image, built by `scripts/build-share-images.py`; after adding a photograph, run `scripts/build-blur.py` too), the logos and icons. The public site's stylesheet is `app/(site)/site.css`.

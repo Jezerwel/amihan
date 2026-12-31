@@ -1,16 +1,17 @@
 import 'server-only';
 import { requestExpired, staffExpiringSoon } from '@/lib/booking/messages';
-import { idDeleteAfter, needsExpiryWarning } from '@/lib/booking/rules';
+import { ID_KEEP_HOURS_UNSENT, idDeleteAfter, needsExpiryWarning } from '@/lib/booking/rules';
 import { sendMail, siteUrl } from './mail';
 import { staffEmails } from './staff';
 import { summaryOf, type StayRow } from './stays';
 import { adminClient } from './supabase';
+import { ID_BUCKET } from './waitingIds';
 
 export type HousekeepingResult = { expired: number; warned: number; idsDeleted: number; failed: string[] };
 
-const BUCKET = 'proof-of-identity';
-/** a guest's upload is seconds older than its request; a file this old without one was left behind */
-const LEFT_BEHIND_MS = 3_600_000;
+/** a file this old without a request was left behind. An hour less than what guests are promised, because this runs
+ *  every 15 minutes and a run can fail. */
+const LEFT_BEHIND_MS = (ID_KEEP_HOURS_UNSENT - 1) * 3_600_000;
 
 /** a query's rows; a query that failed throws, so it is never taken for "nothing to do" */
 async function rows(query: PromiseLike<{ data: unknown; error: { message: string } | null }>): Promise<StayRow[]> {
@@ -79,10 +80,12 @@ export async function housekeeping(now = new Date()): Promise<HousekeepingResult
   return { expired, warned, idsDeleted: due + leftBehind, failed };
 }
 
-/** deletes ID files that no stay points to: the request failed after the upload, and so did removing the file */
+/** deletes ID files that no stay points to: the guest left the form, or removing the file failed */
 async function deleteLeftBehindIds(now: Date): Promise<number> {
   const db = adminClient();
-  const bucket = db.storage.from(BUCKET);
+  // first their keys, so that no request can attach a file from here on; a file is always younger than its key
+  await rows(db.from('waiting_ids').delete().lt('created_at', new Date(now.getTime() - LEFT_BEHIND_MS).toISOString()).select('id'));
+  const bucket = db.storage.from(ID_BUCKET);
   const list = async (folder: string, offset: number) => {
     const { data, error } = await bucket.list(folder, { limit: 100, offset });
     if (error) throw error;
@@ -109,7 +112,7 @@ async function deleteLeftBehindIds(now: Date): Promise<number> {
 export async function deleteProofOfIdentity(row: Pick<StayRow, 'id' | 'id_path'>, now = new Date()): Promise<boolean> {
   if (!row.id_path) return true;
   const db = adminClient();
-  const { error } = await db.storage.from(BUCKET).remove([row.id_path]);
+  const { error } = await db.storage.from(ID_BUCKET).remove([row.id_path]);
   if (error) { console.error('[id] could not delete an ID', row.id, error.message); return false; }
   const saved = await db.from('stays').update({ id_path: null, id_deleted_at: now.toISOString() }).eq('id', row.id);
   if (saved.error) console.error('[id] deleted an ID but could not record it', row.id, saved.error.message);

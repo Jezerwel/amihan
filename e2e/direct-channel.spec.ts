@@ -172,6 +172,8 @@ test('Staff sign in by email link, accept, mark paid and decline', async ({ page
   const id = await page.request.get(`/dashboard/id/${(await db().from('stays').select('id').eq('email', GUEST).single()).data!.id}`, { maxRedirects: 0 });
   expect(id.status()).toBe(307);
   expect(id.headers().location).toContain('/storage/v1/object/sign/proof-of-identity/');
+  const file = await page.request.get(id.headers().location);
+  expect([file.status(), file.headers()['content-type']]).toEqual([200, 'image/jpeg']);
   // a declined request's ID is deleted at once, and the guest is told so
   const sb = db();
   const idPath = `e2e/decline-${Date.now()}.png`;

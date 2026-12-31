@@ -26,6 +26,8 @@ private and deleted on a schedule.
   Selected dates use the action colour.
 - Show the estimated total (price a night × nights) before sending, and say
   Staff confirm the final amount when they accept.
+- The consent box stands above the ID, because the ID uploads as soon as both
+  are there. Nothing leaves the browser before the box is ticked.
 - Errors sit beside the field that caused them, in words; a form-level alert has
   an error-coloured edge.
 - The sent confirmation states what happens next (Staff reply by email within

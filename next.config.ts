@@ -15,9 +15,6 @@ const nextConfig: NextConfig = {
     return [{ source: '/assets/img/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=2592000' }] }];
   },
   experimental: {
-    // a Booking request carries its Proof of identity: a photo (downscaled in the browser) or a PDF of up to 4 MB.
-    // Vercel refuses request bodies over 4.5 MB, so this stays under that.
-    serverActions: { bodySizeLimit: '4.4mb' },
     // the 404 for addresses that match no page (app/global-not-found.tsx): the public pages and the Dashboard have
     // separate root layouts, so there is no single one to draw it in
     globalNotFound: true,

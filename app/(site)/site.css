@@ -401,10 +401,13 @@ html:has(.sheet[open], .photos__dialog[open]) { overflow: hidden; }
 .book__drop { display: grid; place-content: center; justify-items: center; gap: var(--s2); padding: 0 var(--s4); border: 1px dashed var(--line-field); background: var(--paper);
   text-align: center; font-weight: 600; color: var(--action); cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
 .book__drop[data-reading] { opacity: 0.7; }
-.book__drop:has(+ .book__file-input:focus-visible) { outline: 2px solid var(--action); outline-offset: 2px; }
+:is(.book__drop, .book__file):has(+ .book__file-input:focus-visible) { outline: 2px solid var(--action); outline-offset: 2px; }
 .book__file { display: flex; align-items: center; gap: var(--s4); padding: 0 var(--s4); border: 1px solid var(--line); min-width: 0; }
 .book__file > :is(img, svg) { flex: none; width: 64px; height: 64px; object-fit: cover; border-radius: var(--s1); }
 .book__file-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* how the upload stands, or what is wrong with the ID: the longest text takes two lines on a phone */
+.book__id-line { min-height: 3em; color: var(--muted); font-size: var(--t1); line-height: 1.5em; }
+.book__id-line .book__error { min-height: 0; }
 
 .book__check { display: grid; min-height: 44px; grid-template-columns: 24px minmax(0, 1fr); gap: var(--s3); align-items: start; font-size: var(--t1); cursor: pointer; }
 .book__check input { width: 22px; height: 22px; margin: 0; accent-color: var(--action); }
