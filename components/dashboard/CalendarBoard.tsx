@@ -15,6 +15,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { LoadingBar, canLoad } from './LoadingBar';
 import { Empty, SectionHead } from './parts';
 import { useShowAll } from './show-all';
 import { useAction } from './use-action';
@@ -69,13 +70,14 @@ export function CalendarBoard({ places, place, entries, today }: {
             <div className="relative w-full lg:hidden">
               <label htmlFor="cal-place" className="sr-only">Place</label>
               <select id="cal-place" value={chosen} aria-busy={loading}
-                onChange={(e) => { const slug = e.target.value; setChosen(slug); load(() => router.push(`/dashboard/calendar?place=${slug}`)); }}
+                onChange={(e) => { const slug = e.target.value; if (!canLoad()) return; setChosen(slug); load(() => router.push(`/dashboard/calendar?place=${slug}`)); }}
                 className={cn(
                   'border-input h-11 w-full appearance-none rounded-md border bg-transparent pr-8 pl-3 text-base font-medium outline-none',
                   'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]',
                 )}>
                 {places.map((p) => <option key={p.slug} value={p.slug}>{p.label}</option>)}
               </select>
+              {loading && <LoadingBar />}
               <IconChevronDown className="text-muted-foreground pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2" aria-hidden />
             </div>
             <ul className="text-muted-foreground flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label="Colours">

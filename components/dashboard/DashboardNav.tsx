@@ -2,10 +2,10 @@
 
 // The Dashboard's three screens: a sidebar on a wide screen, a tab bar at the thumb on a phone.
 import { Fragment } from 'react';
-import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { IconCalendarEvent, IconInbox, IconSettings } from '@tabler/icons-react';
 import { cn } from '@/lib/utils';
+import { NavLink } from './LoadingBar';
 
 const items = [
   { href: '/dashboard', label: 'Requests', Icon: IconInbox },
@@ -32,15 +32,15 @@ export function SideNav({ places }: { places: { slug: string; where: string }[] 
         return (
           <Fragment key={href}>
             {/* on a calendar the marked row is the place's own */}
-            <Link href={href} aria-current={here && !nested ? 'page' : undefined} className={cn(row(here && !nested), here && 'font-medium')}>
+            <NavLink href={href} aria-current={here && !nested ? 'page' : undefined} className={cn(row(here && !nested), here && 'font-medium')}>
               <Icon className="size-4" aria-hidden />{label}
-            </Link>
+            </NavLink>
             {nested && places.map((p) => {
               const open = here && place === p.slug;
               return (
-                <Link key={p.slug} href={`/dashboard/calendar?place=${p.slug}`} aria-current={open ? 'page' : undefined} className={cn(row(open), 'pl-8')}>
+                <NavLink key={p.slug} href={`/dashboard/calendar?place=${p.slug}`} aria-current={open ? 'page' : undefined} className={cn(row(open), 'pl-8')}>
                   {p.where}
-                </Link>
+                </NavLink>
               );
             })}
           </Fragment>
@@ -60,12 +60,12 @@ export function TabBar() {
       {items.map(({ href, label, Icon }) => {
         const here = isHere(href, path);
         return (
-          <Link key={href} href={href} aria-current={here ? 'page' : undefined} className={cn(
+          <NavLink key={href} href={href} aria-current={here ? 'page' : undefined} className={cn(
             'flex min-h-14 flex-col items-center justify-center gap-1 text-xs [-webkit-tap-highlight-color:transparent]',
             here ? 'text-primary font-medium' : 'text-muted-foreground',
           )}>
             <Icon className="size-5" aria-hidden />{label}
-          </Link>
+          </NavLink>
         );
       })}
     </nav>
