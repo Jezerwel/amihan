@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 import { daysBetween, formatShort, type IsoDate } from '@/lib/booking/dates';
 import { peso } from '@/lib/site';
 import type { StayView } from '@/lib/server/dashboard';
-import { Button } from '@/components/ui/button';
+import { BusyLabel, Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { HoldTimer } from './parts';
 import { Clashes, useStayActions } from './stay-actions';
@@ -35,7 +35,7 @@ function StayRow({ stay, placeName, defaultPayment, now }: Row & { now: number }
           <span className="text-right tabular-nums max-xl:hidden">{stay.guests}<span className="sr-only"> {guests}</span></span>
           <span className="text-right tabular-nums max-xl:col-start-2 max-xl:row-start-1">{peso(stay.estimatedTotal)}</span>
           <span className="text-right max-xl:col-start-2 max-xl:row-start-2">{stay.status === 'requested' && <HoldTimer stay={stay} now={now} />}</span>
-          <IconChevronRight className="text-muted-foreground size-4 group-open/stay:rotate-90 max-xl:col-start-3 max-xl:row-span-2 max-xl:row-start-1" aria-hidden />
+          <IconChevronRight className="text-muted-foreground size-4 transition-[rotate] duration-150 ease-out group-open/stay:rotate-90 motion-reduce:transition-none max-xl:col-start-3 max-xl:row-span-2 max-xl:row-start-1" aria-hidden />
           {stay.clashes.length > 0 && <span className="text-destructive col-span-full pt-1 font-medium group-open/stay:hidden">Also on {stay.clashes.join('; ')}</span>}
         </summary>
 
@@ -77,8 +77,7 @@ function StayRow({ stay, placeName, defaultPayment, now }: Row & { now: number }
               <>
                 <Button variant="outline" size="sm" onClick={() => open('cancel')}>Cancel stay</Button>
                 <Button size="sm" disabled={pending} onClick={markPaid}>
-                  <span className="grid"><span className={cn('col-start-1 row-start-1', pending && 'invisible')}>Mark paid</span>
-                    <span className={cn('col-start-1 row-start-1', !pending && 'invisible')} aria-hidden={!pending}>Saving…</span></span>
+                  <BusyLabel busy={pending} doing="Saving…">Mark paid</BusyLabel>
                 </Button>
               </>
             )}

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { IconCheck, IconChevronRight, IconCopy, IconRefresh } from '@tabler/icons-react';
 import { addStaff, removeStaff, savePaymentMessage, saveFeeds, syncNow } from '@/app/(staff)/dashboard/actions';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
+import { BusyLabel, Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -15,7 +15,7 @@ export function SyncButton() {
   const { pending, run } = useAction();
   return (
     <Button variant="outline" size="sm" disabled={pending} onClick={() => run(syncNow)}>
-      <IconRefresh className={cn(pending && 'motion-safe:animate-spin')} />{pending ? 'Reading…' : 'Sync calendars'}
+      <IconRefresh className={cn(pending && 'motion-safe:animate-spin')} /><BusyLabel busy={pending} doing="Reading…">Sync calendars</BusyLabel>
     </Button>
   );
 }
@@ -76,7 +76,7 @@ function SaveRow({ dirty, pending, label, undo, className }: { dirty: boolean; p
   return (
     <div className={cn('flex justify-end gap-2', className)}>
       <Button type="button" variant="ghost" className={cn(!dirty && 'invisible')} onClick={undo}>Undo</Button>
-      <Button disabled={pending || !dirty}>{pending ? 'Saving…' : label}</Button>
+      <Button disabled={pending || !dirty}><BusyLabel busy={pending} doing="Saving…">{label}</BusyLabel></Button>
     </div>
   );
 }

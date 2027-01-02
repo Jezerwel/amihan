@@ -1,6 +1,6 @@
 /* The public site's one stylesheet. Next bundles it into the page head, so nothing arrives late and moves the page.
    Rules: only the tokens below. The brand kit's five colours, a spacing scale, a type scale. No gradients, no shadows, no motion
-   beyond short colour changes, the press of a button and the short search fading in. Every image has a width and a height; every number that changes is tabular. */
+   beyond what DESIGN.md lists, each with a reason and a quiet version for reduced motion. Every image has a width and a height; every number that changes is tabular. */
 
 :root {
   /* colour: the brand kit's five, then a grey mixed from two of them and the error red (DESIGN.md). */
@@ -32,6 +32,10 @@
   --page: 1312px;
   --radius: 8px;        /* buttons and fields */
   --radius-large: 16px; /* photographs and panels */
+
+  /* motion: what arrives or answers a press, and a sheet that slides over the page */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   color-scheme: light;
 }
 @media (min-width: 640px) { :root { --gutter: var(--s5); } }
@@ -72,10 +76,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .link { color: var(--action); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .btn { display: inline-grid; place-items: center; min-height: 48px; padding: 0 var(--s5); border: 0; border-radius: var(--radius);
   background: var(--action); color: var(--ground); font: 600 var(--t2)/1 var(--text); text-decoration: none; cursor: pointer;
-  -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: background-color 150ms ease-out, scale 150ms ease-out; }
-.btn:not(:disabled):active { scale: 0.96; }
+}
 .btn:disabled { opacity: 0.7; cursor: progress; }
-@media (prefers-reduced-motion: reduce) { .btn, .mini { transition: none !important; } .btn:not(:disabled):active { scale: none; } }
+/* every control gives a little under the finger, the moment it is pressed: no grey flash, no selected label.
+   :where, so that a control can set its own timing */
+:where(.btn, .bar__go, .pill, .mini, .stay__step, .photos__all, .gallery__btn, .book__stepper button, .book__text-button, .cal .rdp-nav button) {
+  -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation;
+  transition: background-color 150ms ease, opacity 150ms ease, scale 160ms var(--ease-out); }
+@media (prefers-reduced-motion: no-preference) {
+  :where(.btn, .bar__go, .pill, .mini, .stay__step, .photos__all, .gallery__btn, .book__stepper button, .book__text-button, .cal .rdp-nav button):not(:disabled, [aria-disabled="true"]):active { scale: 0.96; }
+  .pill:not(:disabled):active { scale: 0.98; } /* as wide as the phone, so the same give looks larger */
+}
+/* a row or a day answers with its colour instead: it touches its neighbours */
+:is(.where__row, .bar__part, .cal .rdp-day_button) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 @media (hover: hover) and (pointer: fine) { .btn:hover:not(:disabled) { background: color-mix(in oklab, var(--action) 85%, var(--ink)); } }
 /* a button whose words change (Send request, Sending…) keeps the width of its longest label */
 .btn__labels { display: grid; }
@@ -118,14 +131,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .bar__part:focus-visible { outline: 2px solid var(--action); outline-offset: -2px; }
 .bar__go { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); align-self: center; min-width: 48px; height: 48px; margin: 0 9px 0 var(--s2); padding: 0 var(--s4) 0 14px; border: 0; border-radius: 24px; background: var(--action); color: var(--ground); font-weight: 600; cursor: pointer; }
 .bar__panel { position: absolute; top: calc(100% + var(--s3)); max-height: min(560px, calc(100dvh - 200px)); overflow-y: auto; overscroll-behavior: contain; padding: var(--s5); border: 1px solid var(--line-strong); border-radius: 32px; background: var(--paper); }
-.bar__panel--where { left: 0; width: 440px; padding: var(--s4); }
-.bar__panel--when { left: 50%; translate: -50% 0; width: max-content; padding: var(--s6); max-height: calc(100dvh - 200px); }
-.bar__panel--who { right: 0; width: 400px; padding: var(--s5) var(--s6); }
+.bar__panel--where { transform-origin: 120px 0; left: 0; width: 440px; padding: var(--s4); }
+.bar__panel--when { transform-origin: 50% 0; left: 50%; translate: -50% 0; width: max-content; padding: var(--s6); max-height: calc(100dvh - 200px); }
+.bar__panel--who { transform-origin: calc(100% - 200px) 0; right: 0; width: 400px; padding: var(--s5) var(--s6); }
+/* the first panel grows out of the question that was clicked. From one question to the next, and by keyboard, it is just there */
+.bar__panel[data-grow] { transition: opacity 180ms var(--ease-out), scale 180ms var(--ease-out); }
+@starting-style { .bar__panel[data-grow] { opacity: 0; scale: 0.97; } }
+@media (prefers-reduced-motion: reduce) { @starting-style { .bar__panel[data-grow] { scale: 1; } } }
 
 .where__row { position: relative; display: flex; align-items: center; gap: var(--s4); padding: var(--s2); border-radius: var(--radius-large); cursor: pointer; }
 .where__row input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .where__row:has(:checked) { background: var(--quiet); }
 @media (hover: hover) and (pointer: fine) { .where__row:hover { background: var(--quiet); } }
+.where__row:active { background: var(--quiet-hover); }
 .where__row:has(:focus-visible) { outline: 2px solid var(--action); outline-offset: -2px; }
 .where__icon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: var(--s3); background: var(--quiet); color: var(--navy); }
 .where__row:has(:checked) .where__icon { background: var(--navy); color: var(--ground); }
@@ -143,8 +161,26 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .pill > span { min-width: 0; } .pill .where__note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pill svg { flex: none; }
 .pill strong { font-weight: 600; }
-.sheet { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--quiet); color: var(--ink); overscroll-behavior: contain; }
-.sheet[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.sheet { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--quiet); color: var(--ink); overscroll-behavior: contain; grid-template-rows: auto minmax(0, 1fr) auto; }
+.sheet[open] { display: grid; }
+/* it slides up over the page and leaves the same way, a little faster; turned around halfway, it carries on from there */
+.sheet { translate: 0 100%; transition: translate 250ms var(--ease-drawer), opacity 250ms var(--ease-out), display 250ms allow-discrete, overlay 250ms allow-discrete; }
+.sheet[open] { translate: 0 0; transition-duration: 400ms; }
+@starting-style { .sheet[open] { translate: 0 100%; } }
+/* all the photographs come forward as one page */
+.photos__dialog { opacity: 0; scale: 0.97; transition: opacity 200ms var(--ease-out), scale 200ms var(--ease-out), display 200ms allow-discrete, overlay 200ms allow-discrete; }
+.photos__dialog[open] { opacity: 1; scale: 1; transition-duration: 250ms; }
+@starting-style { .photos__dialog[open] { opacity: 0; scale: 0.97; } }
+/* the page dims behind either one while it moves */
+:is(.sheet, .photos__dialog)::backdrop { background: var(--ink); opacity: 0; transition: opacity 250ms var(--ease-out), display 250ms allow-discrete, overlay 250ms allow-discrete; }
+:is(.sheet, .photos__dialog)[open]::backdrop { opacity: 0.3; }
+@starting-style { :is(.sheet, .photos__dialog)[open]::backdrop { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .sheet { translate: 0 0; opacity: 0; }
+  .sheet[open] { opacity: 1; }
+  .photos__dialog { scale: 1; }
+  @starting-style { .sheet[open] { translate: 0 0; opacity: 0; } .photos__dialog[open] { scale: 1; } }
+}
 .sheet__top { display: flex; justify-content: flex-end; padding: var(--s3) var(--s4); }
 .sheet .sheet__top .gallery__btn { background: var(--paper); }
 .sheet__parts { display: grid; gap: var(--s3); align-content: start; width: 100%; max-width: 480px; margin-inline: auto; padding: 0 var(--s3) var(--s4); overflow-y: auto; }
@@ -176,8 +212,11 @@ html:has(.sheet[open], .photos__dialog[open]) { overflow: hidden; }
   .page--home:not(:has(.mini[data-shown])) .top { border-color: transparent; }
   .finder { padding-block: var(--s2) var(--s6); }
   .bar { display: flex; } .pill { display: none; }
-  .mini { position: fixed; z-index: 40; top: 18px; left: 50%; translate: -50% 0; display: flex; align-items: center; height: 48px; padding: 0 var(--s2) 0 var(--s2); border: 1px solid var(--line-strong); border-radius: 24px; background: var(--paper); font: 600 var(--t1)/1 var(--text); cursor: pointer; visibility: hidden; opacity: 0; transition: opacity 150ms ease-out; }
+  .mini { position: fixed; z-index: 40; top: 18px; left: 50%; translate: -50% 0; display: flex; align-items: center; height: 48px; padding: 0 var(--s2) 0 var(--s2); border: 1px solid var(--line-strong); border-radius: 24px; background: var(--paper); font: 600 var(--t1)/1 var(--text); cursor: pointer; visibility: hidden; opacity: 0;
+    transition: translate 200ms var(--ease-out), opacity 150ms var(--ease-out), visibility 150ms, scale 160ms var(--ease-out); }
   .mini[data-shown] { visibility: visible; opacity: 1; }
+  /* it comes up from the bar it stands for */
+  @media (prefers-reduced-motion: no-preference) { .mini:not([data-shown]) { translate: -50% 8px; } }
   .mini__part { padding: var(--s1) var(--s4); white-space: nowrap; } .mini__part + .mini__part { border-left: 1px solid var(--line); }
   .mini__go { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--action); color: var(--ground); }
 }
@@ -231,7 +270,8 @@ html:has(.sheet[open], .photos__dialog[open]) { overflow: hidden; }
 }
 .photos__all { position: absolute; right: var(--s5); bottom: var(--s5); display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--ink); border-radius: var(--radius); background: var(--paper); font: 600 var(--t1)/1 var(--text); cursor: pointer; }
 .photos__dialog { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: var(--s5) max(var(--s4), calc((100% - 840px) / 2)); border: 0; background: var(--ground); overflow-y: auto; }
-.photos__dialog[open] { display: grid; gap: var(--s4); align-content: start; }
+/* each row as tall as its photograph: left to itself, the grid squeezes them all onto one screen */
+.photos__dialog[open] { display: grid; grid-auto-rows: max-content; gap: var(--s4); align-content: start; }
 .photos__dialog .gallery__btn { position: sticky; top: 0; z-index: 1; }
 .photos__dialog .photo { border-radius: var(--radius-large); }
 .photos__dialog img { width: 100%; height: auto; }
@@ -304,7 +344,7 @@ html:has(.sheet[open], .photos__dialog[open]) { overflow: hidden; }
 .gallery__count { font-variant-numeric: tabular-nums; min-width: 48px; }
 .gallery__buttons { display: flex; gap: var(--s2); }
 .gallery__btn, .book__stepper button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%;
-  background: var(--quiet); color: var(--navy); cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  background: var(--quiet); color: var(--navy); cursor: pointer; }
 @media (hover: hover) and (pointer: fine) { .gallery__btn:hover, .book__stepper button:not([aria-disabled="true"]):hover { background: var(--quiet-hover); } }
 :is(.gallery__btn, .book__stepper button)[aria-disabled="true"] { opacity: 0.35; cursor: default; }
 
@@ -349,7 +389,8 @@ html:has(.sheet[open], .photos__dialog[open]) { overflow: hidden; }
 }
 .cal .rdp-caption_label { font: 500 var(--t3) var(--display); }
 .cal .rdp-weekday { font-size: var(--t1); color: var(--muted); font-weight: 600; opacity: 1; }
-.cal .rdp-day_button { font-size: var(--t2); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.cal .rdp-day_button { font-size: var(--t2); }
+.cal .rdp-day:not(.rdp-disabled, .rdp-selected, .rdp-start) .rdp-day_button:active { background: var(--tint); }
 /* free nights are dark and answer the pointer; nights in the past are pale; unavailable nights are red with a line through them */
 .cal .rdp-day { padding: 0; }
 .cal .rdp-selected { font-size: inherit; font-weight: 600; background: none; } /* the button draws the band */
@@ -444,6 +485,12 @@ html:has(.sheet[open], .photos__dialog[open]) { overflow: hidden; }
 
 .book__sent { display: grid; gap: var(--s4); max-width: 560px; }
 .book__sent .btn { justify-self: start; }
+/* once per stay: the long form gives way to the answer, heading first, then what happens next */
+.book__sent > * { transition: opacity 300ms var(--ease-out), translate 300ms var(--ease-out); }
+.book__sent > .book__next { transition-delay: 60ms; }
+.book__sent > .btn { transition: opacity 300ms var(--ease-out) 100ms, translate 300ms var(--ease-out) 100ms, background-color 150ms ease, scale 160ms var(--ease-out); }
+@starting-style { .book__sent > * { opacity: 0; translate: 0 8px; } }
+@media (prefers-reduced-motion: reduce) { @starting-style { .book__sent > * { translate: 0 0; } } }
 .book__next { display: grid; gap: var(--s2); padding-left: var(--s5); list-style: decimal; }
 
 /* ------------------------------------------------------------------ sign-in, privacy, not found */

@@ -24,3 +24,17 @@ test('the first photograph of a place is as tall as the grid, beside the four sm
   const height = (selector: string) => page.locator(selector).first().evaluate((el) => el.getBoundingClientRect().height);
   expect(await height('.photos > .photo > img')).toBeCloseTo(await height('.photos'), 0);
 });
+
+test('"Show all photos" shows each photograph whole', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/places/coastal-coast');
+  const dialog = page.locator('.photos__dialog');
+  await expect(async () => {
+    if (!await dialog.isVisible()) await page.getByRole('button', { name: /^Show all/ }).click();
+    await expect(dialog).toBeVisible({ timeout: 500 });
+  }).toPass();
+  // once cut to strips 63 px tall, because all of them were squeezed onto one screen
+  const cut = await dialog.locator('.photo').evaluateAll((list) => list.map((e) => (e.firstElementChild as HTMLElement).offsetHeight - (e as HTMLElement).offsetHeight));
+  expect(cut.length).toBeGreaterThan(5);
+  for (const px of cut) expect(px).toBeLessThanOrEqual(1);
+});

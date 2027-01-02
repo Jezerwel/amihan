@@ -6,7 +6,7 @@ import { IconAlertTriangle } from '@tabler/icons-react';
 import { acceptRequest, cancelStay, declineRequest, markPaid } from '@/app/(staff)/dashboard/actions';
 import { formatDate, type IsoDate } from '@/lib/booking/dates';
 import type { StayView } from '@/lib/server/dashboard';
-import { Button } from '@/components/ui/button';
+import { BusyLabel, Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Sheet, SheetActions } from './Sheet';
@@ -55,7 +55,7 @@ export function useStayActions(stay: StayView, placeName: string, defaultPayment
           <Textarea id={`pm-${stay.id}`} value={text} onChange={(e) => setText(e.target.value)} rows={9} required className="field-sizing-fixed" />
           <SheetActions>
             <Button type="button" variant="outline" onClick={() => setPanel(null)}>Back</Button>
-            <Button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Accept and send'}</Button>
+            <Button type="submit" disabled={pending}><BusyLabel busy={pending} doing="Sending…">Accept and send</BusyLabel></Button>
           </SheetActions>
         </form>
       </Sheet>
@@ -72,7 +72,7 @@ export function useStayActions(stay: StayView, placeName: string, defaultPayment
           <SheetActions>
             <Button type="button" variant="outline" onClick={() => setPanel(null)}>Back</Button>
             <Button type="submit" variant="destructive" disabled={pending}>
-              {pending ? 'Sending…' : panel === 'cancel' ? 'Cancel the stay' : 'Decline'}
+              <BusyLabel busy={pending} doing="Sending…">{panel === 'cancel' ? 'Cancel the stay' : 'Decline'}</BusyLabel>
             </Button>
           </SheetActions>
         </form>

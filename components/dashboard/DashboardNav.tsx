@@ -61,7 +61,7 @@ export function TabBar() {
         const here = isHere(href, path);
         return (
           <NavLink key={href} href={href} aria-current={here ? 'page' : undefined} className={cn(
-            'flex min-h-14 flex-col items-center justify-center gap-1 text-xs [-webkit-tap-highlight-color:transparent]',
+            'flex min-h-14 flex-col items-center justify-center gap-1 text-xs touch-manipulation select-none active:bg-accent [-webkit-tap-highlight-color:transparent]',
             here ? 'text-primary font-medium' : 'text-muted-foreground',
           )}>
             <Icon className="size-5" aria-hidden />{label}

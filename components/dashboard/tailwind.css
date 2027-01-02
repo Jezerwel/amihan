@@ -47,6 +47,7 @@
   /* one corner everywhere, as on the public site (DESIGN.md) */
   --radius-md: 8px; --radius-lg: 8px; --radius-xl: 8px;
   --shadow-xs: none; --shadow-sm: none; --shadow-md: none; --shadow-lg: none;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* as on the public site */
   --color-ink: var(--ink);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -76,14 +77,21 @@
 
 body:has(.dash-ui) { background: var(--background); color: var(--foreground); font: 400 16px/1.5 var(--dash-sans), ui-sans-serif, system-ui, sans-serif; }
 
-/* the confirm panel: a dialog fades and rises in 200ms and leaves in 150ms; the phone drawer has no tail below it */
+/* the confirm panel: a dialog fades and rises in 220ms and leaves in 150ms. On a phone Vaul moves the drawer and dims the
+   page in one timing, so the rules here leave its overlay alone; the drawer has no tail below it */
 @keyframes dash-fade { from { opacity: 0; } }
 @keyframes dash-rise { from { opacity: 0; transform: translateY(8px) scale(0.97); } }
-.dash-overlay[data-state='open'] { animation: dash-fade 200ms ease-out both; }
-.dash-overlay[data-state='closed'] { animation: dash-fade 150ms ease-out reverse both; }
+/* its own way out: `reverse` also turns the curve around, so the panel waited before it left */
+@keyframes dash-fade-out { to { opacity: 0; } }
+@keyframes dash-sink { to { opacity: 0; transform: scale(0.97); } }
+.dash-overlay:not([data-vaul-overlay])[data-state='open'] { animation: dash-fade 220ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.dash-overlay:not([data-vaul-overlay])[data-state='closed'] { animation: dash-fade-out 150ms cubic-bezier(0.23, 1, 0.32, 1) both; }
 .dash-dialog[data-state='open'] { animation: dash-rise 220ms cubic-bezier(0.23, 1, 0.32, 1) both; }
-.dash-dialog[data-state='closed'] { animation: dash-fade 150ms ease-out reverse both; }
-@media (prefers-reduced-motion: reduce) { .dash-dialog[data-state='open'] { animation-name: dash-fade; } }
+.dash-dialog[data-state='closed'] { animation: dash-sink 150ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .dash-dialog[data-state='open'] { animation-name: dash-fade; }
+  .dash-dialog[data-state='closed'] { animation-name: dash-fade-out; }
+}
 /* the next screen is loading: a Blue Green bar on an ivory track, so it shows on the page and on the navy top bar */
 @keyframes dash-show { from { visibility: hidden; } }
 @keyframes dash-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }

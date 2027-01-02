@@ -88,6 +88,11 @@ export function StaySearch({ known, start, intro }: {
   const [draft, setDraft] = useState(start);
   const [asked, setAsked] = useState(start);
   const [open, setOpen] = useState<Part | null>(null);
+  /** the sheet slides away with its last question still open, so nothing in it folds up on the way out */
+  const [inSheet, setInSheet] = useState<Part | null>(null);
+  if (open && open !== inSheet) setInSheet(open);
+  /** a click opened the bar's first panel: only then does it grow from its question */
+  const [grow, setGrow] = useState(false);
   const [away, setAway] = useState(false);
   const bar = useRef<HTMLFormElement>(null);
   const sheet = useRef<HTMLDialogElement>(null);
@@ -127,7 +132,7 @@ export function StaySearch({ known, start, intro }: {
 
   /** opens a question and moves the focus to it, because the one that was open is gone */
   const ask = (part: Part) => {
-    setOpen(part);
+    setGrow(false); setOpen(part);
     (wide ? bar : sheet).current?.querySelector<HTMLElement>(`[data-part="${part}"]`)?.focus({ preventScroll: true });
   };
   const search = (q: Search = draft) => {
@@ -160,11 +165,11 @@ export function StaySearch({ known, start, intro }: {
   const value: Record<Part, string> = { where: whereText(draft.where), when: datesText(draft), who: guestsText(draft.guests) };
   const segment = (part: Part, set: boolean) => (<>
     <button type="button" className="bar__part" data-part={part} data-set={set || undefined} aria-expanded={open === part}
-      aria-controls={open === part ? `panel-${part}` : undefined} onClick={() => setOpen(open === part ? null : part)}>
+      aria-controls={open === part ? `panel-${part}` : undefined} onClick={(e) => { setGrow(!open && e.detail > 0); setOpen(open === part ? null : part); }}>
       <span>{label[part]}</span><span className="bar__value">{value[part]}</span>
     </button>
     {open === part && wide && (
-      <div className={`bar__panel bar__panel--${part}`} id={`panel-${part}`} role="group" aria-label={label[part]}>{body(part)}</div>
+      <div className={`bar__panel bar__panel--${part}`} data-grow={grow || undefined} id={`panel-${part}`} role="group" aria-label={label[part]}>{body(part)}</div>
     )}
   </>);
   const body = (part: Part) => part === 'where'
@@ -205,7 +210,7 @@ export function StaySearch({ known, start, intro }: {
       </div>
 
       <button type="button" className="mini" data-shown={away || undefined} tabIndex={away ? 0 : -1} aria-hidden={!away}
-        onClick={() => { window.scrollTo({ top: 0 }); setOpen('where'); requestAnimationFrame(() => bar.current?.querySelector<HTMLElement>('[data-part="where"]')?.focus({ preventScroll: true })); }}>
+        onClick={() => { window.scrollTo({ top: 0 }); setGrow(false); setOpen('where'); requestAnimationFrame(() => bar.current?.querySelector<HTMLElement>('[data-part="where"]')?.focus({ preventScroll: true })); }}>
         <span className="vh">Change the search: </span>
         {summary.map((s) => <span key={s} className="mini__part">{s}</span>)}
         <span className="mini__go"><IconSearch size={16} stroke={2.5} aria-hidden /></span>
@@ -217,9 +222,9 @@ export function StaySearch({ known, start, intro }: {
         </div>
         <div className="sheet__parts">
           {parts.map((part) => (
-            <section key={part} className="sheet__part" data-open={open === part || undefined}>
-              <h2><button type="button" data-part={part} aria-expanded={open === part} onClick={() => setOpen(part)}><span>{label[part]}</span><span className="bar__value">{value[part]}</span></button></h2>
-              {open === part && !wide && <div className="sheet__body">{body(part)}</div>}
+            <section key={part} className="sheet__part" data-open={inSheet === part || undefined}>
+              <h2><button type="button" data-part={part} aria-expanded={inSheet === part} onClick={() => setOpen(part)}><span>{label[part]}</span><span className="bar__value">{value[part]}</span></button></h2>
+              {inSheet === part && !wide && <div className="sheet__body">{body(part)}</div>}
             </section>
           ))}
         </div>

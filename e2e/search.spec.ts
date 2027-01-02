@@ -29,6 +29,8 @@ async function openPart(page: Page, name: string) {
     if (await part(page, name).getAttribute('aria-expanded') !== 'true') await part(page, name).click();
     await expect(part(page, name)).toHaveAttribute('aria-expanded', 'true', { timeout: 500 });
   }).toPass();
+  // while the panel grows, Playwright scrolls the page to find a button that stands still, and a scroll closes the panel
+  await page.locator('.bar__panel').evaluate((panel) => Promise.all(panel.getAnimations().map((a) => a.finished)));
 }
 
 test('a search by dates and guests shows the free places with their totals, and carries on to the request form', async ({ page }) => {

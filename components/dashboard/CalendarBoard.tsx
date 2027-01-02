@@ -10,7 +10,7 @@ import { addBlock, removeBlock } from '@/app/(staff)/dashboard/actions';
 import { addDays, daysBetween, formatDate, formatShort, fromLocalDate, toLocalDate, type IsoDate } from '@/lib/booking/dates';
 import type { CalendarEntry } from '@/lib/server/dashboard';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
+import { BusyLabel, Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -134,8 +134,7 @@ export function CalendarBoard({ places, place, entries, today }: {
               <div className="flex gap-2">
                 <Button type="button" variant="outline" className="flex-1" disabled={!lastNight} onClick={clear}>Clear</Button>
                 <Button className="flex-1" disabled={pending || !lastNight}>
-                  <span className="grid"><span className={cn('col-start-1 row-start-1', pending && 'invisible')}>Block these nights</span>
-                    <span className={cn('col-start-1 row-start-1', !pending && 'invisible')} aria-hidden={!pending}>Blocking…</span></span>
+                  <BusyLabel busy={pending} doing="Blocking…">Block these nights</BusyLabel>
                 </Button>
               </div>
             </form>
