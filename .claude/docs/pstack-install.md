@@ -4,7 +4,7 @@ pstack is by Lauren Tan, MIT licensed ([pstack-LICENSE](./pstack-LICENSE)). Thes
 
 They are copied, not declared as a plugin, because Claude Code cloud sessions ignore marketplaces that a repository declares and skip plugin folders in `.claude/skills/`.
 
-Everything in `.claude/skills/` except `ghost`, both files in `.claude/agents/`, `.claude/docs/` and `.claude/README.md` come from pstack.
+Everything in `.claude/skills/` except `ghost` and [Emil's skills](./emil-skills.md), both files in `.claude/agents/`, `.claude/docs/` and `.claude/README.md` come from pstack.
 
 ## Changed from upstream
 
